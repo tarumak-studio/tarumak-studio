@@ -68,6 +68,7 @@ const HERO_MAP = {
   'scan-to-pdf':           { type: 'capture' },
   'images-to-pdf':         { type: 'mergeDocs', kind: 'images' },
   'pdf-reader':            { type: 'pagePreview' },
+  'sign-pdf':              { type: 'pagePreview' },
 
   /* ─────────────────────── Converter Tools (10) ──────────────────────── */
   'txt-to-pdf':         { type: 'formatConvert', from: 'TXT', to: 'PDF' },

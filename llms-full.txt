@@ -38,6 +38,7 @@
 - [JPG to PDF Converter](https://tarumakstudio.com/jpg-to-pdf): Convert JPG images to PDF online in seconds. Combine multiple JPGs into one PDF or convert individually.
 - [PNG to PDF Converter](https://tarumakstudio.com/png-to-pdf): Convert PNG images to PDF online. Preserves transparency as white background. Merge multiple PNGs into one document.
 - [PDF to Text Converter](https://tarumakstudio.com/pdf-to-text): Extract text from a PDF file online. Convert PDF to plain TXT for editing, copying or analysis — no software needed.
+- [Sign PDF Online](https://tarumakstudio.com/sign-pdf): Sign a PDF free: draw, type or upload your signature and place it on any page. It runs in your browser, so your document is never uploaded.
 - [PDF Password Protector](https://tarumakstudio.com/pdf-password-protect): Add password protection to a PDF online. Encrypt your PDF before sharing to prevent unauthorised access.
 - [PDF Unlock Tool](https://tarumakstudio.com/pdf-unlock): Remove the password from a PDF you own. Creates an unlocked copy that opens and prints without a password.
 - [PDF Page Rotator](https://tarumakstudio.com/pdf-page-rotator): Rotate PDF pages online — rotate individual pages or the entire document 90° or 180°. Download the corrected PDF.

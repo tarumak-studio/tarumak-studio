@@ -283,6 +283,7 @@ const TOOL_ARTICLES={
   'jpg-to-pdf':['convert-jpg-to-pdf','best-free-pdf-tools-2026'],
   'png-to-pdf':['best-free-pdf-tools-2026'],
   'pdf-to-text':['best-free-pdf-tools-2026'],
+  'sign-pdf':['best-free-pdf-tools-2026','merge-pdf-online-free'],
   'pdf-password-protect':['best-free-pdf-tools-2026'],
   'pdf-unlock':['best-free-pdf-tools-2026'],
   'pdf-page-rotator':['best-free-pdf-tools-2026'],
@@ -353,6 +354,7 @@ const AI_SUMMARY={
   'jpg-to-pdf':'This free JPG to PDF converter combines JPG images into a single multi-page PDF with A4, Letter, or custom page sizes, processed in-browser.',
   'png-to-pdf':'This free PNG to PDF converter combines PNG images into a single multi-page PDF preserving transparency, processed in-browser.',
   'pdf-to-text':'This free PDF to text extractor pulls plain-text content from searchable PDFs and exports it as a .txt file, processed in-browser.',
+  'sign-pdf':'This free PDF signing tool lets you draw, type or upload a signature and place it on any page of a PDF, entirely in your browser. It adds a visual signature, not a certificate-based digital signature.',
   'pdf-password-protect':'This free PDF protector adds AES-256 encryption so your PDF needs a password to open, while text, links and layout stay exactly as they are.',
   'pdf-unlock':'This free PDF unlocker removes password protection and owner restrictions from PDFs you have permission to modify, processed in-browser.',
   'pdf-page-rotator':'This free PDF page rotator rotates individual pages or all pages by 90, 180, or 270 degrees, processed entirely in your browser.',
@@ -489,6 +491,7 @@ const TOOLS=[
  ['jpg-to-pdf','JPG to PDF Converter','pdf','Convert JPG images to PDF online in seconds. Combine multiple JPGs into one PDF or convert individually.',['JPG→PDF']],
  ['png-to-pdf','PNG to PDF Converter','pdf','Convert PNG images to PDF online. Preserves transparency as white background. Merge multiple PNGs into one document.',['PNG→PDF']],
  ['pdf-to-text','PDF to Text Converter','pdf','Extract text from a PDF file online. Convert PDF to plain TXT for editing, copying or analysis — no software needed.',['PDF→TXT']],
+ ['sign-pdf','Sign PDF Online','pdf','Sign a PDF free: draw, type or upload your signature and place it on any page. It runs in your browser, so your document is never uploaded.',['PDF','SIGN']],
  ['pdf-password-protect','PDF Password Protector','pdf','Add password protection to a PDF online. Encrypt your PDF before sharing to prevent unauthorised access.',['PDF']],
  ['pdf-unlock','PDF Unlock Tool','pdf','Remove the password from a PDF you own. Creates an unlocked copy that opens and prints without a password.',['PDF']],
  ['pdf-page-rotator','PDF Page Rotator','pdf','Rotate PDF pages online — rotate individual pages or the entire document 90° or 180°. Download the corrected PDF.',['PDF']],
@@ -679,6 +682,18 @@ FAQ['image-converter']=[
   ['What happens to animated GIFs?','Only the first frame is converted, and the list says so. To keep an animation smaller, use the GIF Compressor.'],
   ['Why is AVIF slower?','AVIF takes much more calculation than JPG or WebP. The first conversion also downloads the encoder, about 3.5 MB. After that a large photo can still take several seconds.'],
   ['Is photo information such as location kept?','No. Converting creates a new file with only the picture, so location, camera details and other hidden data are removed.']
+];
+FAQ['sign-pdf']=[
+  ['Is this a legally valid electronic signature?','It places a picture of your signature on the PDF, like signing a printout and scanning it. Many countries accept simple electronic signatures for everyday documents, but the rules differ and some documents need more. Whether it is accepted depends on the recipient and the law that applies. If in doubt, ask them or a lawyer.'],
+  ['Is this a certificate-based digital signature?','No. It does not add a certificate, does not verify who you are and does not lock the document against later changes. For that you need a signing service or software that issues certified digital signatures.'],
+  ['Is my PDF uploaded?','No. The PDF is opened, displayed and signed in your browser. Your document, your signature and any password stay on your device and are gone when you close the page.'],
+  ['Which ways can I create a signature?','Draw it with a mouse, finger or pen, type your name and pick one of six handwriting styles, or upload a PNG or JPG of your real signature. White backgrounds of uploaded images can be made transparent.'],
+  ['Can I sign several pages at once?','Yes. Place a signature, select it and enter the pages under Copy to pages, for example “all” or “2-4, 6”. It is copied to the same spot on each page.'],
+  ['Can I add initials and a signature?','Yes. Create as many signatures as you like, for example full signature and initials, and place each one wherever it is needed.'],
+  ['Does signing change the rest of my PDF?','No. Text, images, links and page sizes stay as they are, and the text remains selectable. The signature is added as an image on top of the page.'],
+  ['Can I sign a password-protected PDF?','Yes, if you know its password. You can protect the signed copy with the same password. Restrictions on editing or printing are not carried over.'],
+  ['Why does it warn about an existing digital signature?','Some PDFs are already certified with a digital signature. Any change to such a file, including adding a visible signature, makes that certificate show as invalid. Ask the sender how they want the document signed.'],
+  ['Is my signature saved?','No. Signatures are kept only while the page is open so you can place them several times. Nothing is stored in your browser or on a server.']
 ];
 FAQ['gif-compressor']=[
   ['How much can GIFs be compressed?','It depends heavily on the source — a GIF with a lot of flat color and repeated frames can shrink dramatically (often 60–80%+) at the Balanced or Strong setting; a GIF that\'s already tightly optimized, or full of noisy photographic content, will compress less. The live stats panel gives an estimate before you commit, and the actual result is always shown after.'],

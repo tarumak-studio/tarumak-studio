@@ -43,6 +43,7 @@
 /* Verified per-slug credits (checked in code, not assumed) */
 const LIB_BY_SLUG = {
   'background-remover': '@imgly/background-removal',
+  'sign-pdf': 'pdf-lib and PDF.js',
   'ocr-image-to-text': 'Tesseract.js',
   'qr-code-generator': 'QRCode.js',
   'word-to-pdf': 'mammoth + jsPDF',

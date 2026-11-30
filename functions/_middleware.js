@@ -23,6 +23,8 @@
  * _redirects again.
  */
 const PATH_REDIRECTS = {
+  '/tools/sign-pdf': '/sign-pdf',
+  '/tools/sign-pdf/': '/sign-pdf',
   '/tools/image-converter': '/image-converter',
   '/tools/image-converter/': '/image-converter',
   '/tools/compress-image-to-exact-kb': '/compress-image-to-exact-kb',

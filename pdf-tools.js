@@ -1034,3 +1034,19 @@ INIT['pdf-to-excel']=function(panel){
     setStatus(st,'Converted '+pdf.numPages+' page(s), '+totalTables+' table(s) found.');
   }
 };
+
+/* ---------- Sign PDF ---------------------------------------------------
+   UI and PDF writing live in signpdf-engine.js, fetched only on this page.
+   It uses pdf-lib to write and PDF.js to display, and @cantoo/pdf-lib
+   (loadPdfCrypto) for password-protected files. */
+var SPE_V='2eb9cfc3bc';
+INIT['sign-pdf']=function(panel){
+  panel.innerHTML='<div class="status show">Loading the signing tool\u2026</div>';
+  ensurePdfWorker();
+  if(typeof PDFLib==='undefined'||!PDFLib.PDFDocument||typeof pdfjsLib==='undefined'||!pdfjsLib.getDocument){
+    panel.innerHTML='<div class="status show err">The PDF libraries could not be loaded. Check your connection and reload the page.</div>';return;}
+  _loadScript('/signpdf-engine.js?v='+SPE_V,'TarumakSignPdf').then(function(fn){
+    if(!fn)throw new Error('missing');
+    fn(panel,{PDFLib:PDFLib,pdfjsLib:pdfjsLib,loadPdfCrypto:loadPdfCrypto,ensurePdfWorker:ensurePdfWorker,download:download,fmtBytes:fmtBytes,dropzone:dropzone,UP:UP,accept:'application/pdf'});
+  }).catch(function(){panel.innerHTML='<div class="status show err">The signing tool could not be loaded. Check your connection and reload the page.</div>';});
+};

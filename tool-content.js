@@ -210,6 +210,7 @@ const WORKFLOW_NEXT = {
   'image-converter': ['image-compressor', 'compress-image-to-exact-kb', 'heic-to-jpg', 'image-resizer', 'png-to-svg', 'image-to-pdf'],
   'image-compressor': ['background-remover', 'image-resizer', 'png-to-webp', 'social-image-resizer'],
   'ocr-image-to-text': ['pdf-to-text', 'text-diff', 'word-counter', 'markdown-to-html'],
+  'sign-pdf': ['pdf-merger', 'pdf-password-protect', 'pdf-compressor', 'jpg-to-pdf', 'scan-to-pdf', 'pdf-organizer'],
   'pdf-merger': ['pdf-compressor', 'pdf-splitter', 'pdf-page-rotator', 'pdf-to-excel', 'pdf-organizer'],
   'pdf-to-excel': ['pdf-to-text', 'ocr-image-to-text', 'pdf-merger', 'pdf-compressor'],
   'json-formatter': ['base64-encoder', 'regex-tester', 'url-encoder', 'timestamp-converter'],
@@ -463,6 +464,27 @@ const TOOL_META = {
     ctaVerb: 'Extract more text'
   },
 
+  'sign-pdf': {
+    seoTitle: 'Sign PDF Online Free – Add Your Signature to PDF | Tarumak Studio',
+    lead: 'Add your signature to a PDF without printing it. Draw it, type it or upload a picture of it, place it on the page and download the signed copy. The document never leaves your device.',
+    variant: 'A', accent: '#a78bfa',
+    benefits: [
+      ['monitor', 'Nothing is uploaded', 'The PDF is opened, shown and signed in your browser. Your document and signature never reach a server.'],
+      ['layers', 'Three ways to sign', 'Draw with a mouse, finger or pen, type your name in a handwriting style, or upload a photo or scan of your real signature.'],
+      ['gem', 'Exact placement', 'Move, resize and rotate the signature on the page. It lands in the file exactly where you see it, at any zoom.'],
+      ['zap', 'The rest stays the same', 'Text, links and page sizes are kept and the text stays selectable. The signature is added on top.']
+    ],
+    features: ['Draw, type or upload a signature', 'Transparent background for uploaded signatures', 'Move, resize and rotate on the page', 'Several signatures and initials', 'Copy a signature to many pages', 'Works with password-protected PDFs'],
+    useCases: [
+      ['Forms and applications', 'Signing a consent form, an application or a declaration that must be returned as a PDF.'],
+      ['Freelance paperwork', 'Signing quotes, delivery notes and simple agreements without printing and scanning.'],
+      ['Initials on every page', 'Adding initials to each page of a longer document in one step.'],
+      ['Approvals', 'Marking an invoice, timesheet or report as approved with your signature.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Sign another PDF'
+  },
   'pdf-merger': {
     hero: 'workflow', heroVariant: 'stack', variant: 'D', accent: '#a78bfa',
     benefits: [

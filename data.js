@@ -285,6 +285,7 @@ const TOOL_ARTICLES={
   'pdf-to-text':['best-free-pdf-tools-2026'],
   'sign-pdf':['best-free-pdf-tools-2026','merge-pdf-online-free'],
   'add-page-numbers-watermark-pdf':['best-free-pdf-tools-2026','add-watermark-photos'],
+  'pdf-to-word':['best-free-pdf-tools-2026','how-to-convert-word-to-pdf'],
   'pdf-password-protect':['best-free-pdf-tools-2026'],
   'pdf-unlock':['best-free-pdf-tools-2026'],
   'pdf-page-rotator':['best-free-pdf-tools-2026'],
@@ -357,6 +358,7 @@ const AI_SUMMARY={
   'pdf-to-text':'This free PDF to text extractor pulls plain-text content from searchable PDFs and exports it as a .txt file, processed in-browser.',
   'sign-pdf':'This free PDF signing tool lets you draw, type or upload a signature and place it on any page of a PDF, entirely in your browser. It adds a visual signature, not a certificate-based digital signature.',
   'add-page-numbers-watermark-pdf':'This free tool adds page numbers in four formats and six positions, and a text or image watermark with opacity, rotation and tiling, to a PDF in your browser, with a live preview of the real output.',
+  'pdf-to-word':'This free PDF to Word converter turns a PDF into an editable .docx in the browser, rebuilding paragraphs, headings, tables, images, headers and footers from the PDF, with OCR for scanned pages. It approximates the layout rather than copying it exactly.',
   'pdf-password-protect':'This free PDF protector adds AES-256 encryption so your PDF needs a password to open, while text, links and layout stay exactly as they are.',
   'pdf-unlock':'This free PDF unlocker removes password protection and owner restrictions from PDFs you have permission to modify, processed in-browser.',
   'pdf-page-rotator':'This free PDF page rotator rotates individual pages or all pages by 90, 180, or 270 degrees, processed entirely in your browser.',
@@ -495,6 +497,7 @@ const TOOLS=[
  ['pdf-to-text','PDF to Text Converter','pdf','Extract text from a PDF file online. Convert PDF to plain TXT for editing, copying or analysis — no software needed.',['PDF→TXT']],
  ['sign-pdf','Sign PDF Online','pdf','Sign a PDF free: draw, type or upload your signature and place it on any page. It runs in your browser, so your document is never uploaded.',['PDF','SIGN']],
  ['add-page-numbers-watermark-pdf','Add Page Numbers & Watermark to PDF','pdf','Add page numbers and a text or image watermark to a PDF, with a live preview of the real result. Free, and it runs in your browser: no upload.',['PDF']],
+ ['pdf-to-word','PDF to Word Converter','pdf','Convert PDF to an editable Word document (.docx): text, headings, tables, images and layout, with OCR for scans. Free, runs in your browser: no upload.',['PDF→DOCX']],
  ['pdf-password-protect','PDF Password Protector','pdf','Add password protection to a PDF online. Encrypt your PDF before sharing to prevent unauthorised access.',['PDF']],
  ['pdf-unlock','PDF Unlock Tool','pdf','Remove the password from a PDF you own. Creates an unlocked copy that opens and prints without a password.',['PDF']],
  ['pdf-page-rotator','PDF Page Rotator','pdf','Rotate PDF pages online — rotate individual pages or the entire document 90° or 180°. Download the corrected PDF.',['PDF']],
@@ -710,6 +713,19 @@ FAQ['add-page-numbers-watermark-pdf']=[
   ['Will the file get much bigger?','Hardly. Page numbers and text watermarks use fonts built into every PDF reader, so they add a few kilobytes. An image watermark is stored once, however many pages show it.'],
   ['Which characters can I use?','Letters of Western European languages, digits and common punctuation. Other scripts and emoji are not available in the built-in PDF fonts; the tool tells you if your text contains one.'],
   ['Can I process a password-protected PDF?','Yes, if you know the password. The new copy can be protected with the same password. Restrictions on editing or printing are not carried over.']
+];
+FAQ['pdf-to-word']=[
+  ['Is the Word file really editable, or are the pages pictures?','It is real, editable text. Words, headings and tables are written as Word paragraphs and tables that you can change, restyle and search. Only images that were images in the PDF stay images.'],
+  ['Is my PDF uploaded?','No. The PDF is read and converted in your browser, and the Word file is made there too. Nothing is sent to a server. For scanned pages, only the free OCR program and its English language data are downloaded once; your page is not.'],
+  ['What is kept from the PDF?','Text and paragraphs, headings, font sizes, bold and italic, alignment, line spacing, tables with borders, images, page sizes and margins, page breaks, repeated headers and footers with page numbers, and two-column layouts.'],
+  ['What is “Keep layout” and what is “Editable text”?','Keep layout starts every PDF page on a new Word page and keeps two-column pages in two columns. Editable text makes one flowing document with columns read one after the other, which is easiest to rewrite.'],
+  ['Can it convert scanned PDFs?','Yes. Pages that are only an image are recognised with OCR (Tesseract) in your browser. English is available now. Recognised text can contain mistakes, so check names and numbers.'],
+  ['Will it look exactly like the PDF?','Not always. A PDF stores the position of every letter, while Word flows text into paragraphs. Simple documents come out close to the original; magazines, forms and designs with text boxes are simplified.'],
+  ['Are tables converted?','Tables drawn with lines are rebuilt as real Word tables, including merged cells across columns. Tables without any lines are kept as text with tabs, because their columns cannot be detected reliably.'],
+  ['Can I convert a password-protected PDF?','Yes, if you know the password. Enter it when asked; it is used only in your browser.'],
+  ['Can I convert only some pages?','Yes. Choose Selected pages and type them, for example “1-5, 8”.'],
+  ['Which fonts are used?','The PDF’s font names are matched to common fonts such as Arial, Times New Roman, Calibri or Courier New. If a font is not installed on your computer, Word shows a similar one.'],
+  ['How large can the PDF be?','Up to 200 MB. Long documents take longer, especially scanned ones, because each page is recognised separately. You can cancel at any time.']
 ];
 FAQ['gif-compressor']=[
   ['How much can GIFs be compressed?','It depends heavily on the source — a GIF with a lot of flat color and repeated frames can shrink dramatically (often 60–80%+) at the Balanced or Strong setting; a GIF that\'s already tightly optimized, or full of noisy photographic content, will compress less. The live stats panel gives an estimate before you commit, and the actual result is always shown after.'],

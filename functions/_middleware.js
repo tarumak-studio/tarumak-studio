@@ -23,6 +23,8 @@
  * _redirects again.
  */
 const PATH_REDIRECTS = {
+  '/tools/pdf-to-word': '/pdf-to-word',
+  '/tools/pdf-to-word/': '/pdf-to-word',
   '/tools/add-page-numbers-watermark-pdf': '/add-page-numbers-watermark-pdf',
   '/tools/add-page-numbers-watermark-pdf/': '/add-page-numbers-watermark-pdf',
   '/tools/sign-pdf': '/sign-pdf',

@@ -49,6 +49,7 @@
 - [Multiple Images to PDF](https://tarumakstudio.com/images-to-pdf): Convert multiple images to a single PDF online. Drag in JPG, PNG or WebP files, reorder them and download.
 - [PDF Reader Web App](https://tarumakstudio.com/pdf-reader): Read and view PDF files online without downloading software. Navigate pages and zoom in — all in your browser.
 - [PDF to Excel Converter](https://tarumakstudio.com/pdf-to-excel): Convert PDF tables to Excel (.xlsx) online. Reconstructs rows and columns from real text positions, with OCR for scanned pages — free, private, no upload.
+- [PDF to Word Converter](https://tarumakstudio.com/pdf-to-word): Convert PDF to an editable Word document (.docx): text, headings, tables, images and layout, with OCR for scans. Free, runs in your browser: no upload.
 
 ## Converter Tools
 

@@ -458,3 +458,16 @@ footer{margin-top:40px;border-top:1px solid var(--border);background:color-mix(i
 .pnw-kind{display:flex}.pnw-kind button{flex:1;min-height:40px}
 .pnw-note{font-size:12px;color:var(--text-dim);margin:-4px 0 0}
 @media (max-width:420px){.pnw-2{grid-template-columns:1fr}}
+/* PDF to Word */
+.p2w [hidden]{display:none!important}
+.p2w-info p{margin:12px 0 0;font-size:14px;color:var(--text-dim)}
+.p2w-prog{display:flex;flex-direction:column;gap:8px}
+.p2w-prog p{margin:0;font-size:13px;color:var(--text-dim)}
+.p2w-bar{height:8px;border-radius:99px;background:var(--bg-2);border:1px solid var(--border);overflow:hidden}
+.p2w-bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .25s}
+.p2w-res{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--bg-2)}
+.p2w-res h4{margin:0;font-size:15px}
+.p2w-facts,.p2w-size{margin:0;font-size:13px;color:var(--text-dim)}
+.p2w-peek{max-height:220px;overflow:auto;padding:10px 12px;border-radius:10px;background:#fff;color:#222;font:13px/1.45 Calibri,Arial,sans-serif;display:flex;flex-direction:column;gap:6px}
+.p2w-peek b{color:#111}.p2w-peek .p2w-h1{font-size:17px}.p2w-peek .p2w-h2{font-size:15px}
+.p2w-peek span{overflow-wrap:anywhere}

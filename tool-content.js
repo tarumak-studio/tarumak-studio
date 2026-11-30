@@ -213,6 +213,7 @@ const WORKFLOW_NEXT = {
   'add-page-numbers-watermark-pdf': ['pdf-merger', 'sign-pdf', 'pdf-password-protect', 'pdf-compressor', 'watermark-image', 'pdf-organizer'],
   'sign-pdf': ['pdf-merger', 'pdf-password-protect', 'pdf-compressor', 'jpg-to-pdf', 'scan-to-pdf', 'pdf-organizer'],
   'pdf-merger': ['pdf-compressor', 'pdf-splitter', 'pdf-page-rotator', 'pdf-to-excel', 'pdf-organizer'],
+  'pdf-to-word': ['pdf-to-excel', 'pdf-to-text', 'word-to-pdf', 'ocr-image-to-text', 'pdf-compressor', 'pdf-merger'],
   'pdf-to-excel': ['pdf-to-text', 'ocr-image-to-text', 'pdf-merger', 'pdf-compressor'],
   'json-formatter': ['base64-encoder', 'regex-tester', 'url-encoder', 'timestamp-converter'],
   'og-image-gen': ['social-image-resizer', 'qr-code-generator', 'color-palette-gen', 'utm-builder'],
@@ -465,6 +466,27 @@ const TOOL_META = {
     ctaVerb: 'Extract more text'
   },
 
+  'pdf-to-word': {
+    seoTitle: 'PDF to Word Converter Online Free – Convert PDF to DOCX',
+    lead: 'Turn a PDF into a Word document you can edit: real paragraphs, headings, tables and images, not pictures of pages. Scanned pages are read with OCR, and the whole conversion happens on your device.',
+    variant: 'A', accent: '#60a5fa',
+    benefits: [
+      ['gem', 'Real Word text', 'Paragraphs, headings and tables are written as editable Word content, not as pictures of pages.'],
+      ['monitor', 'Nothing is uploaded', 'The PDF is read and converted in your browser. It never reaches a server.'],
+      ['layers', 'Layout rebuilt', 'Font sizes, bold and italic, alignment, tables, images, headers, footers and two-column pages carry over.'],
+      ['zap', 'Scans too', 'Pages without text are recognised with OCR, so scanned PDFs become editable as well.']
+    ],
+    features: ['Editable .docx output', 'Headings, bold, italic and font sizes', 'Tables with borders and merged cells', 'Images, headers, footers and page numbers', 'Two-column layouts', 'OCR for scanned pages'],
+    useCases: [
+      ['Updating an old document', 'Getting a report or policy back into Word when only the PDF is left.'],
+      ['Editing a CV', 'Changing a CV that was saved as PDF without retyping it.'],
+      ['Reusing text from scans', 'Recognising a scanned letter so it can be quoted or corrected.'],
+      ['Working on contracts', 'Proposing changes to a PDF agreement in Word with tracked changes.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Convert another PDF'
+  },
   'add-page-numbers-watermark-pdf': {
     seoTitle: 'Add Page Numbers & Watermark to PDF Online Free',
     lead: 'Number the pages of a PDF and add a watermark such as CONFIDENTIAL, DRAFT or your logo. The preview shows the real finished page while you change the settings, and nothing is uploaded.',

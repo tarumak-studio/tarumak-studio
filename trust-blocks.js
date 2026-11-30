@@ -45,6 +45,7 @@ const LIB_BY_SLUG = {
   'background-remover': '@imgly/background-removal',
   'sign-pdf': 'pdf-lib and PDF.js',
   'add-page-numbers-watermark-pdf': 'pdf-lib and PDF.js',
+  'pdf-to-word': 'PDF.js and Tesseract.js',
   'ocr-image-to-text': 'Tesseract.js',
   'qr-code-generator': 'QRCode.js',
   'word-to-pdf': 'mammoth + jsPDF',

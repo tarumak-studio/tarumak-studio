@@ -226,6 +226,36 @@ module.exports = {
     ]
   },
   /* ── PDF ── */
+  'pdf-to-word': {
+    lead: 'Turn a PDF into a Word document you can edit: real paragraphs, headings, tables and images, not pictures of pages. Scanned pages are read with OCR, and the whole conversion happens on your device.',
+    howTo: [
+      ['Open your PDF', 'Drop it in or click to browse. You see its size, number of pages and whether it contains text or is scanned.'],
+      ['Choose the settings', 'Keep layout for a Word file that looks like the PDF, or Editable text for one flowing document. Choose images, tables, OCR and which pages.'],
+      ['Convert to Word', 'Press Convert to Word. The progress shows each page as it is read, recognised and written.'],
+      ['Check the result', 'The tool checks the finished file and shows what it found: paragraphs, headings, tables and images, and the first lines of text.'],
+      ['Download the .docx', 'Press Download Word (.docx) and open it in Word, LibreOffice, Google Docs or Pages.']
+    ],
+    sections: [
+      ['Editable text, not screenshots', 'Some converters put a picture of each page into Word, which looks right but cannot be edited. This tool reads the text, its position, size and font from the PDF and writes it as Word paragraphs with real styles, so you can change a word, a heading or a table cell straight away.'],
+      ['How the layout is rebuilt', 'A PDF only says where each piece of text goes. The converter groups text into lines and paragraphs, finds headings by their size, detects alignment and indents, spots two-column pages by the empty space between the columns, and turns lines drawn around cells into Word tables.'],
+      ['Scanned PDFs and OCR', 'A scanned page is a photo of paper and contains no text. When a page has no text layer, it is rendered and read by Tesseract, an open-source OCR engine that runs in your browser. The result is editable, but OCR can misread characters, so check figures and names.'],
+      ['Private by design', 'Contracts, CVs and statements are the kind of PDFs people convert most, and the kind that should not be uploaded. Here the PDF is opened, analysed and turned into a Word file by your browser. Closing the page removes it.'],
+      ['What to expect', 'Reports, letters, articles and simple forms convert well. Highly designed layouts, text in boxes placed freely on the page, charts and tables without lines are simplified. Mathematical formulas come out as plain text.']
+    ],
+    faq: [
+      ['Is the Word file really editable, or are the pages pictures?', 'It is real, editable text. Words, headings and tables are written as Word paragraphs and tables that you can change, restyle and search. Only images that were images in the PDF stay images.'],
+      ['Is my PDF uploaded?', 'No. The PDF is read and converted in your browser, and the Word file is made there too. Nothing is sent to a server. For scanned pages, only the free OCR program and its English language data are downloaded once; your page is not.'],
+      ['What is kept from the PDF?', 'Text and paragraphs, headings, font sizes, bold and italic, alignment, line spacing, tables with borders, images, page sizes and margins, page breaks, repeated headers and footers with page numbers, and two-column layouts.'],
+      ['What is “Keep layout” and what is “Editable text”?', 'Keep layout starts every PDF page on a new Word page and keeps two-column pages in two columns. Editable text makes one flowing document with columns read one after the other, which is easiest to rewrite.'],
+      ['Can it convert scanned PDFs?', 'Yes. Pages that are only an image are recognised with OCR (Tesseract) in your browser. English is available now. Recognised text can contain mistakes, so check names and numbers.'],
+      ['Will it look exactly like the PDF?', 'Not always. A PDF stores the position of every letter, while Word flows text into paragraphs. Simple documents come out close to the original; magazines, forms and designs with text boxes are simplified.'],
+      ['Are tables converted?', 'Tables drawn with lines are rebuilt as real Word tables, including merged cells across columns. Tables without any lines are kept as text with tabs, because their columns cannot be detected reliably.'],
+      ['Can I convert a password-protected PDF?', 'Yes, if you know the password. Enter it when asked; it is used only in your browser.'],
+      ['Can I convert only some pages?', 'Yes. Choose Selected pages and type them, for example “1-5, 8”.'],
+      ['Which fonts are used?', 'The PDF’s font names are matched to common fonts such as Arial, Times New Roman, Calibri or Courier New. If a font is not installed on your computer, Word shows a similar one.'],
+      ['How large can the PDF be?', 'Up to 200 MB. Long documents take longer, especially scanned ones, because each page is recognised separately. You can cancel at any time.']
+    ]
+  },
   'add-page-numbers-watermark-pdf': {
     lead: 'Number the pages of a PDF and add a watermark such as CONFIDENTIAL, DRAFT or your logo. The preview shows the real finished page while you change the settings, and nothing is uploaded.',
     howTo: [

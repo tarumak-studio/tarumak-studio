@@ -226,6 +226,36 @@ module.exports = {
     ]
   },
   /* ── PDF ── */
+  'add-page-numbers-watermark-pdf': {
+    lead: 'Number the pages of a PDF and add a watermark such as CONFIDENTIAL, DRAFT or your logo. The preview shows the real finished page while you change the settings, and nothing is uploaded.',
+    howTo: [
+      ['Open your PDF', 'Drop it in or click to browse. Password-protected files ask for their password.'],
+      ['Set the page numbers', 'Choose format, position, font, size and colour, which pages to number and whether to skip the cover.'],
+      ['Add a watermark', 'Type a text or choose a logo, then set opacity, rotation and placement: diagonal, centred, at a custom spot or repeated.'],
+      ['Check the preview', 'Go through the pages. What you see is the finished page, made by the same code as the download.'],
+      ['Apply and download', 'Press Apply changes, then Download PDF. Your original file is not changed.']
+    ],
+    sections: [
+      ['A preview you can trust', 'Many tools draw numbers over a picture of the page and hope the file looks the same. Here each preview is a real one-page PDF made with your settings and displayed by a PDF viewer, so positions, fonts, opacity and rotation in the preview are what you download.'],
+      ['Positions on every page size', 'Numbers and watermarks are placed relative to each page as you see it. A landscape page in a portrait document, a page turned by 90 degrees or a page with an unusual size gets its number in the same corner, the right way up.'],
+      ['Numbering that fits the document', 'Leave out the cover, start at any number, number only a range such as an appendix, and use “Page 1 of 10” for documents that people print. Text before and after the number lets you add a document name or a reference.'],
+      ['Watermarks that do their job', 'A diagonal text across the page is hard to crop away; a repeated pattern is harder still. A faint logo in a corner marks ownership without disturbing reading. Around 15 to 30 percent opacity keeps the text legible underneath.'],
+      ['What stays the same', 'Text stays selectable, links keep working and pages keep their size. The numbers and watermark are added on top of the page, or behind it if you choose, using fonts that every PDF reader already has.']
+    ],
+    faq: [
+      ['Does the preview match the downloaded PDF?', 'Yes. The preview is not a drawing over the page: the current page is turned into a real PDF with your settings, by the same code that writes the download, and that file is shown.'],
+      ['Is my PDF uploaded?', 'No. It is opened, previewed and changed in your browser. Nothing is sent to a server, and the file is gone when you close the page.'],
+      ['Which page number formats are there?', '1, 2, 3; Page 1; Page 1 of 10; and 01, 02, 03. You can add text before and after, for example “Report – ” or “ · Confidential”.'],
+      ['Can I leave out the cover page?', 'Yes. Tick “Skip the first page”. Numbering then starts on page 2 with the number you set under Start at, so choose 2 if the cover should still count.'],
+      ['Can I number only some pages?', 'Yes. Choose Selected pages and type them, for example “3-12”. “Page 1 of 10” counts only the numbered pages.'],
+      ['Can I use my logo as a watermark?', 'Yes. Switch the watermark to Image and choose a PNG or JPG. Transparent PNGs stay transparent. Set width, opacity, rotation and position, or repeat it across the page.'],
+      ['Can the watermark go behind the text?', 'Yes, choose Behind the page content. It works for text and drawings. On scanned pages the scan is a picture that covers the whole page, so a watermark behind it is hidden; keep it in front there.'],
+      ['Is the original text kept?', 'Yes. Nothing is converted to an image. Text stays selectable and searchable, links keep working and page sizes do not change.'],
+      ['Will the file get much bigger?', 'Hardly. Page numbers and text watermarks use fonts built into every PDF reader, so they add a few kilobytes. An image watermark is stored once, however many pages show it.'],
+      ['Which characters can I use?', 'Letters of Western European languages, digits and common punctuation. Other scripts and emoji are not available in the built-in PDF fonts; the tool tells you if your text contains one.'],
+      ['Can I process a password-protected PDF?', 'Yes, if you know the password. The new copy can be protected with the same password. Restrictions on editing or printing are not carried over.']
+    ]
+  },
   'sign-pdf': {
     lead: 'Add your signature to a PDF without printing it. Draw it, type it or upload a picture of it, place it on the page and download the signed copy. The document never leaves your device.',
     howTo: [

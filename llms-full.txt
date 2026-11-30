@@ -9,6 +9,7 @@
 - [Compress Image to Exact KB](https://tarumakstudio.com/compress-image-to-exact-kb): Compress a JPG, PNG or WebP image to a target size such as 20, 50 or 100 KB. Free and private: it runs in your browser and shows the real file size.
 - [Image Resizer](https://tarumakstudio.com/image-resizer): Resize images to exact pixel dimensions or percentage online. Batch resize multiple images while keeping the original aspect ratio.
 - [Image Cropper](https://tarumakstudio.com/image-cropper): Crop images online to any custom size or preset ratio (1:1, 16:9, 4:3). Preview before downloading — no software needed.
+- [Passport Photo Maker](https://tarumakstudio.com/passport-photo-maker): Make passport and ID photos for India, the US, UK, Canada, Australia, Schengen and more. Crop, change the background, print sheets. Free, no upload.
 - [JPG to PNG Converter](https://tarumakstudio.com/jpg-to-png): Convert JPG to PNG online for free. Preserve transparency and get lossless quality — instant conversion, no uploads.
 - [PNG to JPG Converter](https://tarumakstudio.com/png-to-jpg): Convert PNG to JPG online to reduce file size for web and email. Adjust quality level before downloading.
 - [JPG to WebP Converter](https://tarumakstudio.com/jpg-to-webp): Convert JPG to WebP online — get files 25–35% smaller than JPG with the same visual quality. Works in all modern browsers.

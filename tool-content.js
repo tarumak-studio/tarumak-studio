@@ -213,6 +213,7 @@ const WORKFLOW_NEXT = {
   'add-page-numbers-watermark-pdf': ['pdf-merger', 'sign-pdf', 'pdf-password-protect', 'pdf-compressor', 'watermark-image', 'pdf-organizer'],
   'sign-pdf': ['pdf-merger', 'pdf-password-protect', 'pdf-compressor', 'jpg-to-pdf', 'scan-to-pdf', 'pdf-organizer'],
   'pdf-merger': ['pdf-compressor', 'pdf-splitter', 'pdf-page-rotator', 'pdf-to-excel', 'pdf-organizer'],
+  'passport-photo-maker': ['background-remover', 'image-cropper', 'compress-image-to-exact-kb', 'image-resizer', 'ai-photo-enhancer', 'image-to-pdf'],
   'pdf-to-word': ['pdf-to-excel', 'pdf-to-text', 'word-to-pdf', 'ocr-image-to-text', 'pdf-compressor', 'pdf-merger'],
   'pdf-to-excel': ['pdf-to-text', 'ocr-image-to-text', 'pdf-merger', 'pdf-compressor'],
   'json-formatter': ['base64-encoder', 'regex-tester', 'url-encoder', 'timestamp-converter'],
@@ -466,6 +467,28 @@ const TOOL_META = {
     ctaVerb: 'Extract more text'
   },
 
+  'passport-photo-maker': {
+    seoTitle: 'Free Passport Photo Maker Online – Create Passport & ID Photos',
+    h1: 'Passport Photo Maker Online',
+    lead: 'Make a passport, visa or ID photo at home. Choose the country, let the face guide size and centre your photo, switch to a plain background if you need one, and print a sheet of copies at the exact size. Your photo never leaves your device.',
+    variant: 'A', accent: '#22d3ee',
+    benefits: [
+      ['gem', 'Official sizes', 'Presets for India, the US, the UK, Canada, Australia, Schengen and more, each with its head-size rule and source.'],
+      ['monitor', 'Nothing is uploaded', 'Face detection, background removal and the print sheet are all made in your browser.'],
+      ['layers', 'Print-ready sheets', 'A4, 4 × 6 in or custom paper, filled automatically, with crop marks, as PDF, JPG or PNG.'],
+      ['zap', 'Guided positioning', 'The face guide sizes and centres your head and checks the result as you move the photo.']
+    ],
+    features: ['Country and document presets', '300, 600 or custom DPI', 'Face-guided crop, zoom and rotate', 'White, light blue, grey or custom background', 'Brightness, contrast, exposure and sharpness', 'A4 and 4 × 6 photo sheets and PDF'],
+    useCases: [
+      ['Passport renewal', 'Printing two identical photos at the right size instead of visiting a studio.'],
+      ['Visa applications', 'Making a Schengen, US or China visa photo with the required background.'],
+      ['Online applications', 'Saving a photo in the exact pixel size a portal asks for, such as 630 × 810 px.'],
+      ['ID cards and forms', 'Photos for driving licences, student cards and exam forms in a custom size.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Make another photo'
+  },
   'pdf-to-word': {
     seoTitle: 'PDF to Word Converter Online Free – Convert PDF to DOCX',
     lead: 'Turn a PDF into a Word document you can edit: real paragraphs, headings, tables and images, not pictures of pages. Scanned pages are read with OCR, and the whole conversion happens on your device.',

@@ -952,7 +952,7 @@ ${CHROME_TOP}
     </nav>
 
     <section class="tp-hero">
-      <h1>${esc(name)}</h1>
+      <h1>${esc((TOOL_META[slug] && TOOL_META[slug].h1) || name)}</h1>
       <p class="tp-lead">${esc((guide && guide.lead) || (TOOL_META[slug] && TOOL_META[slug].lead) || desc)}</p>
       <div class="tp-badges">
         <a class="tp-cat-badge" href="${CAT_PAGE[cat]}">${esc(CAT[cat])}</a>

@@ -1050,3 +1050,19 @@ INIT['sign-pdf']=function(panel){
     fn(panel,{PDFLib:PDFLib,pdfjsLib:pdfjsLib,loadPdfCrypto:loadPdfCrypto,ensurePdfWorker:ensurePdfWorker,download:download,fmtBytes:fmtBytes,dropzone:dropzone,UP:UP,accept:'application/pdf'});
   }).catch(function(){panel.innerHTML='<div class="status show err">The signing tool could not be loaded. Check your connection and reload the page.</div>';});
 };
+
+/* ---------- Add Page Numbers & Watermark to PDF ------------------------
+   UI and PDF writing live in pagemark-engine.js, fetched only on this page.
+   pdf-lib writes, PDF.js renders the live preview, @cantoo/pdf-lib
+   (loadPdfCrypto) handles password-protected files. */
+var PNW_V='a9ecc06fb8';
+INIT['add-page-numbers-watermark-pdf']=function(panel){
+  panel.innerHTML='<div class="status show">Loading the tool\u2026</div>';
+  ensurePdfWorker();
+  if(typeof PDFLib==='undefined'||!PDFLib.PDFDocument||typeof pdfjsLib==='undefined'||!pdfjsLib.getDocument){
+    panel.innerHTML='<div class="status show err">The PDF libraries could not be loaded. Check your connection and reload the page.</div>';return;}
+  _loadScript('/pagemark-engine.js?v='+PNW_V,'TarumakPageMark').then(function(fn){
+    if(!fn)throw new Error('missing');
+    fn(panel,{PDFLib:PDFLib,pdfjsLib:pdfjsLib,loadPdfCrypto:loadPdfCrypto,ensurePdfWorker:ensurePdfWorker,download:download,fmtBytes:fmtBytes,dropzone:dropzone,UP:UP,accept:'application/pdf'});
+  }).catch(function(){panel.innerHTML='<div class="status show err">The tool could not be loaded. Check your connection and reload the page.</div>';});
+};

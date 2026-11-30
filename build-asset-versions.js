@@ -36,6 +36,7 @@ const ENGINES = [
   ['image-tools.js', 'OR_ENGINE_V', 'objectremover-engine.js'],
   ['pdf-tools.js', 'PTE_ENGINE_V', 'pdftoexcel-engine.js'],
   ['pdf-tools.js', 'SPE_V', 'signpdf-engine.js'],
+  ['pdf-tools.js', 'PNW_V', 'pagemark-engine.js'],
 ];
 for (const [bundle, name, engine] of ENGINES) {
   const s = rd(bundle);

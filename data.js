@@ -284,6 +284,7 @@ const TOOL_ARTICLES={
   'png-to-pdf':['best-free-pdf-tools-2026'],
   'pdf-to-text':['best-free-pdf-tools-2026'],
   'sign-pdf':['best-free-pdf-tools-2026','merge-pdf-online-free'],
+  'add-page-numbers-watermark-pdf':['best-free-pdf-tools-2026','add-watermark-photos'],
   'pdf-password-protect':['best-free-pdf-tools-2026'],
   'pdf-unlock':['best-free-pdf-tools-2026'],
   'pdf-page-rotator':['best-free-pdf-tools-2026'],
@@ -355,6 +356,7 @@ const AI_SUMMARY={
   'png-to-pdf':'This free PNG to PDF converter combines PNG images into a single multi-page PDF preserving transparency, processed in-browser.',
   'pdf-to-text':'This free PDF to text extractor pulls plain-text content from searchable PDFs and exports it as a .txt file, processed in-browser.',
   'sign-pdf':'This free PDF signing tool lets you draw, type or upload a signature and place it on any page of a PDF, entirely in your browser. It adds a visual signature, not a certificate-based digital signature.',
+  'add-page-numbers-watermark-pdf':'This free tool adds page numbers in four formats and six positions, and a text or image watermark with opacity, rotation and tiling, to a PDF in your browser, with a live preview of the real output.',
   'pdf-password-protect':'This free PDF protector adds AES-256 encryption so your PDF needs a password to open, while text, links and layout stay exactly as they are.',
   'pdf-unlock':'This free PDF unlocker removes password protection and owner restrictions from PDFs you have permission to modify, processed in-browser.',
   'pdf-page-rotator':'This free PDF page rotator rotates individual pages or all pages by 90, 180, or 270 degrees, processed entirely in your browser.',
@@ -492,6 +494,7 @@ const TOOLS=[
  ['png-to-pdf','PNG to PDF Converter','pdf','Convert PNG images to PDF online. Preserves transparency as white background. Merge multiple PNGs into one document.',['PNG→PDF']],
  ['pdf-to-text','PDF to Text Converter','pdf','Extract text from a PDF file online. Convert PDF to plain TXT for editing, copying or analysis — no software needed.',['PDF→TXT']],
  ['sign-pdf','Sign PDF Online','pdf','Sign a PDF free: draw, type or upload your signature and place it on any page. It runs in your browser, so your document is never uploaded.',['PDF','SIGN']],
+ ['add-page-numbers-watermark-pdf','Add Page Numbers & Watermark to PDF','pdf','Add page numbers and a text or image watermark to a PDF, with a live preview of the real result. Free, and it runs in your browser: no upload.',['PDF']],
  ['pdf-password-protect','PDF Password Protector','pdf','Add password protection to a PDF online. Encrypt your PDF before sharing to prevent unauthorised access.',['PDF']],
  ['pdf-unlock','PDF Unlock Tool','pdf','Remove the password from a PDF you own. Creates an unlocked copy that opens and prints without a password.',['PDF']],
  ['pdf-page-rotator','PDF Page Rotator','pdf','Rotate PDF pages online — rotate individual pages or the entire document 90° or 180°. Download the corrected PDF.',['PDF']],
@@ -694,6 +697,19 @@ FAQ['sign-pdf']=[
   ['Can I sign a password-protected PDF?','Yes, if you know its password. You can protect the signed copy with the same password. Restrictions on editing or printing are not carried over.'],
   ['Why does it warn about an existing digital signature?','Some PDFs are already certified with a digital signature. Any change to such a file, including adding a visible signature, makes that certificate show as invalid. Ask the sender how they want the document signed.'],
   ['Is my signature saved?','No. Signatures are kept only while the page is open so you can place them several times. Nothing is stored in your browser or on a server.']
+];
+FAQ['add-page-numbers-watermark-pdf']=[
+  ['Does the preview match the downloaded PDF?','Yes. The preview is not a drawing over the page: the current page is turned into a real PDF with your settings, by the same code that writes the download, and that file is shown.'],
+  ['Is my PDF uploaded?','No. It is opened, previewed and changed in your browser. Nothing is sent to a server, and the file is gone when you close the page.'],
+  ['Which page number formats are there?','1, 2, 3; Page 1; Page 1 of 10; and 01, 02, 03. You can add text before and after, for example “Report – ” or “ · Confidential”.'],
+  ['Can I leave out the cover page?','Yes. Tick “Skip the first page”. Numbering then starts on page 2 with the number you set under Start at, so choose 2 if the cover should still count.'],
+  ['Can I number only some pages?','Yes. Choose Selected pages and type them, for example “3-12”. “Page 1 of 10” counts only the numbered pages.'],
+  ['Can I use my logo as a watermark?','Yes. Switch the watermark to Image and choose a PNG or JPG. Transparent PNGs stay transparent. Set width, opacity, rotation and position, or repeat it across the page.'],
+  ['Can the watermark go behind the text?','Yes, choose Behind the page content. It works for text and drawings. On scanned pages the scan is a picture that covers the whole page, so a watermark behind it is hidden; keep it in front there.'],
+  ['Is the original text kept?','Yes. Nothing is converted to an image. Text stays selectable and searchable, links keep working and page sizes do not change.'],
+  ['Will the file get much bigger?','Hardly. Page numbers and text watermarks use fonts built into every PDF reader, so they add a few kilobytes. An image watermark is stored once, however many pages show it.'],
+  ['Which characters can I use?','Letters of Western European languages, digits and common punctuation. Other scripts and emoji are not available in the built-in PDF fonts; the tool tells you if your text contains one.'],
+  ['Can I process a password-protected PDF?','Yes, if you know the password. The new copy can be protected with the same password. Restrictions on editing or printing are not carried over.']
 ];
 FAQ['gif-compressor']=[
   ['How much can GIFs be compressed?','It depends heavily on the source — a GIF with a lot of flat color and repeated frames can shrink dramatically (often 60–80%+) at the Balanced or Strong setting; a GIF that\'s already tightly optimized, or full of noisy photographic content, will compress less. The live stats panel gives an estimate before you commit, and the actual result is always shown after.'],

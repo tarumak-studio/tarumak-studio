@@ -210,6 +210,7 @@ const WORKFLOW_NEXT = {
   'image-converter': ['image-compressor', 'compress-image-to-exact-kb', 'heic-to-jpg', 'image-resizer', 'png-to-svg', 'image-to-pdf'],
   'image-compressor': ['background-remover', 'image-resizer', 'png-to-webp', 'social-image-resizer'],
   'ocr-image-to-text': ['pdf-to-text', 'text-diff', 'word-counter', 'markdown-to-html'],
+  'add-page-numbers-watermark-pdf': ['pdf-merger', 'sign-pdf', 'pdf-password-protect', 'pdf-compressor', 'watermark-image', 'pdf-organizer'],
   'sign-pdf': ['pdf-merger', 'pdf-password-protect', 'pdf-compressor', 'jpg-to-pdf', 'scan-to-pdf', 'pdf-organizer'],
   'pdf-merger': ['pdf-compressor', 'pdf-splitter', 'pdf-page-rotator', 'pdf-to-excel', 'pdf-organizer'],
   'pdf-to-excel': ['pdf-to-text', 'ocr-image-to-text', 'pdf-merger', 'pdf-compressor'],
@@ -464,6 +465,27 @@ const TOOL_META = {
     ctaVerb: 'Extract more text'
   },
 
+  'add-page-numbers-watermark-pdf': {
+    seoTitle: 'Add Page Numbers & Watermark to PDF Online Free',
+    lead: 'Number the pages of a PDF and add a watermark such as CONFIDENTIAL, DRAFT or your logo. The preview shows the real finished page while you change the settings, and nothing is uploaded.',
+    variant: 'A', accent: '#a78bfa',
+    benefits: [
+      ['gem', 'Preview equals download', 'Each preview is a real PDF page made with your settings by the same code as the download, so what you see is what you get.'],
+      ['monitor', 'Nothing is uploaded', 'The PDF is opened, previewed and changed in your browser. It never reaches a server.'],
+      ['layers', 'Numbers and watermark together', 'Add page numbers, a text or image watermark, or both, in one pass.'],
+      ['zap', 'The rest stays the same', 'Text stays selectable, links keep working and page sizes do not change.']
+    ],
+    features: ['Four number formats and six positions', 'Skip the cover, start at any number', 'Number only selected pages', 'Text or image watermark with transparency', 'Diagonal, centred, custom or tiled', 'In front of or behind the content'],
+    useCases: [
+      ['Reports and theses', 'Adding “Page 1 of 24” to a document assembled from several files.'],
+      ['Drafts for review', 'Marking every page DRAFT or CONFIDENTIAL before sending it out.'],
+      ['Client proofs', 'Putting a faint logo across a portfolio or quote so it is clear who made it.'],
+      ['Court and office bundles', 'Numbering pages so everyone can refer to the same page in a meeting.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Edit another PDF'
+  },
   'sign-pdf': {
     seoTitle: 'Sign PDF Online Free – Add Your Signature to PDF | Tarumak Studio',
     lead: 'Add your signature to a PDF without printing it. Draw it, type it or upload a picture of it, place it on the page and download the signed copy. The document never leaves your device.',

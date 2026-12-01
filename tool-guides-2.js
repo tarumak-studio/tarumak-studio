@@ -24,25 +24,35 @@ module.exports = {
     ]
   },
   'image-cropper': {
-    lead: 'Cut a picture to the part that matters. Drag a box over the image, lock it to a common shape such as a square or 16:9, and save the crop at full resolution in the same format.',
+    lead: 'Crop any picture to exactly what you need: drag the box, pick a ratio or a social media size, or type the pixels. Rotate, straighten or crop to a circle, then save as JPG, PNG or WebP. Your image never leaves your device.',
     howTo: [
-      ['Open a JPG, PNG or WebP', 'A box appears over the picture.'],
-      ['Choose a shape', 'Free, 1:1, 4:3, 16:9 or 3:2.'],
-      ['Move and resize the box', 'Drag inside to move it and drag a corner to resize it. Touch works too.'],
-      ['Press Crop & download', 'The new dimensions are shown.']
+      ['Open an image', 'Drop in a JPG, PNG, WebP, AVIF, GIF or BMP, click to browse, or paste one with Ctrl + V.'],
+      ['Choose a shape or size', 'Pick Free, a ratio such as 1:1 or 16:9, a custom ratio, or a preset such as Instagram portrait or YouTube thumbnail. Circle makes a round crop.'],
+      ['Place the crop', 'Drag the box to move it, drag a handle to resize it, or draw a new box. For exact results, type X, Y, width and height in pixels.'],
+      ['Rotate or straighten if needed', 'Turn the image 90°, flip it, or use the Straighten slider to level a tilted horizon.'],
+      ['Choose the output and download', 'Keep the crop size or resize to a set size, pick JPG, PNG or WebP and the quality, check the preview, then download or copy it.']
     ],
     sections: [
-      ['Full resolution, not the preview', 'Large photos are displayed smaller so they fit the page, but the crop is taken from the original pixels.'],
-      ['Which shape for what', '1:1 for profile pictures and product tiles, 4:3 for presentations and many cameras, 3:2 for prints such as 6 × 4 inches, 16:9 for video thumbnails and wide headers.'],
-      ['Composing a better picture', 'Leave a little room in the direction a person is looking, keep horizons off the exact middle and avoid cutting people at the joints. A tighter crop is usually stronger than a wide one.']
+      ['An exact copy of your pixels', 'When you only crop, the result is cut straight from the original pixels, without resampling, so nothing gets softer. Large photos are shown smaller on screen, but the crop always uses the full-resolution image.'],
+      ['Ready-made sizes for social media and print', 'Presets set the shape and the final size at once: 1080 × 1080 and 1080 × 1350 for Instagram, 1080 × 1920 for Stories and Reels, 1280 × 720 for YouTube thumbnails, banners for X and LinkedIn, and 6 × 4, 5 × 7, 8 × 10 and A4 prints at 300 DPI, with the DPI written into the file.'],
+      ['Straighten without empty corners', 'Turning a photo by a few degrees leaves blank corners in most editors. Here the crop box is kept inside the rotated photo, and when you straighten it the box becomes the largest one that fits.'],
+      ['Circle crops for profile pictures', 'Choose Circle to cut a round image with a transparent background, saved as PNG or WebP. Most sites show profile pictures as circles, and this lets you see exactly what will be visible.'],
+      ['Which shape for what', '1:1 for profile pictures and product tiles, 4:5 for Instagram portrait posts, 9:16 for Stories, 16:9 for video thumbnails and wide headers, 3:2 for 6 × 4 inch prints and 4:3 for presentations.']
     ],
     faq: [
-      ['Does cropping reduce quality?', 'PNG crops are exact. JPG and WebP are saved once more, with no visible change in normal use.'],
-      ['Can I type exact pixel values?', 'No. Crop to the right shape, then set the size in the Image Resizer.'],
-      ['Can I crop to a circle?', 'Not here. Crop to a square; most sites apply the round mask themselves.'],
-      ['Is transparency kept?', 'Yes for PNG and WebP.']
+      ['Does cropping reduce quality?', 'No, if you keep the size. Without straightening or resizing, the crop is an exact copy of the original pixels. PNG stays lossless; JPG and WebP are saved once more at the quality you choose (92% by default), which is not visible in normal use.'],
+      ['Can I type exact pixel values?', 'Yes. Enter X, Y, width and height in pixels, or set an output size such as 1080 × 1080 and the crop box takes that shape.'],
+      ['Which aspect ratios and presets are there?', 'Free, the original ratio, 1:1, 4:5, 3:4, 2:3, 9:16, 16:9, 4:3, 3:2, 21:9 and any custom ratio, plus presets for Instagram, Stories, YouTube, X, LinkedIn, Pinterest, link previews, prints at 300 DPI and wallpapers.'],
+      ['Can I crop to a circle?', 'Yes. Choose Circle for a round crop with a transparent background, ideal for profile pictures. Saved as JPG, the corners are filled with a colour you pick.'],
+      ['Can I rotate or straighten a photo?', 'Yes. Turn it 90° either way, flip it, or straighten it by up to 45°. While straightening, the crop box stays inside the photo, so there are no empty corners.'],
+      ['Is my image uploaded?', 'No. The image is opened and cropped in your browser and never leaves your device.'],
+      ['Is transparency kept?', 'Yes, when you save as PNG or WebP. JPG has no transparency, so transparent areas are filled with the background colour you choose.'],
+      ['Which formats can I open?', 'JPG, PNG, WebP, AVIF, GIF (first frame) and BMP. You can also paste an image with Ctrl + V. HEIC photos must be converted to JPG first.'],
+      ['Are EXIF data and location kept?', 'No. The cropped file contains only the image, so camera details and GPS location are removed. The photo is turned upright first, using its orientation information.'],
+      ['Can I undo a change?', 'Yes. Undo and Redo cover moves, resizes, ratios, rotation and straightening. Ctrl + Z and Ctrl + Y work too.']
     ]
   },
+
   'jpg-to-png': {
     lead: 'Save JPG pictures as PNG when a program insists on it, or before editing, so that repeated saving no longer adds compression damage. Several files can be converted together.',
     howTo: [

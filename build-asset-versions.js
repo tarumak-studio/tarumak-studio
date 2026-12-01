@@ -37,6 +37,7 @@ const ENGINES = [
   ['image-tools.js', 'PPM_V', 'passport-engine.js'],
   ['image-tools.js', 'ICR_V', 'cropper-engine.js'],
   ['image-tools.js', 'ICP_V', 'compressor-engine.js'],
+  ['image-tools.js', 'IRS_V', 'resizer-engine.js'],
   ['pdf-tools.js', 'PTE_ENGINE_V', 'pdftoexcel-engine.js'],
   ['pdf-tools.js', 'SPE_V', 'signpdf-engine.js'],
   ['pdf-tools.js', 'PNW_V', 'pagemark-engine.js'],

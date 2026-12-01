@@ -34,52 +34,16 @@ INIT['image-compressor']=function(panel){
   }).catch(function(){panel.innerHTML='<div class="status show err">The tool could not be loaded. Check your connection and reload the page.</div>';});
 };
 
+/* ---------- Image Resizer ----------------------------------------------------
+   Pixel / percent / side / print sizing, fit-crop-pad, presets, Lanczos
+   resampling in a worker and ZIP live in resizer-engine.js, fetched here. */
+var IRS_V='d03a874b8a';
 INIT['image-resizer']=function(panel){
-  const u=dz(panel,{accept:'image/png,image/jpeg,image/webp',multiple:true,formats:['JPG','PNG','WEBP'],sub:'Resize one image, or many at once to the same width or scale.'});
-  u.controls.innerHTML='<div class="ctrl"><label for="w">Width</label><input type="number" id="w" min="1" max="'+IMG_MAX_SIDE+'" style="width:104px"></div><div class="ctrl"><label for="h">Height</label><input type="number" id="h" min="1" max="'+IMG_MAX_SIDE+'" style="width:104px"></div><div class="ctrl"><label for="sc">Scale</label><select id="sc" style="width:96px"><option value="">Custom</option><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="2">200%</option></select></div><div class="ctrl"><label for="fm">Format</label><select id="fm" style="width:104px"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div><label class="lock"><input type="checkbox" id="lk" checked> Lock ratio</label><div class="ctrl-spacer"></div><button class="btn btn-primary" id="run">Resize &amp; download</button>';
-  let files=[],imgs=[],ratio=1;const W=$('#w',panel),H=$('#h',panel),lk=$('#lk',panel),sc=$('#sc',panel),fm=$('#fm',panel),run=$('#run',panel);
-  function dims(im){
-    /* Size for one image. Batch rule: scale applies per image; with the
-       ratio locked, each image gets the chosen width and its own height. */
-    const s=parseFloat(sc.value);
-    if(s)return[Math.round(im.naturalWidth*s),Math.round(im.naturalHeight*s)];
-    const w=parseInt(W.value,10),h=parseInt(H.value,10);
-    if(imgs.length>1&&lk.checked)return[w,Math.round(w*im.naturalHeight/im.naturalWidth)];
-    return[w,h];
-  }
-  function check(){
-    const d=dims(imgs[0]);const p=imgs.map(im=>imgSizeProblem.apply(null,dims(im))).find(Boolean)||'';
-    run.disabled=!!p;
-    if(p)setStatus(u.status,p,1);
-    else setStatus(u.status,imgs.length>1?(imgs.length+' images · first one becomes '+d[0]+'×'+d[1]+(lk.checked&&!sc.value?' (each keeps its own proportions)':'')):('Output: '+d[0]+'×'+d[1]+' px'));
-    return !p;
-  }
-  function paint(){if(!imgs.length)return;if(!check())return;
-    /* Preview at most 900 px wide; full size is rendered on download. */
-    const d=dims(imgs[0]);const s=Math.min(1,900/d[0]);
-    const c=document.createElement('canvas');c.width=Math.max(1,Math.round(d[0]*s));c.height=Math.max(1,Math.round(d[1]*s));
-    const x=c.getContext('2d');if(fm.value==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);}x.imageSmoothingQuality='high';x.drawImage(imgs[0],0,0,c.width,c.height);
-    u.results.innerHTML='';u.results.classList.add('show');const w=document.createElement('div');w.className='preview show';w.appendChild(c);u.results.appendChild(w);}
-  dropzone(u.drop,u.file,async fs=>{files=[...fs].filter(x=>/image\/(png|jpeg|webp)/.test(x.type));if(!files.length){setStatus(u.status,'No JPG, PNG or WebP images found.',1);return;}
-    imgs=[];for(const f of files){try{imgs.push(await readImg(f));}catch(e){}}
-    if(!imgs.length){setStatus(u.status,'Could not read these images.',1);return;}
-    ratio=imgs[0].naturalWidth/imgs[0].naturalHeight;W.value=imgs[0].naturalWidth;H.value=imgs[0].naturalHeight;sc.value='';
-    run.textContent=imgs.length>1?'Resize '+imgs.length+' images':'Resize & download';paint();});
-  W.addEventListener('input',()=>{sc.value='';if(lk.checked&&W.value)H.value=Math.round(W.value/ratio);paint();});
-  H.addEventListener('input',()=>{sc.value='';if(lk.checked&&H.value)W.value=Math.round(H.value*ratio);paint();});
-  sc.addEventListener('change',()=>{if(!imgs.length||!sc.value)return;W.value=Math.round(imgs[0].naturalWidth*sc.value);H.value=Math.round(imgs[0].naturalHeight*sc.value);paint();});
-  fm.addEventListener('change',paint);lk.addEventListener('change',paint);
-  run.onclick=async()=>{if(!imgs.length){setStatus(u.status,'Drop an image first.',1);return;}if(!check())return;
-    const type=fm.value,ext=type.split('/')[1].replace('jpeg','jpg');const out=[];
-    for(let i=0;i<imgs.length;i++){const im=imgs[i],d=dims(im);
-      setStatus(u.status,'Resizing '+(i+1)+' / '+imgs.length+'…');
-      const c=document.createElement('canvas');c.width=d[0];c.height=d[1];const x=c.getContext('2d');
-      if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,d[0],d[1]);}x.imageSmoothingQuality='high';x.drawImage(im,0,0,d[0],d[1]);
-      const b=await new Promise(r=>c.toBlob(r,type,.92));
-      if(!b){setStatus(u.status,'Your browser could not create a '+d[0]+'×'+d[1]+' image. Try a smaller size.',1);return;}
-      const base=files[i].name.replace(/\.[^.]+$/,'');out.push({b:b,n:(imgs.length>1?base+'-':'resized-')+d[0]+'x'+d[1]+'.'+ext});}
-    out.forEach((o,i)=>setTimeout(()=>download(o.b,o.n),i*250));
-    setStatus(u.status,'Done — '+out.length+' image'+(out.length>1?'s':'')+' resized.');};
+  panel.innerHTML='<div class="status show">Loading the tool…</div>';
+  _loadScript('/resizer-engine.js?v='+IRS_V,'TarumakResizer').then(function(fn){
+    if(!fn)throw new Error('missing');
+    fn(panel,{download:download,fmtBytes:fmtBytes,dropzone:dropzone,UP:UP});
+  }).catch(function(){panel.innerHTML='<div class="status show err">The tool could not be loaded. Check your connection and reload the page.</div>';});
 };
 
 /* ---------- Image Cropper ---------------------------------------------------

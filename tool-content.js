@@ -467,6 +467,27 @@ const TOOL_META = {
     ctaVerb: 'Extract more text'
   },
 
+  'image-cropper': {
+    seoTitle: 'Image Cropper Online Free – Crop Photos to Any Size or Ratio',
+    lead: 'Crop any picture to exactly what you need: drag the box, pick a ratio or a social media size, or type the pixels. Rotate, straighten or crop to a circle, then save as JPG, PNG or WebP. Your image never leaves your device.',
+    variant: 'A', accent: '#22d3ee',
+    benefits: [
+      ['gem', 'Pixel-exact crops', 'Without resizing, the crop is an exact copy of the original pixels at full resolution.'],
+      ['layers', 'Every common size', 'Ratios, custom ratios, typed pixel values and presets for Instagram, YouTube, X, LinkedIn and print.'],
+      ['zap', 'Rotate, straighten, circle', 'Turn, flip or level a photo and crop it to a circle, with no empty corners.'],
+      ['monitor', 'Nothing is uploaded', 'The image is cropped in your browser and never leaves your device.']
+    ],
+    features: ['Free, fixed and custom aspect ratios', 'Exact X, Y, width and height in pixels', 'Social media and print presets', 'Rotate, flip and straighten', 'Circle crop with transparency', 'JPG, PNG or WebP with quality control'],
+    useCases: [
+      ['Social media posts', 'Cropping a photo to 1080 × 1350 for Instagram or 1280 × 720 for a YouTube thumbnail.'],
+      ['Profile pictures', 'Cutting a round avatar from a group photo.'],
+      ['Prints', 'Cropping to 6 × 4 or 8 × 10 inches at 300 DPI before ordering prints.'],
+      ['Documents and websites', 'Trimming a screenshot or product photo to the exact pixel size a page needs.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Crop another image'
+  },
   'passport-photo-maker': {
     seoTitle: 'Free Passport Photo Maker Online – Create Passport & ID Photos',
     h1: 'Passport Photo Maker Online',

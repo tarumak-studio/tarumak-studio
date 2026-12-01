@@ -117,37 +117,16 @@ INIT['image-resizer']=function(panel){
     setStatus(u.status,'Done — '+out.length+' image'+(out.length>1?'s':'')+' resized.');};
 };
 
+/* ---------- Image Cropper ---------------------------------------------------
+   The editor (ratios, presets, straighten, circle crop, exact pixels, output
+   size and format) lives in cropper-engine.js, fetched only on this page. */
+var ICR_V='37afe9cfaa';
 INIT['image-cropper']=function(panel){
-  const u=dz(panel,{accept:'image/png,image/jpeg,image/webp',formats:['JPG','PNG','WEBP'],sub:'Then drag the box to crop.'});
-  u.controls.innerHTML='<div class="ctrl"><label>Aspect ratio</label><div class="seg" id="ar"><button class="active" data-r="0">Free</button><button data-r="1">1:1</button><button data-r="1.3333">4:3</button><button data-r="1.7778">16:9</button><button data-r="1.5">3:2</button></div></div><div class="ctrl-spacer"></div><button class="btn btn-primary" id="run">Crop &amp; download</button>';
-  let img=null,scl=1,arr=0,srcType='image/png',srcName='image';
-  dropzone(u.drop,u.file,fs=>{const f=[...fs].find(x=>/image\/(png|jpeg|webp)/.test(x.type));if(!f)return;srcType=f.type;srcName=f.name.replace(/\.[^.]+$/,'');readImg(f).then(im=>{img=im;draw();});});
-  function draw(){u.results.innerHTML='';u.results.classList.add('show');const maxW=Math.min(660,u.results.clientWidth-2||660);scl=Math.min(1,maxW/img.naturalWidth);
-    const stage=document.createElement('div');stage.className='crop-stage';const cv=document.createElement('canvas');cv.width=Math.round(img.naturalWidth*scl);cv.height=Math.round(img.naturalHeight*scl);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-    const box=document.createElement('div');box.className='crop-box';box.innerHTML='<span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>';
-    stage.appendChild(cv);stage.appendChild(box);u.results.appendChild(stage);u._cv=cv;u._box=box;u._stage=stage;
-    let bw=cv.width*.6,bh=arr?bw/arr:cv.height*.6;if(arr&&bh>cv.height*.9){bh=cv.height*.9;bw=bh*arr;}setBox((cv.width-bw)/2,(cv.height-bh)/2,bw,bh);wire();}
-  function setBox(x,y,w,h){const cv=u._cv,box=u._box;
-    /* Keep the box inside the image and, for a fixed ratio, keep the ratio while shrinking it to fit. */
-    if(arr){if(w>cv.width){w=cv.width;h=w/arr;}if(h>cv.height){h=cv.height;w=h*arr;}}else{w=Math.min(w,cv.width);h=Math.min(h,cv.height);}
-    x=Math.max(0,Math.min(x,cv.width-w));y=Math.max(0,Math.min(y,cv.height-h));box.style.left=x+'px';box.style.top=y+'px';box.style.width=w+'px';box.style.height=h+'px';}
-  function gb(){const b=u._box;return{x:parseFloat(b.style.left),y:parseFloat(b.style.top),w:parseFloat(b.style.width),h:parseFloat(b.style.height)};}
-  function wire(){const box=u._box,stage=u._stage,cv=u._cv;let mode=null,sx,sy,st;
-    const pt=e=>{const r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
-    box.addEventListener('pointerdown',e=>{e.preventDefault();box.setPointerCapture(e.pointerId);st=gb();const p=pt(e);sx=p.x;sy=p.y;mode=e.target.classList.contains('h')?[...e.target.classList].find(c=>['tl','tr','bl','br'].includes(c)):'move';});
-    box.addEventListener('pointermove',e=>{if(!mode)return;const p=pt(e),dx=p.x-sx,dy=p.y-sy;let{x,y,w,h}=st;
-      if(mode==='move'){setBox(x+dx,y+dy,w,h);return;}
-      if(mode==='br'){w+=dx;h=arr?w/arr:h+dy;}
-      if(mode==='bl'){x+=dx;w-=dx;h=arr?w/arr:h+dy;}
-      if(mode==='tr'){w+=dx;h=arr?w/arr:h-dy;y=arr?y+(st.h-h):y+dy;}
-      if(mode==='tl'){x+=dx;w-=dx;h=arr?w/arr:h-dy;y=arr?y+(st.h-h):y+dy;}
-      w=Math.max(24,w);h=Math.max(24,h);if(x<0){w+=x;x=0;}if(y<0){h+=y;y=0;}if(x+w>cv.width)w=cv.width-x;if(y+h>cv.height)h=cv.height-y;setBox(x,y,w,h);});
-    box.addEventListener('pointerup',()=>mode=null);}
-  $('#ar',panel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#ar button',panel).forEach(x=>x.classList.remove('active'));b.classList.add('active');arr=parseFloat(b.dataset.r);if(u._box){const g=gb();setBox(g.x,g.y,g.w,arr?g.w/arr:g.h);}});
-  $('#run',panel).onclick=()=>{if(!img){setStatus(u.status,'Drop an image first.',1);return;}const g=gb(),s=1/scl;const c=document.createElement('canvas');c.width=Math.round(g.w*s);c.height=Math.round(g.h*s);const cx=c.getContext('2d');if(srcType==='image/jpeg'){cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);}cx.drawImage(img,g.x*s,g.y*s,g.w*s,g.h*s,0,0,c.width,c.height);
-    /* Keep the source format: a cropped JPG photo stays a JPG instead of becoming a much larger PNG. */
-    const ext=srcType==='image/jpeg'?'jpg':srcType==='image/webp'?'webp':'png';
-    c.toBlob(b=>{if(!b){setStatus(u.status,'Could not create the cropped image.',1);return;}download(b,srcName+'-cropped.'+ext);setStatus(u.status,'Cropped to '+c.width+'×'+c.height+' px.');},srcType,.92);};
+  panel.innerHTML='<div class="status show">Loading the tool…</div>';
+  _loadScript('/cropper-engine.js?v='+ICR_V,'TarumakCropper').then(function(fn){
+    if(!fn)throw new Error('missing');
+    fn(panel,{download:download,fmtBytes:fmtBytes,dropzone:dropzone,UP:UP,imgSizeProblem:imgSizeProblem,IMG_MAX_AREA:IMG_MAX_AREA});
+  }).catch(function(){panel.innerHTML='<div class="status show err">The tool could not be loaded. Check your connection and reload the page.</div>';});
 };
 
 INIT['jpg-to-png']=imgConv('image/png','png',{accept:'image/jpeg'});

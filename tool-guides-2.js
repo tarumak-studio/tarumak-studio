@@ -226,6 +226,36 @@ module.exports = {
     ]
   },
   /* ── PDF ── */
+  'passport-photo-maker': {
+    lead: 'Make a passport, visa or ID photo at home. Choose the country, let the face guide size and centre your photo, switch to a plain background if you need one, and print a sheet of copies at the exact size. Your photo never leaves your device.',
+    howTo: [
+      ['Add a photo', 'Drop in a JPG, PNG or WebP, or take one with your phone camera. Use a recent, sharp, front-facing photo with even light.'],
+      ['Choose the country and document', 'The size, head height, background and source of each rule are shown. Pick 300 or 600 DPI, or a custom size.'],
+      ['Check the position', 'Auto-position sizes and centres your face. Drag, pinch or zoom until every check is green and the crown is inside the green band.'],
+      ['Set the background and light', 'Keep the original background or switch to white, light blue, light grey or your own colour. Small brightness and contrast changes are optional.'],
+      ['Download or print', 'Save the single photo as JPG or PNG, or make an A4 or 4 × 6 sheet of copies and download it as PDF, JPG or PNG.']
+    ],
+    sections: [
+      ['Exact size, measured in millimetres', 'Every passport rule is written in millimetres, so the tool works in millimetres too. The pixel size follows from the DPI you choose, and the DPI is written into the JPG and PNG files, so print software uses the right size. In the PDF sheet each photo is placed at its exact position on the page.'],
+      ['Photo size is not the whole rule', 'Besides the outer size, authorities check how large the head is, where the eyes are, the background, the light and your expression. The guide shows the head range for the selected document and checks size, centring, tilt and space above the head while you move the photo.'],
+      ['Background replacement that respects hair', 'The background is separated by an AI model that runs in your browser. Soft edges are kept, and colour from the old background is removed from strands of hair, so there is no grey halo on a white background. You can make the edge tighter or softer, compare with the original and undo. If the result is not clean, keep the original background.'],
+      ['A print sheet that fits the paper', 'Choose A4, Letter, a 4 × 6 or 5 × 7 inch photo print, or any size. The tool fits as many photos as possible with the margin and spacing you set, adds crop marks and a 50 mm line so you can check the print with a ruler.'],
+      ['Private by design', 'A passport photo is personal data. Here it is processed only on your device: nothing is uploaded, nothing is stored, and removing the photo or closing the page clears it.']
+    ],
+    faq: [
+      ['Will my photo be accepted?', 'This tool sets the exact photo size and helps you meet the published head-size rules, but no website can guarantee acceptance. The authority also checks lighting, expression, focus, how recent the photo is and whether it was edited. Read the current rules for your document before you print.'],
+      ['Is my photo uploaded?', 'No. Cropping, background changes, adjustments, sheets and PDFs are all made in your browser. Face detection uses a 3.7 MB model from this site, and background removal downloads an AI model of about 90 MB once and keeps it in your browser cache. Your photo is never sent.'],
+      ['Which countries and documents are included?', 'India passport, India visa and OCI, US passport and visa, UK passport, Canada passport, Australia passport, Schengen visa, Germany passport and ID, China visa and Japan passport. For anything else, choose Custom size and enter the width, height and head size.'],
+      ['What is the difference between photo size and head size?', 'Photo size is the paper size of the print, for example 35 × 45 mm. Head size is how large your head must appear inside it, usually measured from the bottom of the chin to the top of the head. Both must be right; the guides show the allowed head range.'],
+      ['Can I change the background to white?', 'Yes. Choose White, Light blue, Light grey or any colour. Hair keeps its soft edge, you can make the edge softer or tighter, compare before and after, and undo. Some authorities do not accept digitally edited photos; if yours does not, keep the original background and take the photo against a plain wall.'],
+      ['Should I choose 300 or 600 DPI?', '300 DPI is what photo labs and most printers need. 600 DPI gives a larger file with more detail, useful only if your photo is sharp enough. The physical size of the print is the same either way.'],
+      ['How do I print the photos at the right size?', 'Download the Sheet PDF and print it at 100% or “Actual size”, not “Fit to page”. Then measure the 50 mm line on the sheet with a ruler. For a photo lab, order a 4 × 6 inch print of the 4 × 6 sheet JPG without cropping.'],
+      ['Can I make a photo for an online application?', 'Yes. Presets with an online format, such as the India passport (630 × 810 px, up to 250 KB) or the US visa (600 × 600 px), have a button that saves a JPG in exactly that size.'],
+      ['Does it work on a phone?', 'Yes. Take a photo with the camera or choose one from your gallery, then drag with one finger to move it and pinch to zoom.'],
+      ['Can I smile or wear glasses?', 'Most countries ask for a neutral expression with the mouth closed. Glasses are not allowed for US passports and are discouraged in many other countries, so remove them if you can.'],
+      ['Why does the head guide look slightly off?', 'The tool estimates the top of the head from the face, because hair hides it. If your hair is very full or very short, move or zoom the photo until the crown sits inside the green band.']
+    ]
+  },
   'pdf-to-word': {
     lead: 'Turn a PDF into a Word document you can edit: real paragraphs, headings, tables and images, not pictures of pages. Scanned pages are read with OCR, and the whole conversion happens on your device.',
     howTo: [

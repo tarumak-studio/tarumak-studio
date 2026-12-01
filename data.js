@@ -264,6 +264,7 @@ const TOOL_ARTICLES={
   'compress-image-to-exact-kb':['compress-images-without-losing-quality'],
   'image-resizer':['social-media-image-sizes-2026','instagram-story-size-guide'],
   'image-cropper':['social-media-image-sizes-2026','best-free-tools-designers-2026'],
+  'passport-photo-maker':['how-to-remove-image-background-free','compress-images-without-losing-quality'],
   'jpg-to-png':['jpg-vs-png-vs-webp'],
   'png-to-jpg':['jpg-vs-png-vs-webp'],
   'jpg-to-webp':['jpg-vs-png-vs-webp'],
@@ -337,6 +338,7 @@ const AI_SUMMARY={
   'compress-image-to-exact-kb':'This free tool compresses a JPG, PNG or WebP image to a target file size in KB, adjusting quality and, if needed, dimensions, entirely in your browser.',
   'image-resizer':'This free image resizer changes the dimensions of JPG, PNG, and WebP files in batch, preserves aspect ratio, and processes images entirely in the browser.',
   'image-cropper':'This free image cropper trims JPG, PNG, and WebP files to preset aspect ratios (1:1, 16:9, 4:3, 9:16) or a custom freeform region, fully in-browser.',
+  'passport-photo-maker':'This free passport photo maker crops a photo to official passport, visa and ID sizes for India, the US, the UK, Canada, Australia, Schengen and more, can replace the background with an in-browser AI model, and makes printable A4 or 4x6 sheets and PDFs. It does not guarantee acceptance by any authority.',
   'jpg-to-png':'This free converter changes JPG images to PNG format while preserving full quality, processed locally in your browser.',
   'png-to-jpg':'This free converter changes PNG images to JPG format with adjustable quality, processed locally in your browser.',
   'jpg-to-webp':'This free converter changes JPG images to modern WebP format, producing files 25-35% smaller, processed entirely in your browser.',
@@ -474,6 +476,7 @@ const TOOLS=[
  ['compress-image-to-exact-kb','Compress Image to Exact KB','image','Compress a JPG, PNG or WebP image to a target size such as 20, 50 or 100 KB. Free and private: it runs in your browser and shows the real file size.',['JPG','PNG','WEBP']],
  ['image-resizer','Image Resizer','image','Resize images to exact pixel dimensions or percentage online. Batch resize multiple images while keeping the original aspect ratio.',['JPG','PNG']],
  ['image-cropper','Image Cropper','image','Crop images online to any custom size or preset ratio (1:1, 16:9, 4:3). Preview before downloading — no software needed.',['JPG','PNG']],
+ ['passport-photo-maker','Passport Photo Maker','image','Make passport and ID photos for India, the US, UK, Canada, Australia, Schengen and more. Crop, change the background, print sheets. Free, no upload.',['ID Photo','Print Sheet','Privacy Safe']],
  ['image-converter','Universal Image Converter','image','Convert JPG, PNG, WebP, AVIF, HEIC, GIF and BMP images to JPG, PNG, WebP or AVIF. Convert many at once, download as ZIP. Free and private, no upload.',['JPG','PNG','WEBP','AVIF','HEIC']],
  ['jpg-to-png','JPG to PNG Converter','image','Convert JPG to PNG online for free. Preserve transparency and get lossless quality — instant conversion, no uploads.',['JPG→PNG']],
  ['png-to-jpg','PNG to JPG Converter','image','Convert PNG to JPG online to reduce file size for web and email. Adjust quality level before downloading.',['PNG→JPG']],
@@ -726,6 +729,19 @@ FAQ['pdf-to-word']=[
   ['Can I convert only some pages?','Yes. Choose Selected pages and type them, for example “1-5, 8”.'],
   ['Which fonts are used?','The PDF’s font names are matched to common fonts such as Arial, Times New Roman, Calibri or Courier New. If a font is not installed on your computer, Word shows a similar one.'],
   ['How large can the PDF be?','Up to 200 MB. Long documents take longer, especially scanned ones, because each page is recognised separately. You can cancel at any time.']
+];
+FAQ['passport-photo-maker']=[
+  ['Will my photo be accepted?','This tool sets the exact photo size and helps you meet the published head-size rules, but no website can guarantee acceptance. The authority also checks lighting, expression, focus, how recent the photo is and whether it was edited. Read the current rules for your document before you print.'],
+  ['Is my photo uploaded?','No. Cropping, background changes, adjustments, sheets and PDFs are all made in your browser. Face detection uses a 3.7 MB model from this site, and background removal downloads an AI model of about 90 MB once and keeps it in your browser cache. Your photo is never sent.'],
+  ['Which countries and documents are included?','India passport, India visa and OCI, US passport and visa, UK passport, Canada passport, Australia passport, Schengen visa, Germany passport and ID, China visa and Japan passport. For anything else, choose Custom size and enter the width, height and head size.'],
+  ['What is the difference between photo size and head size?','Photo size is the paper size of the print, for example 35 × 45 mm. Head size is how large your head must appear inside it, usually measured from the bottom of the chin to the top of the head. Both must be right; the guides show the allowed head range.'],
+  ['Can I change the background to white?','Yes. Choose White, Light blue, Light grey or any colour. Hair keeps its soft edge, you can make the edge softer or tighter, compare before and after, and undo. Some authorities do not accept digitally edited photos; if yours does not, keep the original background and take the photo against a plain wall.'],
+  ['Should I choose 300 or 600 DPI?','300 DPI is what photo labs and most printers need. 600 DPI gives a larger file with more detail, useful only if your photo is sharp enough. The physical size of the print is the same either way.'],
+  ['How do I print the photos at the right size?','Download the Sheet PDF and print it at 100% or “Actual size”, not “Fit to page”. Then measure the 50 mm line on the sheet with a ruler. For a photo lab, order a 4 × 6 inch print of the 4 × 6 sheet JPG without cropping.'],
+  ['Can I make a photo for an online application?','Yes. Presets with an online format, such as the India passport (630 × 810 px, up to 250 KB) or the US visa (600 × 600 px), have a button that saves a JPG in exactly that size.'],
+  ['Does it work on a phone?','Yes. Take a photo with the camera or choose one from your gallery, then drag with one finger to move it and pinch to zoom.'],
+  ['Can I smile or wear glasses?','Most countries ask for a neutral expression with the mouth closed. Glasses are not allowed for US passports and are discouraged in many other countries, so remove them if you can.'],
+  ['Why does the head guide look slightly off?','The tool estimates the top of the head from the face, because hair hides it. If your hair is very full or very short, move or zoom the photo until the crown sits inside the green band.']
 ];
 FAQ['gif-compressor']=[
   ['How much can GIFs be compressed?','It depends heavily on the source — a GIF with a lot of flat color and repeated frames can shrink dramatically (often 60–80%+) at the Balanced or Strong setting; a GIF that\'s already tightly optimized, or full of noisy photographic content, will compress less. The live stats panel gives an estimate before you commit, and the actual result is always shown after.'],

@@ -2776,3 +2776,15 @@ INIT['compress-image-to-exact-kb']=function(panel){
   /* The result area also accepts a new image */
   ['dragover','drop'].forEach(function(ev){u.results.addEventListener(ev,function(e){e.preventDefault();if(ev==='drop')pick(e.dataTransfer.files);});});
 };
+
+/* ---------- Passport / ID Photo Maker -------------------------------------
+   The editor, face guide, background replacement, sheet and PDF writer live
+   in passport-engine.js, fetched only on this page. */
+var PPM_V='959ba4f548';
+INIT['passport-photo-maker']=function(panel){
+  panel.innerHTML='<div class="status show">Loading the tool\u2026</div>';
+  _loadScript('/passport-engine.js?v='+PPM_V,'TarumakPassportPhoto').then(function(fn){
+    if(!fn)throw new Error('missing');
+    fn(panel,{download:download,fmtBytes:fmtBytes,dropzone:dropzone,UP:UP});
+  }).catch(function(){panel.innerHTML='<div class="status show err">The tool could not be loaded. Check your connection and reload the page.</div>';});
+};

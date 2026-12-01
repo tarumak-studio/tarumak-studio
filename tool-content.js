@@ -413,6 +413,27 @@ const TOOL_META = {
     tips: [],
     ctaVerb: 'Convert more images'
   },
+  'image-resizer': {
+    seoTitle: 'Image Resizer Online Free – Resize Photos in Pixels, % or cm',
+    lead: 'Change the size of one image or a whole batch: by pixels, percentage, longest side or print size. Fit, crop or pad to an exact size without distortion, use a preset, and get sharp results. Your images never leave your device.',
+    variant: 'A', accent: '#22d3ee',
+    benefits: [
+      ['gem', 'Exact sizes, no distortion', 'Fit, fill and crop, or pad to any size; only Stretch changes proportions, and only if you choose it.'],
+      ['layers', 'Every way to size', 'Pixels, percent, longest or shortest side, print size in cm, mm or inches, and presets.'],
+      ['zap', 'Sharp Lanczos quality', 'Cleaner edges than simple scaling, computed in the background so the page stays responsive.'],
+      ['monitor', 'Nothing is uploaded', 'Up to 200 images resized in your browser and downloaded as a ZIP.']
+    ],
+    features: ['Pixels, percent, longest or shortest side', 'Print size in cm, mm or inches with DPI', 'Fit, fill and crop, pad or stretch', 'Social media, screen and print presets', 'Lanczos resampling', 'Batch resize with ZIP download'],
+    useCases: [
+      ['Social media', 'Making photos exactly 1080 × 1350 or 1280 × 720 without squashing them.'],
+      ['Websites and e-mail', 'Bringing a folder of photos down to 1920 or 1200 px wide before uploading.'],
+      ['Prints', 'Preparing 6 × 4 in or A4 prints at 300 DPI, with portrait photos kept upright.'],
+      ['Forms and portals', 'Meeting a required pixel size for an application or profile.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Resize more images'
+  },
   'image-compressor': {
     seoTitle: 'Image Compressor Online Free – Compress JPG, PNG & WebP',
     lead: 'Make images much smaller without making them look worse. Smart mode tests each image and keeps the smallest file that still looks the same, PNGs shrink like with TinyPNG, and you can compare before and after. Everything runs on your device.',

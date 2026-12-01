@@ -384,26 +384,36 @@ module.exports = {
     ]
   },
   'image-resizer': {
-    lead: 'Change the pixel size of one image or a whole batch. Enter a width or height, or pick a percentage, keep the proportions locked and save as JPG, PNG or WebP.',
+    lead: 'Change the size of one image or a whole batch: by pixels, percentage, longest side or print size. Fit, crop or pad to an exact size without distortion, use a preset, and get sharp results. Your images never leave your device.',
     howTo: [
-      ['Add one or more images', 'JPG, PNG and WebP.'],
-      ['Enter a size or choose a scale', '25%, 50%, 75% or 200%, or your own width and height.'],
-      ['Keep the ratio locked', 'Unlock it only if you want to stretch the picture.'],
-      ['Choose the format and download', 'Each image is saved in the format you select.']
+      ['Add your images', 'Drop in one image or up to 200 JPG, PNG, WebP, AVIF, GIF or BMP files, or paste one with Ctrl + V.'],
+      ['Choose how to resize', 'By pixels, percent, longest side, shortest side or print size, or pick a preset such as Instagram portrait, YouTube thumbnail or a 6 × 4 in photo.'],
+      ['Decide how exact sizes fit', 'With both width and height set, choose Fit inside, Fill and crop, Pad, or Stretch, and which part to keep when cropping.'],
+      ['Check the plan', 'The list shows every image with its new size, and the preview shows the selected one exactly as it will come out.'],
+      ['Resize and download', 'Press Resize. A single image downloads at once; a batch downloads one by one or as a ZIP file.']
     ],
     sections: [
-      ['How batches work', 'With the ratio locked, every image gets the width you typed and its own matching height, so portrait and landscape pictures are not distorted. A percentage applies to each image individually.'],
-      ['Sizes worth knowing', 'A full-width website photo rarely needs more than 1,920 px. A blog image is fine at 1,200 px, an e-mail picture at 600 to 800 px. An Instagram portrait post is 1080 × 1350 px and a YouTube thumbnail 1280 × 720 px.'],
-      ['Smaller is safe, larger is not', 'Reducing an image keeps it crisp. Enlarging to 200% spreads the same detail over more pixels and looks softer. For real enlargement try the AI Image Upscaler.'],
-      ['Pixels are not kilobytes', 'Halving width and height removes three quarters of the pixels and usually cuts the file by more than half, but the exact size depends on the content. If a form demands a number of KB, use Compress Image to Exact KB.']
+      ['Exact sizes without distortion', 'Social networks and print shops ask for exact sizes, but your photos have other proportions. Fill and crop scales the picture to cover the box and trims the overflow, keeping the centre or the part you choose. Fit and pad keeps the whole picture and fills the rest with a colour or transparency. Only Stretch distorts, and only if you choose it.'],
+      ['Sharper than simple scaling', 'Shrinking an image is not just dropping pixels. The Best setting uses Lanczos resampling, which keeps edges crisp and avoids the moiré and jagged lines of simple scaling, and treats transparent edges correctly, so logos get no dark fringe. It runs in a background worker, so the page does not freeze.'],
+      ['Batches that respect each photo', 'Every image gets its own result: set a longest side of 1920 px and portrait and landscape photos both fit within it; choose a print size and portrait photos get the portrait version. The list shows each new size before you start.'],
+      ['Print sizes in cm, mm and inches', 'Choose Print size, enter for example 10 × 15 cm at 300 DPI and the tool works out 1181 × 1772 px. The DPI is written into JPG and PNG files, so printing software uses the right physical size.'],
+      ['Sizes worth knowing', 'A full-width website photo rarely needs more than 1920 px, a blog image 1200 px and an e-mail picture 600 to 800 px. An Instagram portrait post is 1080 × 1350 px, a Story 1080 × 1920 px and a YouTube thumbnail 1280 × 720 px.']
     ],
     faq: [
-      ['Will my image be stretched?', 'Not while Lock ratio is ticked.'],
-      ['Can I resize in centimetres or inches?', 'Multiply by the print resolution: 10 cm at 300 dpi is about 1,181 px.'],
-      ['Does transparency survive?', 'Choose PNG or WebP. JPG cannot store it.'],
-      ['Can I crop as well?', 'Use the Image Cropper first, then resize.']
+      ['Will my image be stretched?', 'No. Enter only a width or only a height and the other side follows the proportions of each image. When you enter both, choose Fit inside, Fill and crop, or Pad; only Stretch changes the proportions, and it says so.'],
+      ['How do I resize to an exact size like 1080 × 1080 without distortion?', 'Enter both sizes, or choose a preset, and pick Fill and crop to the exact size. The picture is scaled to cover the box and the overflow is cut off; you choose whether the centre, top, bottom, left or right is kept. Fit and pad keeps the whole picture and fills the rest with a colour or transparency.'],
+      ['Can I resize many images at once?', 'Yes, up to 200. Each image gets its own size according to the rule you choose, the list shows every result before you start, and you can download them one by one or as a ZIP file.'],
+      ['Can I resize in centimetres, millimetres or inches?', 'Yes. Choose Print size, enter the size and the resolution (300 DPI for photo prints). The pixel size is calculated for you and the DPI is written into JPG and PNG files, so printing software uses the right size.'],
+      ['Which quality setting should I use?', 'Best uses Lanczos resampling, the sharpest common method, without the moiré and jagged edges of simple scaling; it runs in the background so the page stays responsive. Fast uses the browser’s own scaling and is quicker for very large batches.'],
+      ['Does enlarging make an image sharper?', 'No. Enlarging spreads the same detail over more pixels, so it looks softer; the list marks enlarged images. Tick Never enlarge smaller images to leave them as they are, or use the AI Image Upscaler for real enlargement.'],
+      ['Does transparency survive?', 'Yes with PNG and WebP, including the padding if you choose Transparent. JPG cannot store transparency, so transparent areas become white or the padding colour.'],
+      ['Will a portrait photo be cropped to a landscape size?', 'Not with Match each image’s orientation ticked (the default): a 6 × 4 in size becomes 4 × 6 in for portrait photos, so batches of mixed photos all fit.'],
+      ['Is my image uploaded?', 'No. Images are opened and resized in your browser and never leave your device. The resized files contain no EXIF data or GPS location.'],
+      ['Can I crop or compress as well?', 'For a free-form crop use the Image Cropper. To reach a file size in KB after resizing, use the Image Compressor or Compress Image to Exact KB.']
     ]
   },
+
+
   'color-picker': {
     lead: 'Upload a picture and point at any spot to read its colour as HEX and RGB. Useful for matching a brand colour, sampling a photo or rebuilding a design.',
     howTo: [

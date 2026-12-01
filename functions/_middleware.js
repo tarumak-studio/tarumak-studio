@@ -23,6 +23,12 @@
  * _redirects again.
  */
 const PATH_REDIRECTS = {
+  '/tools/passport-photo-maker': '/passport-photo-maker',
+  '/tools/passport-photo-maker/': '/passport-photo-maker',
+  '/tools/pdf-to-word': '/pdf-to-word',
+  '/tools/pdf-to-word/': '/pdf-to-word',
+  '/tools/add-page-numbers-watermark-pdf': '/add-page-numbers-watermark-pdf',
+  '/tools/add-page-numbers-watermark-pdf/': '/add-page-numbers-watermark-pdf',
   '/tools/sign-pdf': '/sign-pdf',
   '/tools/sign-pdf/': '/sign-pdf',
   '/tools/image-converter': '/image-converter',

@@ -4,11 +4,12 @@
 
 ## Image Tools
 
-- [Image Compressor](https://tarumakstudio.com/image-compressor): Compress JPG, PNG and WebP images online — reduce file size by up to 80% with no visible quality loss. Free, browser-based, no uploads.
+- [Image Compressor](https://tarumakstudio.com/image-compressor): Compress JPG, PNG and WebP images online. Smart mode finds the lowest quality that still looks the same; PNGs shrink up to 80%. Batch, ZIP, no upload.
 - [Universal Image Converter](https://tarumakstudio.com/image-converter): Convert JPG, PNG, WebP, AVIF, HEIC, GIF and BMP images to JPG, PNG, WebP or AVIF. Convert many at once, download as ZIP. Free and private, no upload.
 - [Compress Image to Exact KB](https://tarumakstudio.com/compress-image-to-exact-kb): Compress a JPG, PNG or WebP image to a target size such as 20, 50 or 100 KB. Free and private: it runs in your browser and shows the real file size.
-- [Image Resizer](https://tarumakstudio.com/image-resizer): Resize images to exact pixel dimensions or percentage online. Batch resize multiple images while keeping the original aspect ratio.
-- [Image Cropper](https://tarumakstudio.com/image-cropper): Crop images online to any custom size or preset ratio (1:1, 16:9, 4:3). Preview before downloading — no software needed.
+- [Image Resizer](https://tarumakstudio.com/image-resizer): Resize images by pixels, percent, longest side or print size. Fit, crop or pad to exact sizes, presets, sharp Lanczos quality. Batch + ZIP, no upload.
+- [Image Cropper](https://tarumakstudio.com/image-cropper): Crop images online to any ratio, exact pixel size or social media preset. Rotate, straighten, crop to a circle and save as JPG, PNG or WebP. No upload.
+- [Passport Photo Maker](https://tarumakstudio.com/passport-photo-maker): Make passport and ID photos for India, the US, UK, Canada, Australia, Schengen and more. Crop, change the background, print sheets. Free, no upload.
 - [JPG to PNG Converter](https://tarumakstudio.com/jpg-to-png): Convert JPG to PNG online for free. Preserve transparency and get lossless quality — instant conversion, no uploads.
 - [PNG to JPG Converter](https://tarumakstudio.com/png-to-jpg): Convert PNG to JPG online to reduce file size for web and email. Adjust quality level before downloading.
 - [JPG to WebP Converter](https://tarumakstudio.com/jpg-to-webp): Convert JPG to WebP online — get files 25–35% smaller than JPG with the same visual quality. Works in all modern browsers.
@@ -39,6 +40,7 @@
 - [PNG to PDF Converter](https://tarumakstudio.com/png-to-pdf): Convert PNG images to PDF online. Preserves transparency as white background. Merge multiple PNGs into one document.
 - [PDF to Text Converter](https://tarumakstudio.com/pdf-to-text): Extract text from a PDF file online. Convert PDF to plain TXT for editing, copying or analysis — no software needed.
 - [Sign PDF Online](https://tarumakstudio.com/sign-pdf): Sign a PDF free: draw, type or upload your signature and place it on any page. It runs in your browser, so your document is never uploaded.
+- [Add Page Numbers & Watermark to PDF](https://tarumakstudio.com/add-page-numbers-watermark-pdf): Add page numbers and a text or image watermark to a PDF, with a live preview of the real result. Free, and it runs in your browser: no upload.
 - [PDF Password Protector](https://tarumakstudio.com/pdf-password-protect): Add password protection to a PDF online. Encrypt your PDF before sharing to prevent unauthorised access.
 - [PDF Unlock Tool](https://tarumakstudio.com/pdf-unlock): Remove the password from a PDF you own. Creates an unlocked copy that opens and prints without a password.
 - [PDF Page Rotator](https://tarumakstudio.com/pdf-page-rotator): Rotate PDF pages online — rotate individual pages or the entire document 90° or 180°. Download the corrected PDF.
@@ -48,6 +50,7 @@
 - [Multiple Images to PDF](https://tarumakstudio.com/images-to-pdf): Convert multiple images to a single PDF online. Drag in JPG, PNG or WebP files, reorder them and download.
 - [PDF Reader Web App](https://tarumakstudio.com/pdf-reader): Read and view PDF files online without downloading software. Navigate pages and zoom in — all in your browser.
 - [PDF to Excel Converter](https://tarumakstudio.com/pdf-to-excel): Convert PDF tables to Excel (.xlsx) online. Reconstructs rows and columns from real text positions, with OCR for scanned pages — free, private, no upload.
+- [PDF to Word Converter](https://tarumakstudio.com/pdf-to-word): Convert PDF to an editable Word document (.docx): text, headings, tables, images and layout, with OCR for scans. Free, runs in your browser: no upload.
 
 ## Converter Tools
 

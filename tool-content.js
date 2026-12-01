@@ -210,8 +210,11 @@ const WORKFLOW_NEXT = {
   'image-converter': ['image-compressor', 'compress-image-to-exact-kb', 'heic-to-jpg', 'image-resizer', 'png-to-svg', 'image-to-pdf'],
   'image-compressor': ['background-remover', 'image-resizer', 'png-to-webp', 'social-image-resizer'],
   'ocr-image-to-text': ['pdf-to-text', 'text-diff', 'word-counter', 'markdown-to-html'],
+  'add-page-numbers-watermark-pdf': ['pdf-merger', 'sign-pdf', 'pdf-password-protect', 'pdf-compressor', 'watermark-image', 'pdf-organizer'],
   'sign-pdf': ['pdf-merger', 'pdf-password-protect', 'pdf-compressor', 'jpg-to-pdf', 'scan-to-pdf', 'pdf-organizer'],
   'pdf-merger': ['pdf-compressor', 'pdf-splitter', 'pdf-page-rotator', 'pdf-to-excel', 'pdf-organizer'],
+  'passport-photo-maker': ['background-remover', 'image-cropper', 'compress-image-to-exact-kb', 'image-resizer', 'ai-photo-enhancer', 'image-to-pdf'],
+  'pdf-to-word': ['pdf-to-excel', 'pdf-to-text', 'word-to-pdf', 'ocr-image-to-text', 'pdf-compressor', 'pdf-merger'],
   'pdf-to-excel': ['pdf-to-text', 'ocr-image-to-text', 'pdf-merger', 'pdf-compressor'],
   'json-formatter': ['base64-encoder', 'regex-tester', 'url-encoder', 'timestamp-converter'],
   'og-image-gen': ['social-image-resizer', 'qr-code-generator', 'color-palette-gen', 'utm-builder'],
@@ -410,31 +413,50 @@ const TOOL_META = {
     tips: [],
     ctaVerb: 'Convert more images'
   },
+  'image-resizer': {
+    seoTitle: 'Image Resizer Online Free – Resize Photos in Pixels, % or cm',
+    lead: 'Change the size of one image or a whole batch: by pixels, percentage, longest side or print size. Fit, crop or pad to an exact size without distortion, use a preset, and get sharp results. Your images never leave your device.',
+    variant: 'A', accent: '#22d3ee',
+    benefits: [
+      ['gem', 'Exact sizes, no distortion', 'Fit, fill and crop, or pad to any size; only Stretch changes proportions, and only if you choose it.'],
+      ['layers', 'Every way to size', 'Pixels, percent, longest or shortest side, print size in cm, mm or inches, and presets.'],
+      ['zap', 'Sharp Lanczos quality', 'Cleaner edges than simple scaling, computed in the background so the page stays responsive.'],
+      ['monitor', 'Nothing is uploaded', 'Up to 200 images resized in your browser and downloaded as a ZIP.']
+    ],
+    features: ['Pixels, percent, longest or shortest side', 'Print size in cm, mm or inches with DPI', 'Fit, fill and crop, pad or stretch', 'Social media, screen and print presets', 'Lanczos resampling', 'Batch resize with ZIP download'],
+    useCases: [
+      ['Social media', 'Making photos exactly 1080 × 1350 or 1280 × 720 without squashing them.'],
+      ['Websites and e-mail', 'Bringing a folder of photos down to 1920 or 1200 px wide before uploading.'],
+      ['Prints', 'Preparing 6 × 4 in or A4 prints at 300 DPI, with portrait photos kept upright.'],
+      ['Forms and portals', 'Meeting a required pixel size for an application or profile.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Resize more images'
+  },
   'image-compressor': {
+    seoTitle: 'Image Compressor Online Free – Compress JPG, PNG & WebP',
+    lead: 'Make images much smaller without making them look worse. Smart mode tests each image and keeps the smallest file that still looks the same, PNGs shrink like with TinyPNG, and you can compare before and after. Everything runs on your device.',
     hero: 'compare', heroVariant: 'meter', variant: 'A', accent: '#22d3ee',
     benefits: [
-      ['zap', 'You control the trade-off', 'A real 10\u2013100% quality slider \u2014 not a fixed "high/medium/low" preset guessing what you need.'],
-      ['gem', 'JPG or WebP output', 'Choose the smaller JPG for maximum compatibility, or WebP for the best size-to-quality ratio in modern browsers.'],
-      ['monitor', 'Processed on your device', 'Compression runs locally in your browser \u2014 your images are never uploaded to a server.'],
-      ['layers', 'See the size drop in real numbers', 'The result shows the actual before/after file size, not a vague "optimized" label.']
+      ['gem', 'Smart quality per image', 'Each image gets the lowest quality that still looks the same, checked with SSIM.'],
+      ['layers', 'Real PNG compression', 'PNGs are reduced to an optimised palette and usually shrink by 50 to 80%, with transparency kept.'],
+      ['zap', 'Batch, resize and ZIP', 'Up to 200 images at once, optional resizing and one ZIP download.'],
+      ['monitor', 'Nothing is uploaded', 'Everything runs in your browser, and EXIF and GPS data are removed.']
     ],
-    features: ['10\u2013100% quality slider', 'JPG or WebP output', 'Multiple images per session', 'No sign-up required', 'No watermark added', 'Works on JPG, PNG and WebP input'],
+    features: ['Smart mode with three quality goals', 'Manual quality and PNG colour count', 'JPG, PNG, WebP and AVIF output', 'Resize to a longest side', 'Before and after comparison up to 200%', 'Download all as ZIP'],
     useCases: [
-      ['Website performance', 'Shrinking hero images and galleries so a page actually hits good Core Web Vitals scores.'],
-      ['Email attachments', 'Getting a photo under an inbox\u2019s attachment size limit without visibly losing quality.'],
-      ['Faster page loads on mobile data', 'Meaningfully smaller downloads for visitors on a slow or metered connection.'],
-      ['Bulk prep before upload', 'Getting a batch of photos ready for a CMS or platform with its own size limits.']
+      ['Faster websites', 'Shrinking product photos and blog images so pages load quickly.'],
+      ['E-mail and chat', 'Sending a batch of photos without hitting attachment limits.'],
+      ['Logos and screenshots', 'Cutting PNG graphics to a fraction of their size without losing transparency.'],
+      ['Uploads and forms', 'Getting photos small enough for portals that limit file size.']
     ],
-    howTo: [
-      ['Drop in one or more images', 'JPG, PNG or WebP \u2014 drag them in or click to browse. Nothing is uploaded.'],
-      ['Set the quality slider', 'Start around 75% and watch the live preview \u2014 you will usually find you can go lower than expected before it looks different.'],
-      ['Pick JPG or WebP as the output', 'WebP gives the smaller file for the same visual quality in any modern browser; JPG is the safer choice for maximum compatibility.'],
-      ['Compress and compare the sizes', 'The before/after file size is shown directly \u2014 adjust the slider again if you want to push it further.'],
-      ['Download the result', 'The compressed file is ready instantly \u2014 it never left your device during processing.']
-    ],
+    howTo: [],
+    tips: [],
     relatedComparisons: ['tarumak-vs-tinypng'],
-    ctaVerb: 'Compress another image'
+    ctaVerb: 'Compress more images'
   },
+
 
   'ocr-image-to-text': {
     hero: 'scan', variant: 'C', accent: '#22d3ee',
@@ -464,6 +486,91 @@ const TOOL_META = {
     ctaVerb: 'Extract more text'
   },
 
+  'image-cropper': {
+    seoTitle: 'Image Cropper Online Free – Crop Photos to Any Size or Ratio',
+    lead: 'Crop any picture to exactly what you need: drag the box, pick a ratio or a social media size, or type the pixels. Rotate, straighten or crop to a circle, then save as JPG, PNG or WebP. Your image never leaves your device.',
+    variant: 'A', accent: '#22d3ee',
+    benefits: [
+      ['gem', 'Pixel-exact crops', 'Without resizing, the crop is an exact copy of the original pixels at full resolution.'],
+      ['layers', 'Every common size', 'Ratios, custom ratios, typed pixel values and presets for Instagram, YouTube, X, LinkedIn and print.'],
+      ['zap', 'Rotate, straighten, circle', 'Turn, flip or level a photo and crop it to a circle, with no empty corners.'],
+      ['monitor', 'Nothing is uploaded', 'The image is cropped in your browser and never leaves your device.']
+    ],
+    features: ['Free, fixed and custom aspect ratios', 'Exact X, Y, width and height in pixels', 'Social media and print presets', 'Rotate, flip and straighten', 'Circle crop with transparency', 'JPG, PNG or WebP with quality control'],
+    useCases: [
+      ['Social media posts', 'Cropping a photo to 1080 × 1350 for Instagram or 1280 × 720 for a YouTube thumbnail.'],
+      ['Profile pictures', 'Cutting a round avatar from a group photo.'],
+      ['Prints', 'Cropping to 6 × 4 or 8 × 10 inches at 300 DPI before ordering prints.'],
+      ['Documents and websites', 'Trimming a screenshot or product photo to the exact pixel size a page needs.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Crop another image'
+  },
+  'passport-photo-maker': {
+    seoTitle: 'Free Passport Photo Maker Online – Create Passport & ID Photos',
+    h1: 'Passport Photo Maker Online',
+    lead: 'Make a passport, visa or ID photo at home. Choose the country, let the face guide size and centre your photo, switch to a plain background if you need one, and print a sheet of copies at the exact size. Your photo never leaves your device.',
+    variant: 'A', accent: '#22d3ee',
+    benefits: [
+      ['gem', 'Official sizes', 'Presets for India, the US, the UK, Canada, Australia, Schengen and more, each with its head-size rule and source.'],
+      ['monitor', 'Nothing is uploaded', 'Face detection, background removal and the print sheet are all made in your browser.'],
+      ['layers', 'Print-ready sheets', 'A4, 4 × 6 in or custom paper, filled automatically, with crop marks, as PDF, JPG or PNG.'],
+      ['zap', 'Guided positioning', 'The face guide sizes and centres your head and checks the result as you move the photo.']
+    ],
+    features: ['Country and document presets', '300, 600 or custom DPI', 'Face-guided crop, zoom and rotate', 'White, light blue, grey or custom background', 'Brightness, contrast, exposure and sharpness', 'A4 and 4 × 6 photo sheets and PDF'],
+    useCases: [
+      ['Passport renewal', 'Printing two identical photos at the right size instead of visiting a studio.'],
+      ['Visa applications', 'Making a Schengen, US or China visa photo with the required background.'],
+      ['Online applications', 'Saving a photo in the exact pixel size a portal asks for, such as 630 × 810 px.'],
+      ['ID cards and forms', 'Photos for driving licences, student cards and exam forms in a custom size.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Make another photo'
+  },
+  'pdf-to-word': {
+    seoTitle: 'PDF to Word Converter Online Free – Convert PDF to DOCX',
+    lead: 'Turn a PDF into a Word document you can edit: real paragraphs, headings, tables and images, not pictures of pages. Scanned pages are read with OCR, and the whole conversion happens on your device.',
+    variant: 'A', accent: '#60a5fa',
+    benefits: [
+      ['gem', 'Real Word text', 'Paragraphs, headings and tables are written as editable Word content, not as pictures of pages.'],
+      ['monitor', 'Nothing is uploaded', 'The PDF is read and converted in your browser. It never reaches a server.'],
+      ['layers', 'Layout rebuilt', 'Font sizes, bold and italic, alignment, tables, images, headers, footers and two-column pages carry over.'],
+      ['zap', 'Scans too', 'Pages without text are recognised with OCR, so scanned PDFs become editable as well.']
+    ],
+    features: ['Editable .docx output', 'Headings, bold, italic and font sizes', 'Tables with borders and merged cells', 'Images, headers, footers and page numbers', 'Two-column layouts', 'OCR for scanned pages'],
+    useCases: [
+      ['Updating an old document', 'Getting a report or policy back into Word when only the PDF is left.'],
+      ['Editing a CV', 'Changing a CV that was saved as PDF without retyping it.'],
+      ['Reusing text from scans', 'Recognising a scanned letter so it can be quoted or corrected.'],
+      ['Working on contracts', 'Proposing changes to a PDF agreement in Word with tracked changes.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Convert another PDF'
+  },
+  'add-page-numbers-watermark-pdf': {
+    seoTitle: 'Add Page Numbers & Watermark to PDF Online Free',
+    lead: 'Number the pages of a PDF and add a watermark such as CONFIDENTIAL, DRAFT or your logo. The preview shows the real finished page while you change the settings, and nothing is uploaded.',
+    variant: 'A', accent: '#a78bfa',
+    benefits: [
+      ['gem', 'Preview equals download', 'Each preview is a real PDF page made with your settings by the same code as the download, so what you see is what you get.'],
+      ['monitor', 'Nothing is uploaded', 'The PDF is opened, previewed and changed in your browser. It never reaches a server.'],
+      ['layers', 'Numbers and watermark together', 'Add page numbers, a text or image watermark, or both, in one pass.'],
+      ['zap', 'The rest stays the same', 'Text stays selectable, links keep working and page sizes do not change.']
+    ],
+    features: ['Four number formats and six positions', 'Skip the cover, start at any number', 'Number only selected pages', 'Text or image watermark with transparency', 'Diagonal, centred, custom or tiled', 'In front of or behind the content'],
+    useCases: [
+      ['Reports and theses', 'Adding “Page 1 of 24” to a document assembled from several files.'],
+      ['Drafts for review', 'Marking every page DRAFT or CONFIDENTIAL before sending it out.'],
+      ['Client proofs', 'Putting a faint logo across a portfolio or quote so it is clear who made it.'],
+      ['Court and office bundles', 'Numbering pages so everyone can refer to the same page in a meeting.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Edit another PDF'
+  },
   'sign-pdf': {
     seoTitle: 'Sign PDF Online Free – Add Your Signature to PDF | Tarumak Studio',
     lead: 'Add your signature to a PDF without printing it. Draw it, type it or upload a picture of it, place it on the page and download the signed copy. The document never leaves your device.',

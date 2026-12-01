@@ -31,6 +31,7 @@ const HERO_MAP = {
   'compress-image-to-exact-kb': { type: 'sizeReduction', from: '1.8 MB', to: '50 KB', saved: 'target met' },
   'image-resizer':      { type: 'dimension', from: '4000 \u00d7 3000', to: '1200 \u00d7 900' },
   'image-cropper':      { type: 'crop' },
+  'passport-photo-maker': { type: 'dimension', from: 'Any photo', to: '35 \u00d7 45 mm' },
   'image-converter': { type: 'formatConvert', from: 'HEIC', to: 'JPG' },
   'jpg-to-png':         { type: 'formatConvert', from: 'JPG', to: 'PNG' },
   'png-to-jpg':         { type: 'formatConvert', from: 'PNG', to: 'JPG', note: 'smaller' },
@@ -57,6 +58,7 @@ const HERO_MAP = {
   'pdf-compressor':        { type: 'sizeReduction', from: '9.1 MB', to: '2.4 MB', saved: '\u221274%' },
   'pdf-to-jpg':            { type: 'formatConvert', from: 'PDF', to: 'JPG' },
   'pdf-to-excel':          { type: 'formatConvert', from: 'PDF', to: 'XLSX' },
+  'pdf-to-word':           { type: 'formatConvert', from: 'PDF', to: 'DOCX' },
   'jpg-to-pdf':            { type: 'formatConvert', from: 'JPG', to: 'PDF' },
   'png-to-pdf':            { type: 'formatConvert', from: 'PNG', to: 'PDF' },
   'pdf-to-text':           { type: 'formatConvert', from: 'PDF', to: 'TXT' },
@@ -69,6 +71,7 @@ const HERO_MAP = {
   'images-to-pdf':         { type: 'mergeDocs', kind: 'images' },
   'pdf-reader':            { type: 'pagePreview' },
   'sign-pdf':              { type: 'pagePreview' },
+  'add-page-numbers-watermark-pdf': { type: 'pagePreview' },
 
   /* ─────────────────────── Converter Tools (10) ──────────────────────── */
   'txt-to-pdf':         { type: 'formatConvert', from: 'TXT', to: 'PDF' },

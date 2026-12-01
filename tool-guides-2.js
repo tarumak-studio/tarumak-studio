@@ -3,46 +3,66 @@
 module.exports = {
   /* ── Images ── */
   'image-compressor': {
-    lead: 'Make photos lighter for websites, e-mail and uploads. Set one quality for a whole batch, let the tool choose JPG or WebP, and see exactly how much each file shrank.',
+    lead: 'Make images much smaller without making them look worse. Smart mode tests each image and keeps the smallest file that still looks the same, PNGs shrink like with TinyPNG, and you can compare before and after. Everything runs on your device.',
     howTo: [
-      ['Add your images', 'JPG, PNG and WebP, one or many.'],
-      ['Set the quality', 'From 10% to 100%. The default of 75% is a good start for photos.'],
-      ['Choose the output', 'Automatic picks JPG, or WebP when the picture has transparency.'],
-      ['Compress and download', 'Each row shows the size before and after.']
+      ['Add your images', 'Drop in up to 200 JPG, PNG, WebP, AVIF or BMP files, or paste one with Ctrl + V. Compression starts at once.'],
+      ['Choose a goal', 'Smart compression with Balanced suits most uses. Choose Best quality for photos you zoom into, or Smallest file for strict upload limits. Manual quality is there if you prefer a fixed number.'],
+      ['Set format and size if needed', 'Keep the original format or switch to JPG, WebP or PNG, and reduce the longest side to, for example, 1920 pixels.'],
+      ['Check the result', 'Each row shows the size before and after, the quality used and how similar the result is. Press Compare to drag a divider over the image at up to 200%.'],
+      ['Download', 'Download images one by one or all together as a ZIP file.']
     ],
     sections: [
-      ['Files that cannot shrink', 'If compressing would make a file larger, the original is returned and marked as already optimised. This is common with images downloaded from social networks, which have been compressed before.'],
-      ['Finding the right quality', 'Try 75%, then 60%. Look at faces, text and smooth skies, where damage shows first. Below about 40% blocks and colour fringes become obvious.'],
-      ['PNG input', 'A PNG photo becomes a JPG and often loses most of its weight. A PNG with transparency becomes WebP so the see-through areas survive; choosing JPG fills them with white.'],
-      ['Compress or resize?', 'A 4,000 px photo shown at 800 px wastes most of its data. Reduce it with the Image Resizer first and compress afterwards. When a form names a limit in KB, use Compress Image to Exact KB.']
+      ['A quality chosen for each image', 'A single quality setting is too much for some images and too little for others. Smart mode tries several qualities per image, compares each result with the original using SSIM, a standard similarity measure, and keeps the smallest one that still passes. A minimum quality per goal protects fine texture that a similarity score can miss.'],
+      ['PNG compression that really works', 'Saving a PNG again rarely makes it smaller. Here the image is reduced to a palette of up to 256 well-chosen colours, with gentle dithering, and written as a compact indexed PNG, the method TinyPNG made popular. Logos, icons, screenshots and graphics usually shrink by 50 to 80%, and transparency is kept.'],
+      ['Never larger than before', 'If a file cannot get smaller in its own format, because it was already compressed hard, you get the original back, marked as already optimised. A photo saved as PNG is reported with a tip to save it as WebP or JPG instead.'],
+      ['Resize and compress together', 'A 4000-pixel photo shown 1200 pixels wide wastes most of its data. Setting a longest side reduces the size in sharp, high-quality steps before compressing, which often saves more than compression alone.'],
+      ['Private by design', 'Photos, screenshots and documents stay on your device. They are opened, compressed and zipped in your browser, and the downloaded files contain no EXIF data or GPS location.']
     ],
     faq: [
-      ['Does it keep the file format?', 'Automatic saves pictures without transparency as JPG and the others as WebP. Choose WebP to get WebP for everything. PNG is never the output, because it has no quality setting.'],
-      ['Are dimensions changed?', 'No, width and height stay the same.'],
-      ['Is photo information kept?', 'Compressed copies no longer contain location or camera data.'],
-      ['Why is my saving so small?', 'The picture was probably compressed already, or it contains a lot of fine detail such as foliage or grain.']
+      ['How does Smart compression choose the quality?', 'For every image it tries several qualities, decodes each result and compares it with the original using SSIM, a standard measure of how similar two images look. It keeps the smallest file that stays above the similarity level of your goal, and never goes below a minimum quality that protects fine detail such as skin and hair.'],
+      ['Which goal should I choose?', 'Balanced suits websites, e-mail and social media: at normal size the result looks the same as the original. Best quality is for photos you will zoom into or print. Smallest file is for uploads with tight limits, where slight softening of fine detail is acceptable.'],
+      ['Can it make PNG files smaller?', 'Yes. Like TinyPNG, it reduces a PNG to a palette of up to 256 colours and writes a new, compact PNG, which usually saves 50 to 80% on logos, icons, screenshots and graphics. Transparency is kept. If an image has 256 colours or fewer, this is lossless.'],
+      ['Why was my file kept as it is?', 'If compressing would make a file larger, or a PNG photo cannot be reduced to a palette without visible banding, you get the original back, marked as already optimised. For a photo saved as PNG, choose WebP or JPG as the output format to make it much smaller.'],
+      ['Will compressed images look worse?', 'With Balanced or Best quality, differences are not visible at normal viewing size. Use Compare to check: drag the divider over the image and zoom to 100% or 200%.'],
+      ['Can I compress many images at once?', 'Yes, up to 200 at a time. Each one gets its own quality, and you can download them one by one or all together as a ZIP file.'],
+      ['Can I resize images while compressing?', 'Yes. Set a longest side such as 1920 or 1280 pixels. Images are only made smaller, never enlarged, which often saves far more than compression alone.'],
+      ['Is my image uploaded?', 'No. Everything happens in your browser. The images never leave your device, and closing the page removes them.'],
+      ['Which formats are supported?', 'JPG, PNG, WebP, AVIF and BMP can be added. Results can be saved as the same format, JPG, WebP, PNG, or AVIF where the browser can create it. HEIC photos need converting with HEIC to JPG first, and GIFs have their own GIF Compressor.'],
+      ['Are EXIF data and location removed?', 'Yes. The compressed file contains only the image, so camera details and GPS location are removed. Photos are turned upright first, using their orientation information.'],
+      ['How do I get a file under an exact size, such as 50 KB?', 'Use Compress Image to Exact KB. It searches for the best quality that fits your size limit exactly.']
     ]
   },
+
   'image-cropper': {
-    lead: 'Cut a picture to the part that matters. Drag a box over the image, lock it to a common shape such as a square or 16:9, and save the crop at full resolution in the same format.',
+    lead: 'Crop any picture to exactly what you need: drag the box, pick a ratio or a social media size, or type the pixels. Rotate, straighten or crop to a circle, then save as JPG, PNG or WebP. Your image never leaves your device.',
     howTo: [
-      ['Open a JPG, PNG or WebP', 'A box appears over the picture.'],
-      ['Choose a shape', 'Free, 1:1, 4:3, 16:9 or 3:2.'],
-      ['Move and resize the box', 'Drag inside to move it and drag a corner to resize it. Touch works too.'],
-      ['Press Crop & download', 'The new dimensions are shown.']
+      ['Open an image', 'Drop in a JPG, PNG, WebP, AVIF, GIF or BMP, click to browse, or paste one with Ctrl + V.'],
+      ['Choose a shape or size', 'Pick Free, a ratio such as 1:1 or 16:9, a custom ratio, or a preset such as Instagram portrait or YouTube thumbnail. Circle makes a round crop.'],
+      ['Place the crop', 'Drag the box to move it, drag a handle to resize it, or draw a new box. For exact results, type X, Y, width and height in pixels.'],
+      ['Rotate or straighten if needed', 'Turn the image 90°, flip it, or use the Straighten slider to level a tilted horizon.'],
+      ['Choose the output and download', 'Keep the crop size or resize to a set size, pick JPG, PNG or WebP and the quality, check the preview, then download or copy it.']
     ],
     sections: [
-      ['Full resolution, not the preview', 'Large photos are displayed smaller so they fit the page, but the crop is taken from the original pixels.'],
-      ['Which shape for what', '1:1 for profile pictures and product tiles, 4:3 for presentations and many cameras, 3:2 for prints such as 6 × 4 inches, 16:9 for video thumbnails and wide headers.'],
-      ['Composing a better picture', 'Leave a little room in the direction a person is looking, keep horizons off the exact middle and avoid cutting people at the joints. A tighter crop is usually stronger than a wide one.']
+      ['An exact copy of your pixels', 'When you only crop, the result is cut straight from the original pixels, without resampling, so nothing gets softer. Large photos are shown smaller on screen, but the crop always uses the full-resolution image.'],
+      ['Ready-made sizes for social media and print', 'Presets set the shape and the final size at once: 1080 × 1080 and 1080 × 1350 for Instagram, 1080 × 1920 for Stories and Reels, 1280 × 720 for YouTube thumbnails, banners for X and LinkedIn, and 6 × 4, 5 × 7, 8 × 10 and A4 prints at 300 DPI, with the DPI written into the file.'],
+      ['Straighten without empty corners', 'Turning a photo by a few degrees leaves blank corners in most editors. Here the crop box is kept inside the rotated photo, and when you straighten it the box becomes the largest one that fits.'],
+      ['Circle crops for profile pictures', 'Choose Circle to cut a round image with a transparent background, saved as PNG or WebP. Most sites show profile pictures as circles, and this lets you see exactly what will be visible.'],
+      ['Which shape for what', '1:1 for profile pictures and product tiles, 4:5 for Instagram portrait posts, 9:16 for Stories, 16:9 for video thumbnails and wide headers, 3:2 for 6 × 4 inch prints and 4:3 for presentations.']
     ],
     faq: [
-      ['Does cropping reduce quality?', 'PNG crops are exact. JPG and WebP are saved once more, with no visible change in normal use.'],
-      ['Can I type exact pixel values?', 'No. Crop to the right shape, then set the size in the Image Resizer.'],
-      ['Can I crop to a circle?', 'Not here. Crop to a square; most sites apply the round mask themselves.'],
-      ['Is transparency kept?', 'Yes for PNG and WebP.']
+      ['Does cropping reduce quality?', 'No, if you keep the size. Without straightening or resizing, the crop is an exact copy of the original pixels. PNG stays lossless; JPG and WebP are saved once more at the quality you choose (92% by default), which is not visible in normal use.'],
+      ['Can I type exact pixel values?', 'Yes. Enter X, Y, width and height in pixels, or set an output size such as 1080 × 1080 and the crop box takes that shape.'],
+      ['Which aspect ratios and presets are there?', 'Free, the original ratio, 1:1, 4:5, 3:4, 2:3, 9:16, 16:9, 4:3, 3:2, 21:9 and any custom ratio, plus presets for Instagram, Stories, YouTube, X, LinkedIn, Pinterest, link previews, prints at 300 DPI and wallpapers.'],
+      ['Can I crop to a circle?', 'Yes. Choose Circle for a round crop with a transparent background, ideal for profile pictures. Saved as JPG, the corners are filled with a colour you pick.'],
+      ['Can I rotate or straighten a photo?', 'Yes. Turn it 90° either way, flip it, or straighten it by up to 45°. While straightening, the crop box stays inside the photo, so there are no empty corners.'],
+      ['Is my image uploaded?', 'No. The image is opened and cropped in your browser and never leaves your device.'],
+      ['Is transparency kept?', 'Yes, when you save as PNG or WebP. JPG has no transparency, so transparent areas are filled with the background colour you choose.'],
+      ['Which formats can I open?', 'JPG, PNG, WebP, AVIF, GIF (first frame) and BMP. You can also paste an image with Ctrl + V. HEIC photos must be converted to JPG first.'],
+      ['Are EXIF data and location kept?', 'No. The cropped file contains only the image, so camera details and GPS location are removed. The photo is turned upright first, using its orientation information.'],
+      ['Can I undo a change?', 'Yes. Undo and Redo cover moves, resizes, ratios, rotation and straightening. Ctrl + Z and Ctrl + Y work too.']
     ]
   },
+
   'jpg-to-png': {
     lead: 'Save JPG pictures as PNG when a program insists on it, or before editing, so that repeated saving no longer adds compression damage. Several files can be converted together.',
     howTo: [
@@ -226,6 +246,96 @@ module.exports = {
     ]
   },
   /* ── PDF ── */
+  'passport-photo-maker': {
+    lead: 'Make a passport, visa or ID photo at home. Choose the country, let the face guide size and centre your photo, switch to a plain background if you need one, and print a sheet of copies at the exact size. Your photo never leaves your device.',
+    howTo: [
+      ['Add a photo', 'Drop in a JPG, PNG or WebP, or take one with your phone camera. Use a recent, sharp, front-facing photo with even light.'],
+      ['Choose the country and document', 'The size, head height, background and source of each rule are shown. Pick 300 or 600 DPI, or a custom size.'],
+      ['Check the position', 'Auto-position sizes and centres your face. Drag, pinch or zoom until every check is green and the crown is inside the green band.'],
+      ['Set the background and light', 'Keep the original background or switch to white, light blue, light grey or your own colour. Small brightness and contrast changes are optional.'],
+      ['Download or print', 'Save the single photo as JPG or PNG, or make an A4 or 4 × 6 sheet of copies and download it as PDF, JPG or PNG.']
+    ],
+    sections: [
+      ['Exact size, measured in millimetres', 'Every passport rule is written in millimetres, so the tool works in millimetres too. The pixel size follows from the DPI you choose, and the DPI is written into the JPG and PNG files, so print software uses the right size. In the PDF sheet each photo is placed at its exact position on the page.'],
+      ['Photo size is not the whole rule', 'Besides the outer size, authorities check how large the head is, where the eyes are, the background, the light and your expression. The guide shows the head range for the selected document and checks size, centring, tilt and space above the head while you move the photo.'],
+      ['Background replacement that respects hair', 'The background is separated by an AI model that runs in your browser. Soft edges are kept, and colour from the old background is removed from strands of hair, so there is no grey halo on a white background. You can make the edge tighter or softer, compare with the original and undo. If the result is not clean, keep the original background.'],
+      ['A print sheet that fits the paper', 'Choose A4, Letter, a 4 × 6 or 5 × 7 inch photo print, or any size. The tool fits as many photos as possible with the margin and spacing you set, adds crop marks and a 50 mm line so you can check the print with a ruler.'],
+      ['Private by design', 'A passport photo is personal data. Here it is processed only on your device: nothing is uploaded, nothing is stored, and removing the photo or closing the page clears it.']
+    ],
+    faq: [
+      ['Will my photo be accepted?', 'This tool sets the exact photo size and helps you meet the published head-size rules, but no website can guarantee acceptance. The authority also checks lighting, expression, focus, how recent the photo is and whether it was edited. Read the current rules for your document before you print.'],
+      ['Is my photo uploaded?', 'No. Cropping, background changes, adjustments, sheets and PDFs are all made in your browser. Face detection uses a 3.7 MB model from this site, and background removal downloads an AI model of about 90 MB once and keeps it in your browser cache. Your photo is never sent.'],
+      ['Which countries and documents are included?', 'India passport, India visa and OCI, US passport and visa, UK passport, Canada passport, Australia passport, Schengen visa, Germany passport and ID, China visa and Japan passport. For anything else, choose Custom size and enter the width, height and head size.'],
+      ['What is the difference between photo size and head size?', 'Photo size is the paper size of the print, for example 35 × 45 mm. Head size is how large your head must appear inside it, usually measured from the bottom of the chin to the top of the head. Both must be right; the guides show the allowed head range.'],
+      ['Can I change the background to white?', 'Yes. Choose White, Light blue, Light grey or any colour. Hair keeps its soft edge, you can make the edge softer or tighter, compare before and after, and undo. Some authorities do not accept digitally edited photos; if yours does not, keep the original background and take the photo against a plain wall.'],
+      ['Should I choose 300 or 600 DPI?', '300 DPI is what photo labs and most printers need. 600 DPI gives a larger file with more detail, useful only if your photo is sharp enough. The physical size of the print is the same either way.'],
+      ['How do I print the photos at the right size?', 'Download the Sheet PDF and print it at 100% or “Actual size”, not “Fit to page”. Then measure the 50 mm line on the sheet with a ruler. For a photo lab, order a 4 × 6 inch print of the 4 × 6 sheet JPG without cropping.'],
+      ['Can I make a photo for an online application?', 'Yes. Presets with an online format, such as the India passport (630 × 810 px, up to 250 KB) or the US visa (600 × 600 px), have a button that saves a JPG in exactly that size.'],
+      ['Does it work on a phone?', 'Yes. Take a photo with the camera or choose one from your gallery, then drag with one finger to move it and pinch to zoom.'],
+      ['Can I smile or wear glasses?', 'Most countries ask for a neutral expression with the mouth closed. Glasses are not allowed for US passports and are discouraged in many other countries, so remove them if you can.'],
+      ['Why does the head guide look slightly off?', 'The tool estimates the top of the head from the face, because hair hides it. If your hair is very full or very short, move or zoom the photo until the crown sits inside the green band.']
+    ]
+  },
+  'pdf-to-word': {
+    lead: 'Turn a PDF into a Word document you can edit: real paragraphs, headings, tables and images, not pictures of pages. Scanned pages are read with OCR, and the whole conversion happens on your device.',
+    howTo: [
+      ['Open your PDF', 'Drop it in or click to browse. You see its size, number of pages and whether it contains text or is scanned.'],
+      ['Choose the settings', 'Keep layout for a Word file that looks like the PDF, or Editable text for one flowing document. Choose images, tables, OCR and which pages.'],
+      ['Convert to Word', 'Press Convert to Word. The progress shows each page as it is read, recognised and written.'],
+      ['Check the result', 'The tool checks the finished file and shows what it found: paragraphs, headings, tables and images, and the first lines of text.'],
+      ['Download the .docx', 'Press Download Word (.docx) and open it in Word, LibreOffice, Google Docs or Pages.']
+    ],
+    sections: [
+      ['Editable text, not screenshots', 'Some converters put a picture of each page into Word, which looks right but cannot be edited. This tool reads the text, its position, size and font from the PDF and writes it as Word paragraphs with real styles, so you can change a word, a heading or a table cell straight away.'],
+      ['How the layout is rebuilt', 'A PDF only says where each piece of text goes. The converter groups text into lines and paragraphs, finds headings by their size, detects alignment and indents, spots two-column pages by the empty space between the columns, and turns lines drawn around cells into Word tables.'],
+      ['Scanned PDFs and OCR', 'A scanned page is a photo of paper and contains no text. When a page has no text layer, it is rendered and read by Tesseract, an open-source OCR engine that runs in your browser. The result is editable, but OCR can misread characters, so check figures and names.'],
+      ['Private by design', 'Contracts, CVs and statements are the kind of PDFs people convert most, and the kind that should not be uploaded. Here the PDF is opened, analysed and turned into a Word file by your browser. Closing the page removes it.'],
+      ['What to expect', 'Reports, letters, articles and simple forms convert well. Highly designed layouts, text in boxes placed freely on the page, charts and tables without lines are simplified. Mathematical formulas come out as plain text.']
+    ],
+    faq: [
+      ['Is the Word file really editable, or are the pages pictures?', 'It is real, editable text. Words, headings and tables are written as Word paragraphs and tables that you can change, restyle and search. Only images that were images in the PDF stay images.'],
+      ['Is my PDF uploaded?', 'No. The PDF is read and converted in your browser, and the Word file is made there too. Nothing is sent to a server. For scanned pages, only the free OCR program and its English language data are downloaded once; your page is not.'],
+      ['What is kept from the PDF?', 'Text and paragraphs, headings, font sizes, bold and italic, alignment, line spacing, tables with borders, images, page sizes and margins, page breaks, repeated headers and footers with page numbers, and two-column layouts.'],
+      ['What is “Keep layout” and what is “Editable text”?', 'Keep layout starts every PDF page on a new Word page and keeps two-column pages in two columns. Editable text makes one flowing document with columns read one after the other, which is easiest to rewrite.'],
+      ['Can it convert scanned PDFs?', 'Yes. Pages that are only an image are recognised with OCR (Tesseract) in your browser. English is available now. Recognised text can contain mistakes, so check names and numbers.'],
+      ['Will it look exactly like the PDF?', 'Not always. A PDF stores the position of every letter, while Word flows text into paragraphs. Simple documents come out close to the original; magazines, forms and designs with text boxes are simplified.'],
+      ['Are tables converted?', 'Tables drawn with lines are rebuilt as real Word tables, including merged cells across columns. Tables without any lines are kept as text with tabs, because their columns cannot be detected reliably.'],
+      ['Can I convert a password-protected PDF?', 'Yes, if you know the password. Enter it when asked; it is used only in your browser.'],
+      ['Can I convert only some pages?', 'Yes. Choose Selected pages and type them, for example “1-5, 8”.'],
+      ['Which fonts are used?', 'The PDF’s font names are matched to common fonts such as Arial, Times New Roman, Calibri or Courier New. If a font is not installed on your computer, Word shows a similar one.'],
+      ['How large can the PDF be?', 'Up to 200 MB. Long documents take longer, especially scanned ones, because each page is recognised separately. You can cancel at any time.']
+    ]
+  },
+  'add-page-numbers-watermark-pdf': {
+    lead: 'Number the pages of a PDF and add a watermark such as CONFIDENTIAL, DRAFT or your logo. The preview shows the real finished page while you change the settings, and nothing is uploaded.',
+    howTo: [
+      ['Open your PDF', 'Drop it in or click to browse. Password-protected files ask for their password.'],
+      ['Set the page numbers', 'Choose format, position, font, size and colour, which pages to number and whether to skip the cover.'],
+      ['Add a watermark', 'Type a text or choose a logo, then set opacity, rotation and placement: diagonal, centred, at a custom spot or repeated.'],
+      ['Check the preview', 'Go through the pages. What you see is the finished page, made by the same code as the download.'],
+      ['Apply and download', 'Press Apply changes, then Download PDF. Your original file is not changed.']
+    ],
+    sections: [
+      ['A preview you can trust', 'Many tools draw numbers over a picture of the page and hope the file looks the same. Here each preview is a real one-page PDF made with your settings and displayed by a PDF viewer, so positions, fonts, opacity and rotation in the preview are what you download.'],
+      ['Positions on every page size', 'Numbers and watermarks are placed relative to each page as you see it. A landscape page in a portrait document, a page turned by 90 degrees or a page with an unusual size gets its number in the same corner, the right way up.'],
+      ['Numbering that fits the document', 'Leave out the cover, start at any number, number only a range such as an appendix, and use “Page 1 of 10” for documents that people print. Text before and after the number lets you add a document name or a reference.'],
+      ['Watermarks that do their job', 'A diagonal text across the page is hard to crop away; a repeated pattern is harder still. A faint logo in a corner marks ownership without disturbing reading. Around 15 to 30 percent opacity keeps the text legible underneath.'],
+      ['What stays the same', 'Text stays selectable, links keep working and pages keep their size. The numbers and watermark are added on top of the page, or behind it if you choose, using fonts that every PDF reader already has.']
+    ],
+    faq: [
+      ['Does the preview match the downloaded PDF?', 'Yes. The preview is not a drawing over the page: the current page is turned into a real PDF with your settings, by the same code that writes the download, and that file is shown.'],
+      ['Is my PDF uploaded?', 'No. It is opened, previewed and changed in your browser. Nothing is sent to a server, and the file is gone when you close the page.'],
+      ['Which page number formats are there?', '1, 2, 3; Page 1; Page 1 of 10; and 01, 02, 03. You can add text before and after, for example “Report – ” or “ · Confidential”.'],
+      ['Can I leave out the cover page?', 'Yes. Tick “Skip the first page”. Numbering then starts on page 2 with the number you set under Start at, so choose 2 if the cover should still count.'],
+      ['Can I number only some pages?', 'Yes. Choose Selected pages and type them, for example “3-12”. “Page 1 of 10” counts only the numbered pages.'],
+      ['Can I use my logo as a watermark?', 'Yes. Switch the watermark to Image and choose a PNG or JPG. Transparent PNGs stay transparent. Set width, opacity, rotation and position, or repeat it across the page.'],
+      ['Can the watermark go behind the text?', 'Yes, choose Behind the page content. It works for text and drawings. On scanned pages the scan is a picture that covers the whole page, so a watermark behind it is hidden; keep it in front there.'],
+      ['Is the original text kept?', 'Yes. Nothing is converted to an image. Text stays selectable and searchable, links keep working and page sizes do not change.'],
+      ['Will the file get much bigger?', 'Hardly. Page numbers and text watermarks use fonts built into every PDF reader, so they add a few kilobytes. An image watermark is stored once, however many pages show it.'],
+      ['Which characters can I use?', 'Letters of Western European languages, digits and common punctuation. Other scripts and emoji are not available in the built-in PDF fonts; the tool tells you if your text contains one.'],
+      ['Can I process a password-protected PDF?', 'Yes, if you know the password. The new copy can be protected with the same password. Restrictions on editing or printing are not carried over.']
+    ]
+  },
   'sign-pdf': {
     lead: 'Add your signature to a PDF without printing it. Draw it, type it or upload a picture of it, place it on the page and download the signed copy. The document never leaves your device.',
     howTo: [

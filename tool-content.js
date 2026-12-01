@@ -414,30 +414,28 @@ const TOOL_META = {
     ctaVerb: 'Convert more images'
   },
   'image-compressor': {
+    seoTitle: 'Image Compressor Online Free – Compress JPG, PNG & WebP',
+    lead: 'Make images much smaller without making them look worse. Smart mode tests each image and keeps the smallest file that still looks the same, PNGs shrink like with TinyPNG, and you can compare before and after. Everything runs on your device.',
     hero: 'compare', heroVariant: 'meter', variant: 'A', accent: '#22d3ee',
     benefits: [
-      ['zap', 'You control the trade-off', 'A real 10\u2013100% quality slider \u2014 not a fixed "high/medium/low" preset guessing what you need.'],
-      ['gem', 'JPG or WebP output', 'Choose the smaller JPG for maximum compatibility, or WebP for the best size-to-quality ratio in modern browsers.'],
-      ['monitor', 'Processed on your device', 'Compression runs locally in your browser \u2014 your images are never uploaded to a server.'],
-      ['layers', 'See the size drop in real numbers', 'The result shows the actual before/after file size, not a vague "optimized" label.']
+      ['gem', 'Smart quality per image', 'Each image gets the lowest quality that still looks the same, checked with SSIM.'],
+      ['layers', 'Real PNG compression', 'PNGs are reduced to an optimised palette and usually shrink by 50 to 80%, with transparency kept.'],
+      ['zap', 'Batch, resize and ZIP', 'Up to 200 images at once, optional resizing and one ZIP download.'],
+      ['monitor', 'Nothing is uploaded', 'Everything runs in your browser, and EXIF and GPS data are removed.']
     ],
-    features: ['10\u2013100% quality slider', 'JPG or WebP output', 'Multiple images per session', 'No sign-up required', 'No watermark added', 'Works on JPG, PNG and WebP input'],
+    features: ['Smart mode with three quality goals', 'Manual quality and PNG colour count', 'JPG, PNG, WebP and AVIF output', 'Resize to a longest side', 'Before and after comparison up to 200%', 'Download all as ZIP'],
     useCases: [
-      ['Website performance', 'Shrinking hero images and galleries so a page actually hits good Core Web Vitals scores.'],
-      ['Email attachments', 'Getting a photo under an inbox\u2019s attachment size limit without visibly losing quality.'],
-      ['Faster page loads on mobile data', 'Meaningfully smaller downloads for visitors on a slow or metered connection.'],
-      ['Bulk prep before upload', 'Getting a batch of photos ready for a CMS or platform with its own size limits.']
+      ['Faster websites', 'Shrinking product photos and blog images so pages load quickly.'],
+      ['E-mail and chat', 'Sending a batch of photos without hitting attachment limits.'],
+      ['Logos and screenshots', 'Cutting PNG graphics to a fraction of their size without losing transparency.'],
+      ['Uploads and forms', 'Getting photos small enough for portals that limit file size.']
     ],
-    howTo: [
-      ['Drop in one or more images', 'JPG, PNG or WebP \u2014 drag them in or click to browse. Nothing is uploaded.'],
-      ['Set the quality slider', 'Start around 75% and watch the live preview \u2014 you will usually find you can go lower than expected before it looks different.'],
-      ['Pick JPG or WebP as the output', 'WebP gives the smaller file for the same visual quality in any modern browser; JPG is the safer choice for maximum compatibility.'],
-      ['Compress and compare the sizes', 'The before/after file size is shown directly \u2014 adjust the slider again if you want to push it further.'],
-      ['Download the result', 'The compressed file is ready instantly \u2014 it never left your device during processing.']
-    ],
+    howTo: [],
+    tips: [],
     relatedComparisons: ['tarumak-vs-tinypng'],
-    ctaVerb: 'Compress another image'
+    ctaVerb: 'Compress more images'
   },
+
 
   'ocr-image-to-text': {
     hero: 'scan', variant: 'C', accent: '#22d3ee',

@@ -35,10 +35,10 @@ const COMPARISONS = [
     competitor: 'Remove.bg',
     competitorUrl: 'https://www.remove.bg',
     tarumakTool: 'background-remover',
-    metaTitle: 'Remove.bg Closes 1 December 2026: What Now?',
-    metaDescription: 'Remove.bg’s website closes on 1 December 2026. What happens to credits, subscriptions and the API, and how Tarumak Studio and Canva compare as replacements.',
-    heroQuestion: 'Remove.bg is closing its website. What happens to your account, and what can you use instead?',
-    summary: 'Remove.bg states that its standalone website will no longer be available from 1 December 2026, 9:00 am CET. Background removal moves to Canva and API access to Leonardo.ai, both part of the same group. Tarumak Studio’s Background Remover is one alternative for single pictures: free, without an account, and processed in your browser. It does not replace the API or bulk processing. Statements about Remove.bg come from its own FAQ, read on 24 November 2026.',
+    metaTitle: 'Remove.bg Has Closed: What Now and Alternatives',
+    metaDescription: 'Remove.bg’s website closed on 1 December 2026. What happened to credits, subscriptions and the API, and how Tarumak Studio and Canva compare as replacements.',
+    heroQuestion: 'Remove.bg has closed its website. What happened to your account, and what can you use instead?',
+    summary: 'Remove.bg closed its standalone website on 1 December 2026, 9:00 am CET, as it had announced. Background removal moved to Canva and API access to Leonardo.ai, both part of the same group. Tarumak Studio’s Background Remover is one alternative for single pictures: free, without an account, and processed in your browser. It does not replace the API or bulk processing. Statements about Remove.bg come from its own FAQ, read on 24 November 2026, before the closure.',
     chooseUsIf: [
       'You cut out one picture at a time',
       'You do not want to upload the picture or create an account',
@@ -51,7 +51,7 @@ const COMPARISONS = [
       'You process pictures in bulk or automatically',
     ],
     featureTable: [
-      ['Available after 1 December 2026', true, 'Website and self-service API: no. Canva and Leonardo.ai: yes'],
+      ['Still available', true, 'Website and self-service API: no. Canva and Leonardo.ai: yes'],
       ['Runs in your browser (no upload)', true, false],
       ['Account required', 'Never', 'Canva may ask you to log in'],
       ['Free, full-size output', true, 'Canva: limited number of free high-resolution downloads'],
@@ -61,7 +61,7 @@ const COMPARISONS = [
       ['Download before first use', 'AI mode about 100 MB; Solid mode none', 'None'],
     ],
     detailedSections: [
-      ['What to do before 1 December', 'Use up pay-as-you-go credits: Remove.bg says unused ones expire on that date. Export your credit usage report and invoices from your account page, because accounts will not be accessible afterwards. Download any results you still need.'],
+      ['If you had an account', 'Remove.bg said that unused pay-as-you-go credits expire on 1 December 2026 and that accounts, invoices and usage reports are no longer accessible after that date. For questions about a payment, it named its support address on remove.bg.'],
       ['Subscriptions', 'According to Remove.bg, subscriptions end automatically and are not charged again. Annual plans with unused time are refunded proportionally to the original payment method, without any action on your part. A final monthly renewal on or after 1 November is free.'],
       ['API, plugins and desktop app', 'The self-service API stops accepting requests; Remove.bg offers a migration guide to Leonardo.ai. The Photoshop plugin and other integrations end too. For bulk work on the desktop it points to Canva. Enterprise API contracts are not affected.'],
       ['Quality', 'We have not run a controlled comparison and make no claim to be better. Remove.bg says Canva uses the same technology. Test your own difficult pictures, with hair, glass or motion blur, before you choose a replacement.'],
@@ -90,17 +90,17 @@ const COMPARISONS = [
       'Single hairs, glass and motion blur remain difficult',
     ],
     limitationsThem: [
-      'The website and self-service API close on 1 December 2026',
-      'Unused pay-as-you-go credits expire',
+      'The website and self-service API closed on 1 December 2026',
+      'Unused pay-as-you-go credits expired',
       'Pictures are processed on servers',
     ],
     faq: [
-      ['When does Remove.bg close?', 'Its website states 1 December 2026 at 9:00 am CET for the standalone website and the self-service API.'],
-      ['What happens to my credits?', 'Remove.bg says unused pay-as-you-go credits expire on 1 December 2026 and recommends using them before.'],
-      ['Will I get money back for an annual plan?', 'Remove.bg states that unused time is refunded proportionally and automatically to the original payment method.'],
+      ['When did Remove.bg close?', 'On 1 December 2026 at 9:00 am CET, according to its own announcement, for the standalone website and the self-service API.'],
+      ['What happened to my credits?', 'Remove.bg said unused pay-as-you-go credits expire on 1 December 2026.'],
+      ['Will I get money back for an annual plan?', 'Remove.bg stated that unused time is refunded proportionally and automatically to the original payment method.'],
       ['Is Tarumak Studio a replacement?', 'For single pictures, yes. For bulk processing and the API, no; look at Canva or Leonardo.ai.'],
     ],
-    verdict: 'Use your credits and save your invoices before 1 December. If you liked Remove.bg for its results and its bulk functions, Canva is the official successor and Leonardo.ai the one for developers. If you mainly need a quick cut-out without an account or upload, try our Background Remover with one of your own pictures first.',
+    verdict: 'If you liked Remove.bg for its results and its bulk functions, Canva is the official successor and Leonardo.ai the one for developers. If you mainly need a quick cut-out without an account or upload, try our Background Remover with one of your own pictures first.',
   },
 
   {
@@ -212,7 +212,7 @@ const COMPARISONS = [
       ['Quality and corrections', 'Both work automatically and both have a brush to erase leftovers or restore missing parts. We have not run a controlled comparison.'],
       ['Picture size', 'Canva’s help mentions a limit of 9 MB and reduces pictures above 10 megapixels. Our tool saves at the size of the original; very large pictures depend on the memory of your device.'],
       ['Privacy', 'Canva processes uploads on its servers under its terms and privacy policy. With us the picture stays on your device, and only the AI model is downloaded.'],
-      ['Remove.bg users', 'Remove.bg closes its website on 1 December 2026 and names Canva as its successor, with the same technology.'],
+      ['Remove.bg users', 'Remove.bg closed its website on 1 December 2026 and named Canva as its successor, with the same technology.'],
     ],
     useCases: [
       ['One product photo', 'Either. Ours needs no account.'],

@@ -22,51 +22,16 @@ function hasTransparency(img){
   return false;
 }
 
+/* ---------- Image Compressor -------------------------------------------------
+   Smart quality search (SSIM), PNG palette compression, resizing, ZIP and
+   before/after comparison live in compressor-engine.js, fetched only here. */
+var ICP_V='e610dfbf42';
 INIT['image-compressor']=function(panel){
-  const u=dz(panel,{accept:'image/png,image/jpeg,image/webp',multiple:true,formats:['JPG','PNG','WEBP'],sub:'Compress one image or many at once.'});
-  u.controls.innerHTML='<div class="ctrl"><label for="q">Quality · <span class="val" id="qv">75%</span></label><input type="range" id="q" min="10" max="100" value="75"></div><div class="ctrl"><label for="of">Output</label><select id="of"><option value="auto">Auto (JPG, or WebP if transparent)</option><option value="image/jpeg">JPG (smallest)</option><option value="image/webp">WebP (keeps transparency)</option></select></div><div class="ctrl-spacer"></div><button class="btn btn-primary" id="run">Compress images</button>';
-  let imgs=[];const q=$('#q',panel),qv=$('#qv',panel);q.oninput=()=>qv.textContent=q.value+'%';
-  let made=[];
-  dropzone(u.drop,u.file,fs=>{imgs=[...fs].filter(f=>/image\/(png|jpeg|webp)/.test(f.type));if(imgs.length)setStatus(u.status,imgs.length+' image(s) ready — set quality and compress.');else setStatus(u.status,'No JPG, PNG or WebP images found.',1);});
-  $('#run',panel).onclick=async()=>{if(!imgs.length){setStatus(u.status,'Drop some images first.',1);return;}
-    u.results.innerHTML='';u.results.classList.add('show');u.actions.innerHTML='';made=[];
-    const choice=$('#of',panel).value,ql=q.value/100;
-    let kept=0,flattened=0,failed=0,saved=0,total=0;
-    for(let n=0;n<imgs.length;n++){const f=imgs[n];
-      setStatus(u.status,'Compressing '+(n+1)+' / '+imgs.length+' — '+f.name);
-      try{
-        const img=await readImg(f);
-        const alpha=(f.type!=='image/jpeg')&&hasTransparency(img);
-        const type=choice==='auto'?(alpha?'image/webp':'image/jpeg'):choice;
-        const ext=type==='image/webp'?'webp':'jpg';
-        const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');
-        if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);if(alpha)flattened++;}
-        x.drawImage(img,0,0);
-        const blob=await new Promise(r=>c.toBlob(r,type,ql));
-        if(!blob)throw new Error('the browser could not encode this image');
-        const thumb=c.toDataURL('image/jpeg',.4);
-        total+=f.size;
-        if(blob.size>=f.size){
-          /* Never hand back a bigger file. */
-          kept++;
-          made.push({blob:f,name:f.name});
-          row(u.results,thumb,f.name,fmtBytes(f.size)+' · already optimised — compressing made it '+fmtBytes(blob.size)+', so the original is kept',()=>download(f,f.name));
-        }else{
-          const pct=Math.round((1-blob.size/f.size)*100);saved+=f.size-blob.size;
-          const nm=f.name.replace(/\.[^.]+$/,'')+'-min.'+ext;
-          made.push({blob:blob,name:nm});
-          row(u.results,thumb,nm,fmtBytes(f.size)+' <span class="arrow">&#8594;</span> '+fmtBytes(blob.size)+' <span class="save">−'+pct+'%</span>'+(type==='image/jpeg'&&alpha?' · transparency filled with white':''),()=>download(blob,nm));
-        }
-      }catch(e){failed++;row(u.results,'',f.name,'Could not compress this file · '+(e.message||'unknown error'),function(){});}
-    }
-    if(made.length>1){const b=document.createElement('button');b.className='btn btn-primary';b.style.marginTop='6px';b.textContent='Download all ('+made.length+')';
-      b.onclick=()=>made.forEach((m,i)=>setTimeout(()=>download(m.blob,m.name),i*250));u.actions.appendChild(b);}
-    const parts=['Done — '+(imgs.length-failed)+' image(s) processed'];
-    if(saved>0)parts.push(fmtBytes(saved)+' saved ('+Math.round(saved/total*100)+'%)');
-    if(kept)parts.push(kept+' already optimised, kept as is');
-    if(flattened)parts.push(flattened+' had transparency filled with white (choose WebP to keep it)');
-    if(failed)parts.push(failed+' failed');
-    setStatus(u.status,parts.join(' · ')+'.',failed&&failed===imgs.length);};
+  panel.innerHTML='<div class="status show">Loading the tool…</div>';
+  _loadScript('/compressor-engine.js?v='+ICP_V,'TarumakCompressor').then(function(fn){
+    if(!fn)throw new Error('missing');
+    fn(panel,{download:download,fmtBytes:fmtBytes,dropzone:dropzone,UP:UP,imgSizeProblem:imgSizeProblem});
+  }).catch(function(){panel.innerHTML='<div class="status show err">The tool could not be loaded. Check your connection and reload the page.</div>';});
 };
 
 INIT['image-resizer']=function(panel){

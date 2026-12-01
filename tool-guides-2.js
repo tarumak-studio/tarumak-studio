@@ -3,26 +3,36 @@
 module.exports = {
   /* ── Images ── */
   'image-compressor': {
-    lead: 'Make photos lighter for websites, e-mail and uploads. Set one quality for a whole batch, let the tool choose JPG or WebP, and see exactly how much each file shrank.',
+    lead: 'Make images much smaller without making them look worse. Smart mode tests each image and keeps the smallest file that still looks the same, PNGs shrink like with TinyPNG, and you can compare before and after. Everything runs on your device.',
     howTo: [
-      ['Add your images', 'JPG, PNG and WebP, one or many.'],
-      ['Set the quality', 'From 10% to 100%. The default of 75% is a good start for photos.'],
-      ['Choose the output', 'Automatic picks JPG, or WebP when the picture has transparency.'],
-      ['Compress and download', 'Each row shows the size before and after.']
+      ['Add your images', 'Drop in up to 200 JPG, PNG, WebP, AVIF or BMP files, or paste one with Ctrl + V. Compression starts at once.'],
+      ['Choose a goal', 'Smart compression with Balanced suits most uses. Choose Best quality for photos you zoom into, or Smallest file for strict upload limits. Manual quality is there if you prefer a fixed number.'],
+      ['Set format and size if needed', 'Keep the original format or switch to JPG, WebP or PNG, and reduce the longest side to, for example, 1920 pixels.'],
+      ['Check the result', 'Each row shows the size before and after, the quality used and how similar the result is. Press Compare to drag a divider over the image at up to 200%.'],
+      ['Download', 'Download images one by one or all together as a ZIP file.']
     ],
     sections: [
-      ['Files that cannot shrink', 'If compressing would make a file larger, the original is returned and marked as already optimised. This is common with images downloaded from social networks, which have been compressed before.'],
-      ['Finding the right quality', 'Try 75%, then 60%. Look at faces, text and smooth skies, where damage shows first. Below about 40% blocks and colour fringes become obvious.'],
-      ['PNG input', 'A PNG photo becomes a JPG and often loses most of its weight. A PNG with transparency becomes WebP so the see-through areas survive; choosing JPG fills them with white.'],
-      ['Compress or resize?', 'A 4,000 px photo shown at 800 px wastes most of its data. Reduce it with the Image Resizer first and compress afterwards. When a form names a limit in KB, use Compress Image to Exact KB.']
+      ['A quality chosen for each image', 'A single quality setting is too much for some images and too little for others. Smart mode tries several qualities per image, compares each result with the original using SSIM, a standard similarity measure, and keeps the smallest one that still passes. A minimum quality per goal protects fine texture that a similarity score can miss.'],
+      ['PNG compression that really works', 'Saving a PNG again rarely makes it smaller. Here the image is reduced to a palette of up to 256 well-chosen colours, with gentle dithering, and written as a compact indexed PNG, the method TinyPNG made popular. Logos, icons, screenshots and graphics usually shrink by 50 to 80%, and transparency is kept.'],
+      ['Never larger than before', 'If a file cannot get smaller in its own format, because it was already compressed hard, you get the original back, marked as already optimised. A photo saved as PNG is reported with a tip to save it as WebP or JPG instead.'],
+      ['Resize and compress together', 'A 4000-pixel photo shown 1200 pixels wide wastes most of its data. Setting a longest side reduces the size in sharp, high-quality steps before compressing, which often saves more than compression alone.'],
+      ['Private by design', 'Photos, screenshots and documents stay on your device. They are opened, compressed and zipped in your browser, and the downloaded files contain no EXIF data or GPS location.']
     ],
     faq: [
-      ['Does it keep the file format?', 'Automatic saves pictures without transparency as JPG and the others as WebP. Choose WebP to get WebP for everything. PNG is never the output, because it has no quality setting.'],
-      ['Are dimensions changed?', 'No, width and height stay the same.'],
-      ['Is photo information kept?', 'Compressed copies no longer contain location or camera data.'],
-      ['Why is my saving so small?', 'The picture was probably compressed already, or it contains a lot of fine detail such as foliage or grain.']
+      ['How does Smart compression choose the quality?', 'For every image it tries several qualities, decodes each result and compares it with the original using SSIM, a standard measure of how similar two images look. It keeps the smallest file that stays above the similarity level of your goal, and never goes below a minimum quality that protects fine detail such as skin and hair.'],
+      ['Which goal should I choose?', 'Balanced suits websites, e-mail and social media: at normal size the result looks the same as the original. Best quality is for photos you will zoom into or print. Smallest file is for uploads with tight limits, where slight softening of fine detail is acceptable.'],
+      ['Can it make PNG files smaller?', 'Yes. Like TinyPNG, it reduces a PNG to a palette of up to 256 colours and writes a new, compact PNG, which usually saves 50 to 80% on logos, icons, screenshots and graphics. Transparency is kept. If an image has 256 colours or fewer, this is lossless.'],
+      ['Why was my file kept as it is?', 'If compressing would make a file larger, or a PNG photo cannot be reduced to a palette without visible banding, you get the original back, marked as already optimised. For a photo saved as PNG, choose WebP or JPG as the output format to make it much smaller.'],
+      ['Will compressed images look worse?', 'With Balanced or Best quality, differences are not visible at normal viewing size. Use Compare to check: drag the divider over the image and zoom to 100% or 200%.'],
+      ['Can I compress many images at once?', 'Yes, up to 200 at a time. Each one gets its own quality, and you can download them one by one or all together as a ZIP file.'],
+      ['Can I resize images while compressing?', 'Yes. Set a longest side such as 1920 or 1280 pixels. Images are only made smaller, never enlarged, which often saves far more than compression alone.'],
+      ['Is my image uploaded?', 'No. Everything happens in your browser. The images never leave your device, and closing the page removes them.'],
+      ['Which formats are supported?', 'JPG, PNG, WebP, AVIF and BMP can be added. Results can be saved as the same format, JPG, WebP, PNG, or AVIF where the browser can create it. HEIC photos need converting with HEIC to JPG first, and GIFs have their own GIF Compressor.'],
+      ['Are EXIF data and location removed?', 'Yes. The compressed file contains only the image, so camera details and GPS location are removed. Photos are turned upright first, using their orientation information.'],
+      ['How do I get a file under an exact size, such as 50 KB?', 'Use Compress Image to Exact KB. It searches for the best quality that fits your size limit exactly.']
     ]
   },
+
   'image-cropper': {
     lead: 'Crop any picture to exactly what you need: drag the box, pick a ratio or a social media size, or type the pixels. Rotate, straighten or crop to a circle, then save as JPG, PNG or WebP. Your image never leaves your device.',
     howTo: [

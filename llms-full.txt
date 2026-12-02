@@ -63,6 +63,7 @@
 - [Image Collage Maker](https://tarumakstudio.com/image-collage): Create a photo collage online from multiple images. Choose grid layout, gaps and background color — download as PNG.
 - [Favicon Generator](https://tarumakstudio.com/favicon-generator): Generate favicons for your website from any image. Creates all required sizes (16x16 to 512x512) — free, instant.
 - [Word to PDF Converter](https://tarumakstudio.com/word-to-pdf): Convert .docx Word documents to PDF in your browser without uploading.
+- [JSON ↔ CSV / Excel Converter](https://tarumakstudio.com/json-csv-excel-converter): Convert JSON to CSV or Excel, CSV to JSON or Excel, and Excel to JSON or CSV. Nested JSON, multiple sheets, preview and search. Free, no upload.
 - [Markdown to HTML Converter](https://tarumakstudio.com/markdown-to-html): Convert Markdown to clean HTML with live preview.
 - [GIF Compressor](https://tarumakstudio.com/gif-compressor): Compress animated GIFs online for free. Reduce file size while preserving animation — browser-based, privacy-first, no uploads.
 

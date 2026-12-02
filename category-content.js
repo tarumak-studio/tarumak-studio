@@ -192,7 +192,7 @@ const CATEGORIES = {
     heroSubtitle: 'Documents, images and animations converted between formats \u2014 no install, no watching an upload progress bar for a file that never needed to leave your device.',
     leadParagraph: 'This collection covers the everyday file-conversion tasks that don\u2019t fit neatly under Image or PDF Tools: converting Word, plain text, HTML or Markdown into a shareable PDF, building an animated GIF or converting one to the smaller WebP format, generating a full set of favicon sizes from one image, or building a quick collage from several photos. Each tool runs entirely in your browser \u2014 conversion happens on your device, with no watermark added to the result and no software to install first.',
     stats: [
-      ['10', 'Free tools'],
+      ['12', 'Free tools'],
       ['100%', 'Runs locally'],
       ['0', 'Uploads required'],
       ['0', 'Watermarks'],
@@ -204,6 +204,7 @@ const CATEGORIES = {
     ],
     groups: [
       ['Document Converters', ['txt-to-pdf', 'html-to-pdf', 'word-to-pdf', 'markdown-to-html']],
+      ['Data Converters', ['json-csv-excel-converter']],
       ['Image & Animation', ['gif-maker', 'gif-compressor', 'gif-to-webp', 'webp-to-gif', 'image-collage', 'color-picker']],
       ['Web Assets', ['favicon-generator']],
     ],

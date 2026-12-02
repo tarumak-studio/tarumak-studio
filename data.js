@@ -324,6 +324,7 @@ const TOOL_ARTICLES={
   'base64-encoder':[['What can I encode with Base64?','Text strings, HTML, JavaScript, CSS and binary files such as images and PDFs. Base64-encoded images can be embedded directly in HTML or CSS without a separate file request.'],['Why is Base64 used?','It encodes binary data as ASCII text, making it safe to include inside JSON, HTML attributes, XML documents and email messages.'],['Does encoding increase file size?','Yes — Base64 encoding increases size by approximately 33%. It is a trade-off: convenience of inline embedding at the cost of size.']],
   'url-encoder':['utm-link-builder-guide','meta-tags-seo-guide'],
   'word-to-pdf':['how-to-convert-word-to-pdf','convert-jpg-to-pdf','best-free-pdf-tools-2026'],
+  'json-csv-excel-converter':['json-formatting-validation-guide'],
   'markdown-to-html':['markdown-to-html-guide','meta-tags-seo-guide','best-free-tools-designers-2026'],
   'text-diff':['how-to-compare-two-texts','best-free-tools-designers-2026'],
   'regex-tester':['regex-guide-for-beginners','how-to-compare-two-texts'],
@@ -397,6 +398,7 @@ const AI_SUMMARY={
   'color-converter':'This free color converter translates between HEX, RGB, RGBA, HSL, HSLA, HSB, and CSS named colors with instant updates across all formats.',
   'url-encoder':'This free URL encoder and decoder converts text to and from percent-encoded format for safe inclusion in URLs, query strings, and API requests.',
   'word-to-pdf':'This free Word to PDF converter changes .docx files to PDF directly in your browser without uploading them to any server.',
+  'json-csv-excel-converter':'This free JSON, CSV and Excel converter turns JSON into CSV or XLSX, CSV into JSON or XLSX, and Excel workbooks (.xlsx and .xls) into JSON or CSV in the browser. Nested JSON is flattened into dot columns and can be rebuilt; CSV quoting, delimiters and multiple worksheets are handled; a searchable, sortable preview lets you choose columns. Nothing is uploaded.',
   'markdown-to-html':'This free Markdown to HTML converter transforms Markdown text to clean HTML with a live preview pane and one-click copy, processed in your browser.',
   'text-diff':'This free text diff checker compares two texts word-by-word and highlights every addition, deletion and change between them, processed entirely in your browser.',
   'regex-tester':'This free regex tester tests regular expressions against any string in real time, highlighting all matches and showing capture group values, processed in your browser.',
@@ -539,6 +541,7 @@ const TOOLS=[
 
   /* ── New tools batch 2 ── */
   ['word-to-pdf','Word to PDF Converter','converter','Convert Word (.docx) documents to PDF directly in your browser. No upload — files stay on your device.',['DOCX','PDF','CONVERT']],
+  ['json-csv-excel-converter','JSON ↔ CSV / Excel Converter','converter','Convert JSON to CSV or Excel, CSV to JSON or Excel, and Excel to JSON or CSV. Nested JSON, multiple sheets, preview and search. Free, no upload.',['JSON','CSV','XLSX']],
   ['markdown-to-html','Markdown to HTML Converter','converter','Convert Markdown text to clean HTML instantly. Preview the output and copy the generated HTML code.',['MARKDOWN','HTML','PREVIEW']],
   ['text-diff','Text Diff Checker','developer','Compare two texts and highlight every addition, deletion and change between them.',['DIFF','COMPARE','TEXT']],
   ['regex-tester','Regex Tester','developer','Test regular expressions against any string. See matches highlighted in real time with capture group details.',['REGEX','PATTERN','TEST']],
@@ -642,6 +645,18 @@ FAQ['word-to-pdf']=[
   ["How are page breaks decided?","The tool measures every paragraph, heading, list item and table row before generating the PDF, and only breaks a page at one of those boundaries \u2014 never through the middle of a paragraph or table row. It does not yet read explicit \u201cinsert page break\u201d marks from the original Word document; very long single elements (e.g. one huge image) may still span awkwardly if no natural break exists nearby."],
   ["What if my document uses custom named styles?","Standard styles (Heading 1\u20134, Title, Subtitle, Quote, Strong, Emphasis) are mapped to matching PDF formatting. Highly customised or unusual Word template styles may render as plain paragraphs if Word uses non-standard style names."],
   ["Are my files uploaded anywhere?","No \u2014 reading the DOCX, converting it, and generating the PDF all happen locally in your browser. Nothing is sent to a server."]
+];
+FAQ['json-csv-excel-converter']=[
+  ['Which conversions does it do?','All six: JSON to CSV, CSV to JSON, JSON to Excel, Excel to JSON, CSV to Excel and Excel to CSV. You can also change a CSV file’s delimiter or reformat JSON. Every output is really converted, not renamed.'],
+  ['How is nested JSON turned into columns?','By default nested objects become dot columns, so {"address": {"city": "London"}} becomes a column named address.city, and arrays become numbered columns such as tags.0 and tags.1. You can keep objects or arrays as JSON text in one cell instead, join simple arrays into one cell, or give each item of an array of records its own row.'],
+  ['Can I get nested JSON back from a CSV or Excel file?','Yes. With Rebuild nested objects ticked, dot columns such as address.city become nested objects again and numbered columns such as tags.0 become arrays. Cells that contain JSON text are turned back into objects and arrays as well.'],
+  ['Does it handle commas, quotes and line breaks inside CSV values?','Yes. The CSV reader follows RFC 4180: values in double quotes may contain the delimiter, line breaks and doubled quotes. Comma, semicolon, tab and pipe delimiters are detected automatically, and you can choose one yourself.'],
+  ['Which Excel files can I open?','.xlsx and .xlsm files, and older .xls files from Excel 97–2003. Every worksheet is listed, hidden ones included, and you can preview and convert one sheet or all of them. Password-protected workbooks cannot be opened.'],
+  ['How are dates, numbers and empty cells handled?','Excel dates become ISO dates such as 2026-12-02, without time-zone shifts. Numbers stay numbers; text such as 007 or very long IDs stays text so nothing is lost. Empty cells become null, empty text or are left out of the JSON, as you choose.'],
+  ['Is formatting kept when converting from or to Excel?','No. The converter carries cell values and the table structure. Colours, fonts, merged-cell layout, formulas, charts and images are not converted; formulas are exported as their last calculated values. Excel files it creates have real numbers and dates, column widths and a filter on the header row.'],
+  ['Can I choose columns or rows to export?','Yes. Untick any column in the preview to leave it out. If you search, you can export only the matching rows, and the rows are exported in the order you sorted them.'],
+  ['How large can my file be?','Up to 150 MB. The data is read and converted in a background worker, and the preview shows 100 rows per page, so the page stays responsive. Excel itself allows at most 1,048,576 rows per sheet.'],
+  ['Is my data uploaded?','No. Files and pasted data are processed in your browser and never leave your device. Only the Excel reader library is downloaded from a public CDN when an Excel file is involved.']
 ];
 FAQ['pdf-to-excel']=[
   ["How does the table extraction work?","The tool reads each text run's real position on the page from the PDF's own content stream, then groups runs into rows by shared vertical position and into columns by shared horizontal start position \u2014 the same technique used by well-known open-source PDF table tools. It works well on clean, evenly-spaced tabular data (invoices, exports from spreadsheets, bank statements). It does not detect tables via drawn ruling lines, so very unusual layouts may need manual cleanup afterward."],

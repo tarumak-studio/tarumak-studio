@@ -770,6 +770,18 @@ INIT['word-to-pdf']=function(panel){
 };
 
 /* 2 ── Markdown to HTML */
+/* ---------- JSON <-> CSV / Excel Converter ---------------------------------
+   Reading, preview and conversion live in datacv-engine.js, which also runs
+   as a Web Worker. SheetJS is loaded only when an Excel file is involved. */
+var DCV_V='db51b1da88';
+INIT['json-csv-excel-converter']=function(panel){
+  panel.innerHTML='<div class="status show">Loading the tool\u2026</div>';
+  _loadScript('/datacv-engine.js?v='+DCV_V,'TarumakDataConverter').then(function(fn){
+    if(!fn)throw new Error('missing');
+    fn(panel,{download:download,fmtBytes:fmtBytes,UP:UP,loadScript:_loadScript});
+  }).catch(function(){panel.innerHTML='<div class="status show err">The tool could not be loaded. Check your connection and reload the page.</div>';});
+};
+
 INIT['markdown-to-html']=function(panel){
   panel.innerHTML=''
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px">'

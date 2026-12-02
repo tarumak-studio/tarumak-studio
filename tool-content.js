@@ -215,6 +215,7 @@ const WORKFLOW_NEXT = {
   'pdf-merger': ['pdf-compressor', 'pdf-splitter', 'pdf-page-rotator', 'pdf-to-excel', 'pdf-organizer'],
   'passport-photo-maker': ['background-remover', 'image-cropper', 'compress-image-to-exact-kb', 'image-resizer', 'ai-photo-enhancer', 'image-to-pdf'],
   'pdf-to-word': ['pdf-to-excel', 'pdf-to-text', 'word-to-pdf', 'ocr-image-to-text', 'pdf-compressor', 'pdf-merger'],
+  'json-csv-excel-converter': ['json-formatter', 'pdf-to-excel', 'text-diff', 'markdown-to-html'],
   'pdf-to-excel': ['pdf-to-text', 'ocr-image-to-text', 'pdf-merger', 'pdf-compressor'],
   'json-formatter': ['base64-encoder', 'regex-tester', 'url-encoder', 'timestamp-converter'],
   'og-image-gen': ['social-image-resizer', 'qr-code-generator', 'color-palette-gen', 'utm-builder'],
@@ -506,6 +507,28 @@ const TOOL_META = {
     howTo: [],
     tips: [],
     ctaVerb: 'Crop another image'
+  },
+  'json-csv-excel-converter': {
+    seoTitle: 'JSON to CSV & Excel Converter – CSV and Excel to JSON, Free',
+    h1: 'JSON, CSV and Excel Converter',
+    lead: 'Convert between JSON, CSV and Excel in both directions. Nested JSON becomes clear columns and can be rebuilt, CSV quotes and delimiters are handled properly, and every worksheet can be previewed, searched and exported. Your data never leaves your device.',
+    variant: 'A', accent: '#a3e635',
+    benefits: [
+      ['layers', 'All six directions', 'JSON to CSV or Excel, CSV to JSON or Excel, Excel to JSON or CSV, with real conversion, not renamed files.'],
+      ['gem', 'Nested JSON done right', 'Dot columns, numbered array columns, JSON text or one row per item, and a way back to nested JSON.'],
+      ['zap', 'Preview before you export', 'Search, sort and pick columns in a paged table that stays fast with hundreds of thousands of rows.'],
+      ['monitor', 'Nothing is uploaded', 'Files and pasted data are converted in your browser.']
+    ],
+    features: ['JSON, JSON Lines, CSV, TSV, XLSX and XLS input', 'Comma, semicolon, tab and pipe delimiters', 'Flatten and rebuild nested JSON', 'Worksheet preview and selection, or all sheets', 'Search, sort and column selection', 'Excel output with real numbers and dates'],
+    useCases: [
+      ['APIs to spreadsheets', 'Opening a JSON export from an API or database in Excel or Google Sheets.'],
+      ['Spreadsheets to code', 'Turning a product list or price sheet into JSON for a website or app.'],
+      ['Data clean-up', 'Picking the columns and rows you need and saving them with a different delimiter.'],
+      ['Imports and migrations', 'Preparing CSV for a CRM, shop or newsletter tool that expects a set format.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Convert another file'
   },
   'passport-photo-maker': {
     seoTitle: 'Free Passport Photo Maker Online – Create Passport & ID Photos',

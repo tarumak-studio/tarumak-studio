@@ -51,6 +51,7 @@ const LIB_BY_SLUG = {
   'qr-code-generator': 'QRCode.js',
   'word-to-pdf': 'mammoth + jsPDF',
   'markdown-to-html': 'marked',
+  'json-csv-excel-converter': 'SheetJS (for Excel files)',
   'gif-maker': 'gif.js',
   'gif-to-webp': 'gif.js',
   'webp-to-gif': 'gif.js'

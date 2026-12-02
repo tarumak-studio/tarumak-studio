@@ -85,6 +85,7 @@ const HERO_MAP = {
   'favicon-generator':  { type: 'favicon', from: 'IMAGE', to: 'ICO' },
   'word-to-pdf':        { type: 'formatConvert', from: 'DOCX', to: 'PDF' },
   'markdown-to-html':   { type: 'formatConvert', from: 'MD', to: 'HTML' },
+  'json-csv-excel-converter': { type: 'formatConvert', from: 'JSON', to: 'XLSX' },
 
   /* ─────────────────────── Marketing Designer (8) ────────────────────── */
   'social-image-resizer': { type: 'dimension', from: '1080\u00d71080', to: '1080\u00d71920', note: '8+ platforms' },

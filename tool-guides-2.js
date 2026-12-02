@@ -246,6 +246,35 @@ module.exports = {
     ]
   },
   /* ── PDF ── */
+  'json-csv-excel-converter': {
+    lead: 'Convert between JSON, CSV and Excel in both directions. Nested JSON becomes clear columns and can be rebuilt, CSV quotes and delimiters are handled properly, and every worksheet can be previewed, searched and exported. Your data never leaves your device.',
+    howTo: [
+      ['Add your data', 'Drop in a .json, .csv, .tsv, .xlsx or .xls file, or switch to Paste data and paste JSON or CSV. Sample data shows how it works.'],
+      ['Check the preview', 'The table shows the rows and columns as they will be exported. Choose the worksheet, the delimiter, whether the first row holds column names, and how nested JSON is flattened.'],
+      ['Pick columns and rows', 'Untick columns you do not need, sort by any column and search to export only matching rows.'],
+      ['Choose the output', 'JSON, CSV or Excel, with options such as layout and indentation, delimiter and header row, or real Excel numbers and dates.'],
+      ['Convert and download', 'Press Convert, check the result and download it, or copy JSON and CSV to the clipboard.']
+    ],
+    sections: [
+      ['Nested JSON in a flat table', 'A CSV file or a worksheet is a grid, but JSON can nest objects and arrays. Nested objects become dot columns, such as address.city, and arrays become numbered columns, such as tags.0 and tags.1, so nothing is lost. If you prefer, objects or arrays can stay as JSON text in one cell, simple lists can be joined, or every item of an array of records can get its own row.'],
+      ['Back to nested JSON', 'Converting the table back, dot columns are rebuilt into objects and numbered columns into arrays, and JSON text in cells is turned back into objects. A file that went from JSON to CSV and back keeps its structure, with numbers, true and false, and null intact.'],
+      ['CSV the way spreadsheets write it', 'Values in quotes may contain commas, line breaks and doubled quotes. The delimiter is detected from the first lines and can be changed, text that is not valid UTF-8 is read as Windows-1252, and when writing, quotes are added only where needed. A UTF-8 BOM helps older Excel versions show accents correctly.'],
+      ['Excel values without surprises', 'Dates are read from the cell format and written as ISO dates, numbers stay numbers, and codes such as 007 or long IDs stay text. When creating Excel files, numbers and ISO dates become real Excel values, columns get a sensible width and the header row a filter. Formatting, formulas and charts are not converted.'],
+      ['Large files stay responsive', 'Reading, searching, sorting and converting run in a background worker, and the preview shows 100 rows per page, so files with hundreds of thousands of rows do not freeze the page. Everything stays on your device.']
+    ],
+    faq: [
+      ['Which conversions does it do?', 'All six: JSON to CSV, CSV to JSON, JSON to Excel, Excel to JSON, CSV to Excel and Excel to CSV. You can also change a CSV file’s delimiter or reformat JSON. Every output is really converted, not renamed.'],
+      ['How is nested JSON turned into columns?', 'By default nested objects become dot columns, so {"address": {"city": "London"}} becomes a column named address.city, and arrays become numbered columns such as tags.0 and tags.1. You can keep objects or arrays as JSON text in one cell instead, join simple arrays into one cell, or give each item of an array of records its own row.'],
+      ['Can I get nested JSON back from a CSV or Excel file?', 'Yes. With Rebuild nested objects ticked, dot columns such as address.city become nested objects again and numbered columns such as tags.0 become arrays. Cells that contain JSON text are turned back into objects and arrays as well.'],
+      ['Does it handle commas, quotes and line breaks inside CSV values?', 'Yes. The CSV reader follows RFC 4180: values in double quotes may contain the delimiter, line breaks and doubled quotes. Comma, semicolon, tab and pipe delimiters are detected automatically, and you can choose one yourself.'],
+      ['Which Excel files can I open?', '.xlsx and .xlsm files, and older .xls files from Excel 97–2003. Every worksheet is listed, hidden ones included, and you can preview and convert one sheet or all of them. Password-protected workbooks cannot be opened.'],
+      ['How are dates, numbers and empty cells handled?', 'Excel dates become ISO dates such as 2026-12-02, without time-zone shifts. Numbers stay numbers; text such as 007 or very long IDs stays text so nothing is lost. Empty cells become null, empty text or are left out of the JSON, as you choose.'],
+      ['Is formatting kept when converting from or to Excel?', 'No. The converter carries cell values and the table structure. Colours, fonts, merged-cell layout, formulas, charts and images are not converted; formulas are exported as their last calculated values. Excel files it creates have real numbers and dates, column widths and a filter on the header row.'],
+      ['Can I choose columns or rows to export?', 'Yes. Untick any column in the preview to leave it out. If you search, you can export only the matching rows, and the rows are exported in the order you sorted them.'],
+      ['How large can my file be?', 'Up to 150 MB. The data is read and converted in a background worker, and the preview shows 100 rows per page, so the page stays responsive. Excel itself allows at most 1,048,576 rows per sheet.'],
+      ['Is my data uploaded?', 'No. Files and pasted data are processed in your browser and never leave your device. Only the Excel reader library is downloaded from a public CDN when an Excel file is involved.']
+    ]
+  },
   'passport-photo-maker': {
     lead: 'Make a passport, visa or ID photo at home. Choose the country, let the face guide size and centre your photo, switch to a plain background if you need one, and print a sheet of copies at the exact size. Your photo never leaves your device.',
     howTo: [

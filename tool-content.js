@@ -218,6 +218,7 @@ const WORKFLOW_NEXT = {
   'json-csv-excel-converter': ['json-formatter', 'pdf-to-excel', 'text-diff', 'markdown-to-html'],
   'pdf-to-excel': ['pdf-to-text', 'ocr-image-to-text', 'pdf-merger', 'pdf-compressor'],
   'json-formatter': ['base64-encoder', 'regex-tester', 'url-encoder', 'timestamp-converter'],
+  'color-contrast-checker': ['color-converter', 'color-palette-gen', 'css-gradient-gen', 'cta-button-gen'],
   'og-image-gen': ['social-image-resizer', 'qr-code-generator', 'color-palette-gen', 'utm-builder'],
   'word-to-pdf': ['pdf-compressor', 'pdf-merger', 'html-to-pdf', 'txt-to-pdf']
 };
@@ -507,6 +508,28 @@ const TOOL_META = {
     howTo: [],
     tips: [],
     ctaVerb: 'Crop another image'
+  },
+  'color-contrast-checker': {
+    seoTitle: 'Color Contrast Checker – WCAG AA & AAA Contrast Ratio, Free',
+    h1: 'Colour Contrast Checker (WCAG)',
+    lead: 'Check whether text and background colours have enough contrast for WCAG AA and AAA. Enter colours as HEX, RGB or HSL, see the exact ratio and a live preview, and get the closest accessible colours when a pair fails.',
+    variant: 'A', accent: '#facc15',
+    benefits: [
+      ['gem', 'The official WCAG formula', 'Relative luminance from linearised sRGB and (L1 + 0.05) / (L2 + 0.05), with exact thresholds and no rounding up.'],
+      ['layers', 'Every criterion at once', 'AA and AAA for normal and large text, plus 3:1 non-text contrast for buttons, fields and icons.'],
+      ['zap', 'Fixes, not just a fail', 'The closest colours that pass, keeping the hue, each with its measured ratio.'],
+      ['monitor', 'Nothing is uploaded', 'Everything is calculated in your browser.']
+    ],
+    features: ['HEX, RGB, HSL, CSS names and a colour picker', 'Formats stay in sync as you type', 'Copy, paste and swap colours', 'Live preview of text, buttons and form fields', 'Pass or fail for AA, AAA and non-text contrast', 'Accessible foreground and background suggestions'],
+    useCases: [
+      ['Design systems', 'Checking brand colours for text, buttons and links before they become tokens.'],
+      ['Accessibility reviews', 'Confirming a reported contrast issue and finding the nearest compliant colour.'],
+      ['Websites and apps', 'Picking text colours for light and dark themes that stay readable.'],
+      ['Documents and slides', 'Making sure coloured headings and callouts are readable for everyone.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Check another pair'
   },
   'json-csv-excel-converter': {
     seoTitle: 'JSON to CSV & Excel Converter – CSV and Excel to JSON, Free',

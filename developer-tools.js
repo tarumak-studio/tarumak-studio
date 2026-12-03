@@ -406,6 +406,17 @@ INIT['color-converter']=function(panel){
   render(parse('#6366f1'));
 };
 
+/* Colour Contrast Checker — the WCAG maths, colour inputs, preview and
+   suggestions live in contrast-engine.js, loaded only on this tool's page. */
+var CCC_V='a636549fc6';
+INIT['color-contrast-checker']=function(panel){
+  panel.innerHTML='<div class="status show">Loading the tool…</div>';
+  _loadScript('/contrast-engine.js?v='+CCC_V,'TarumakContrast').then(function(fn){
+    if(!fn)throw new Error('missing');
+    fn(panel,{toast:typeof toast==='function'?toast:null});
+  }).catch(function(){panel.innerHTML='<div class="status show err">The tool could not be loaded. Check your connection and reload the page.</div>';});
+};
+
 /* 10 — URL Encoder/Decoder */
 INIT['url-encoder']=function(panel){
   panel.innerHTML='<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn active" id="ue-enc-btn">Encode</button><button class="btn" id="ue-dec-btn">Decode</button></div>'

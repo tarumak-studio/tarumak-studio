@@ -107,7 +107,7 @@ const CATEGORIES = {
     heroSubtitle: 'Formatters, encoders, generators and validators for the small tasks that interrupt real work \u2014 no account, no ads gating the result.',
     leadParagraph: 'These are the small, recurring tasks that interrupt actual development and content work: formatting and validating JSON, encoding or decoding Base64 and URLs, generating a secure password, testing a regular expression against real sample text, converting between color formats, checking a timestamp, or writing SEO meta tags and structured data that actually validates. Every tool runs in your own browser tab \u2014 nothing you paste in is transmitted anywhere, and there\u2019s no daily rate limit tied to an account, because there\u2019s no server-side quota to hit in the first place.',
     stats: [
-      ['15', 'Free tools'],
+      ['16', 'Free tools'],
       ['100%', 'Runs locally'],
       ['0', 'Uploads required'],
       ['0', 'Rate limits'],
@@ -121,7 +121,7 @@ const CATEGORIES = {
       ['Encoding & Formatting', ['base64-encoder', 'json-formatter', 'url-encoder']],
       ['Text & Content', ['word-counter', 'lorem-ipsum', 'text-diff', 'text-case-converter', 'slug-generator']],
       ['SEO & Meta', ['meta-tag-gen', 'hashtag-gen']],
-      ['Generators & Utilities', ['password-generator', 'css-gradient-gen', 'color-converter', 'regex-tester', 'timestamp-converter']],
+      ['Generators & Utilities', ['password-generator', 'css-gradient-gen', 'color-converter', 'color-contrast-checker', 'regex-tester', 'timestamp-converter']],
     ],
     workflow: {
       title: 'Content Prep Workflow',

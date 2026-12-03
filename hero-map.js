@@ -97,7 +97,7 @@ const HERO_MAP = {
   'pdf-lead-magnet':      { type: 'previewCard', kind: 'leadmagnet' },
   'brand-color-extract':  { type: 'palette', kind: 'extract' },
 
-  /* ─────────────────────── Developer & SEO (15) ──────────────────────── */
+  /* ─────────────────────── Developer & SEO (16) ──────────────────────── */
   'word-counter':          { type: 'counter' },
   'password-generator':    { type: 'password' },
   'css-gradient-gen':      { type: 'gradient' },
@@ -107,6 +107,7 @@ const HERO_MAP = {
   'hashtag-gen':           { type: 'hashtags' },
   'lorem-ipsum':           { type: 'textLines' },
   'color-converter':       { type: 'colorChain' },
+  'color-contrast-checker': { type: 'formatConvert', from: 'Aa', to: '4.5:1', note: 'WCAG AA' },
   'url-encoder':           { type: 'encode', kind: 'url' },
   'text-diff':             { type: 'diff' },
   'regex-tester':          { type: 'regex' },

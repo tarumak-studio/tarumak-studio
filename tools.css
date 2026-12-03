@@ -682,3 +682,19 @@ footer{margin-top:40px;border-top:1px solid var(--border);background:color-mix(i
 .dcv-out{margin:12px 0 0;max-height:340px;overflow:auto;padding:12px 14px;border-radius:12px;background:var(--bg-2);border:1px solid var(--border);font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--text)}
 .dcv-more{color:var(--text-faint)}
 @media (max-width:640px){.dcv-ed{height:260px}.dcv-tw{max-height:55vh}.dcv-resh .dcv-row{width:100%}.dcv-resh .btn{flex:1}}
+
+/* Quick-return rows: recently used / saved / popular (features.js §5) */
+.qr-home{padding:6px 0 0}
+.qr-tools{margin:0 0 22px}
+.qr-row{margin:0 0 14px}
+.qr-head{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.qr-head h3{font-family:var(--fd);font-size:14.5px;font-weight:600;color:var(--text)}
+.qr-head span{font-size:12px;color:var(--text-faint)}
+.qr-clear{margin-left:auto;border:none;background:none;color:var(--text-faint);font-size:12px;cursor:pointer;font-family:var(--fb);padding:2px 4px}
+.qr-clear:hover{color:var(--text)}
+.qr-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.qr-chip{flex:0 0 auto;display:flex;flex-direction:column;gap:1px;padding:8px 14px;border:1px solid var(--border);background:var(--surface);border-radius:12px;text-decoration:none;color:var(--text);transition:.2s var(--ease)}
+.qr-chip:hover{border-color:var(--border-2);background:var(--surface-2)}
+.qr-chip:focus-visible{outline:none;box-shadow:var(--ring)}
+.qr-name{font-size:13.5px;font-weight:600;white-space:nowrap}
+.qr-sub{font-size:11.5px;color:var(--text-faint)}

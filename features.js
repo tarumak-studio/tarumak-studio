@@ -364,3 +364,55 @@ function fadeIn(el){el.classList.remove('fade-in');void el.offsetWidth;el.classL
     });
   });
 })();
+
+/* 5 ─ Quick-return rows (homepage strip + /tools rows) ──────────
+   Recently used and Saved come from this device's localStorage only
+   (RK / FK); nothing is sent anywhere. "Popular" is the hand-curated
+   FEATURED list, labelled as such — it is not usage data. Rows with
+   nothing to show are simply not rendered. */
+(function(){
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function recents(max){
+    var raw=[];try{raw=JSON.parse(localStorage.getItem(RK)||'[]');}catch(e){}
+    var seen={},out=[];
+    raw.map(normalizeRecentEntry).forEach(function(e){
+      if(!e.slug||seen[e.slug]||!bySlug(e.slug))return;seen[e.slug]=1;out.push(e);
+    });
+    return out.slice(0,max);
+  }
+  function chip(slug,sub){
+    var t=bySlug(slug);
+    return '<a class="qr-chip cat-'+t[2]+'" href="/'+t[0]+'"><span class="qr-name">'+esc(t[1])+'</span>'+(sub?'<span class="qr-sub">'+esc(sub)+'</span>':'')+'</a>';
+  }
+  function row(id,title,note,chips,clearable){
+    return '<div class="qr-row" id="'+id+'"><div class="qr-head"><h3>'+title+'</h3>'+(note?'<span>'+note+'</span>':'')+
+      (clearable?'<button type="button" class="qr-clear" data-qr-clear>Clear</button>':'')+'</div><div class="qr-chips">'+chips+'</div></div>';
+  }
+  function recentRow(max){
+    var r=recents(max);if(!r.length)return '';
+    return row('qrRecent','Continue where you left off','',r.map(function(e){return chip(e.slug,timeAgo(e.ts));}).join(''),true);
+  }
+  function build(){
+    var home=document.getElementById('featured-section');
+    var bar=document.querySelector('.toolbar');
+    if(home){
+      var h=recentRow(4);
+      var old=document.getElementById('qrHome');if(old)old.remove();
+      if(h){var s=document.createElement('section');s.className='qr-home';s.id='qrHome';s.innerHTML='<div class="wrap">'+h+'</div>';home.parentNode.insertBefore(s,home);}
+    }else if(bar&&document.getElementById('grid')){
+      var old2=document.getElementById('qrTools');if(old2)old2.remove();
+      var html=recentRow(6).replace('Continue where you left off','Recently used');
+      var fv=Array.from(getFavs()).filter(function(s){return bySlug(s);}).slice(0,6);
+      if(fv.length)html+=row('qrSaved','Saved','your favourites',fv.map(function(s){return chip(s);}).join(''));
+      if(typeof FEATURED!=='undefined')html+=row('qrPopular','Popular','our picks',FEATURED.filter(function(f){return bySlug(f.slug);}).slice(0,6).map(function(f){return chip(f.slug);}).join(''));
+      var d=document.createElement('div');d.className='qr-tools';d.id='qrTools';d.innerHTML=html;bar.parentNode.insertBefore(d,bar);
+    }
+  }
+  document.addEventListener('click',function(e){
+    if(!e.target.closest||!e.target.closest('[data-qr-clear]'))return;
+    try{localStorage.removeItem(RK);}catch(x){}
+    build();
+  });
+  window.buildQuickReturn=build;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();

@@ -963,6 +963,26 @@ module.exports = {
       ['How do I test the preview?', 'With Facebook’s Sharing Debugger or LinkedIn’s Post Inspector.']
     ]
   },
+  'color-contrast-checker': {
+    lead: 'Check whether text and background colours have enough contrast for WCAG AA and AAA. Enter colours as HEX, RGB or HSL, see the exact ratio and a live preview, and get the closest accessible colours when a pair fails.',
+    howTo: [
+      ['Enter the foreground colour', 'The colour of the text, icon or border. Type HEX, RGB or HSL, paste any CSS colour or use the picker; the other formats follow.'],
+      ['Enter the background colour', 'The colour directly behind it. Use Swap to check the reverse, for example a light button label on a dark fill.'],
+      ['Read the ratio and results', 'Each WCAG criterion shows Pass or Fail: AA and AAA for normal and large text, and 3:1 for UI components and graphics.'],
+      ['Check the preview', 'Headings, body text, small and large text, a button, a form field and an icon update as you change the colours. Type your own heading and text.'],
+      ['Apply a suggestion', 'If the pair fails, pick the closest passing foreground or background colour, check its ratio, and press Use or copy its HEX code.']
+    ],
+    sections: [
+      ['How the ratio is calculated', 'Each channel is divided by 255 and converted to linear light: values up to 0.04045 are divided by 12.92, larger ones become ((c + 0.055) / 1.055) to the power 2.4. Relative luminance is 0.2126 R + 0.7152 G + 0.0722 B, and the contrast ratio is (L1 + 0.05) / (L2 + 0.05) with the lighter colour on top. The result runs from 1:1 to 21:1.'],
+      ['Which threshold applies', 'Normal text needs 4.5:1 for AA and 7:1 for AAA. Large text, at least 18pt (24px) regular or 14pt (about 18.7px) bold, needs 3:1 for AA and 4.5:1 for AAA. The visible parts of buttons, form fields, focus indicators, icons and charts need 3:1 against what is next to them.'],
+      ['No rounding up', 'WCAG thresholds are exact. A pair at 4.49:1 fails AA for normal text even though it looks close. The checker compares the unrounded ratio and cuts the number it displays to two decimals rather than rounding it.'],
+      ['Suggestions that keep your colour', 'Suggestions keep the hue and as much colourfulness as the screen can show, and move only the perceived lightness in the OKLCH colour space until the pair passes. Each one is rounded to a real HEX colour and measured again, so the ratio shown is the ratio you get.'],
+      ['What a pass does and does not mean', 'Contrast requirements depend on how colours are used: logos, disabled controls and decoration are exempt, and text over images must be checked against the lightest or darkest area behind it. One passing pair does not make a page or website WCAG compliant.']
+    ],
+    faq: [
+      ["How is the contrast ratio calculated?", "With the WCAG formula. Each colour’s red, green and blue values are converted to linear light, combined into relative luminance (0.2126 R + 0.7152 G + 0.0722 B), and the ratio is (L1 + 0.05) / (L2 + 0.05), where L1 is the lighter colour. It runs from 1:1 for identical colours to 21:1 for black on white."], ["What contrast do I need for WCAG AA and AAA?", "AA (success criterion 1.4.3) needs 4.5:1 for normal text and 3:1 for large text. AAA (1.4.6) needs 7:1 for normal text and 4.5:1 for large text. Buttons, form field borders, focus indicators, icons and chart elements need 3:1 under non-text contrast (1.4.11, WCAG 2.1)."], ["What counts as large text?", "At least 18pt (24px) in a regular weight, or 14pt (about 18.7px) in bold. Everything smaller is normal text."], ["Why does 4.49:1 fail when it is almost 4.5:1?", "WCAG thresholds are exact, so the ratio is not rounded up. The checker compares the unrounded ratio and truncates the number it shows, so it never displays 4.50 for a pair that fails."], ["How do the colour suggestions work?", "Each suggestion keeps the hue and as much of the colourfulness as possible and changes only the perceived lightness (OKLCH), stopping at the first colour that reaches 4.5:1 or 7:1. Every suggestion is rounded to a real HEX colour and its ratio measured again before it is shown."], ["Can I check a transparent text colour?", "Yes. Give the foreground an opacity, for example rgba(0, 0, 0, 0.6) or an eight-digit HEX code, and it is checked as the colour it shows over the background. The background must be opaque."], ["Does a passing result make my website accessible?", "No. A passing pair only shows that these two colours have enough contrast for the use you check. Compliance depends on every criterion on every page, and contrast requirements depend on how the colours are actually used."], ["Are my colours sent anywhere?", "No. All calculations run in your browser."]
+    ]
+  },
   'color-converter': {
     lead: 'Type a colour in any CSS notation and get it as HEX, RGB, HSL, HSB and a CSS variable. Names such as tomato, short HEX codes and transparent colours are understood.',
     howTo: [

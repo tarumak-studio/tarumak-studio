@@ -26,6 +26,8 @@ const PATH_REDIRECTS = {
   '/tools/passport-photo-maker': '/passport-photo-maker',
   '/tools/json-csv-excel-converter': '/json-csv-excel-converter',
   '/tools/json-csv-excel-converter/': '/json-csv-excel-converter',
+  '/tools/color-contrast-checker': '/color-contrast-checker',
+  '/tools/color-contrast-checker/': '/color-contrast-checker',
   '/tools/passport-photo-maker/': '/passport-photo-maker',
   '/tools/pdf-to-word': '/pdf-to-word',
   '/tools/pdf-to-word/': '/pdf-to-word',

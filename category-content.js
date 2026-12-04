@@ -63,7 +63,7 @@ const CATEGORIES = {
     heroSubtitle: 'Merge, split, compress, convert and secure PDFs entirely in your browser \u2014 including a real table-reconstructing PDF to Excel converter.',
     leadParagraph: 'Every PDF tool here processes your document entirely on your own device \u2014 nothing is uploaded to a server, which matters for exactly the kind of files people convert most: contracts, financial statements, tax paperwork, HR documents. The collection covers the everyday PDF workflow: merging and splitting documents, compressing oversized files, converting to and from JPG, Excel and plain text, password-protecting or unlocking a file, reordering and rotating pages, and scanning paper documents straight into a PDF. Every tool is free, with no account required and no page-count fee tied to a subscription tier \u2014 just a sensible per-file page limit set by what a browser tab can safely hold in memory.',
     stats: [
-      ['19', 'Free tools'],
+      ['20', 'Free tools'],
       ['100%', 'Runs locally'],
       ['0', 'Uploads required'],
       ['60', 'Page limit per file'],
@@ -76,7 +76,7 @@ const CATEGORIES = {
     ],
     groups: [
       ['Convert', ['pdf-to-jpg', 'pdf-to-word', 'pdf-to-excel', 'jpg-to-pdf', 'png-to-pdf', 'pdf-to-text', 'scan-to-pdf', 'images-to-pdf']],
-      ['Organize & Edit', ['pdf-merger', 'pdf-splitter', 'pdf-page-rotator', 'pdf-page-remover', 'pdf-organizer', 'sign-pdf', 'add-page-numbers-watermark-pdf']],
+      ['Organize & Edit', ['pdf-merger', 'pdf-splitter', 'pdf-page-rotator', 'pdf-page-remover', 'pdf-organizer', 'sign-pdf', 'add-page-numbers-watermark-pdf', 'edit-pdf']],
       ['Compress', ['pdf-compressor']],
       ['Security', ['pdf-password-protect', 'pdf-unlock']],
       ['Utilities', ['pdf-reader']],

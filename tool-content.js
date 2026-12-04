@@ -210,6 +210,7 @@ const WORKFLOW_NEXT = {
   'image-converter': ['image-compressor', 'compress-image-to-exact-kb', 'heic-to-jpg', 'image-resizer', 'png-to-svg', 'image-to-pdf'],
   'image-compressor': ['background-remover', 'image-resizer', 'png-to-webp', 'social-image-resizer'],
   'ocr-image-to-text': ['pdf-to-text', 'text-diff', 'word-counter', 'markdown-to-html'],
+  'edit-pdf': ['sign-pdf', 'add-page-numbers-watermark-pdf', 'pdf-to-word', 'pdf-compressor', 'pdf-organizer', 'pdf-merger'],
   'add-page-numbers-watermark-pdf': ['pdf-merger', 'sign-pdf', 'pdf-password-protect', 'pdf-compressor', 'watermark-image', 'pdf-organizer'],
   'sign-pdf': ['pdf-merger', 'pdf-password-protect', 'pdf-compressor', 'jpg-to-pdf', 'scan-to-pdf', 'pdf-organizer'],
   'pdf-merger': ['pdf-compressor', 'pdf-splitter', 'pdf-page-rotator', 'pdf-to-excel', 'pdf-organizer'],
@@ -595,6 +596,28 @@ const TOOL_META = {
     howTo: [],
     tips: [],
     ctaVerb: 'Convert another PDF'
+  },
+  'edit-pdf': {
+    seoTitle: 'Edit PDF Online Free – Edit Text, Add Text & Images',
+    h1: 'Edit PDF Online – Add Text & Images',
+    lead: 'Change the words in a PDF, add your own text and drop in images, then download a real edited PDF. Text you edit is replaced in the file itself, not hidden under a white box, and everything happens on your device.',
+    variant: 'A', accent: '#a78bfa',
+    benefits: [
+      ['gem', 'Real text edits', 'Existing text is replaced in the page itself, in the original font where possible, instead of being hidden under a white box.'],
+      ['monitor', 'Nothing is uploaded', 'The PDF is opened, edited and saved in your browser. Your document and images never reach a server.'],
+      ['layers', 'Text, images and layers', 'Add text boxes and JPG, PNG or WebP images, then move, resize, rotate, fade, reorder and duplicate them.'],
+      ['zap', 'Honest about limits', 'Each line shows whether it can be edited. Scanned pages and unusual fonts are explained, with a clearly labelled overlay option.']
+    ],
+    features: ['Edit existing PDF text where supported', 'Add text boxes with fonts, styles and alignment', 'Insert JPG, PNG and WebP images', 'Move, resize and rotate anything', 'Layers, undo, redo and keyboard shortcuts', 'Works with password-protected PDFs'],
+    useCases: [
+      ['Fix a typo or a date', 'Correcting a name, number or date in a PDF when the original document is not to hand.'],
+      ['Fill in a non-fillable form', 'Typing answers onto a form that was saved as a plain PDF.'],
+      ['Add a logo or stamp', 'Placing a logo, photo, stamp or signature image on a page.'],
+      ['Annotate a handout', 'Adding notes, labels or headings to slides, worksheets and reports.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Edit another PDF'
   },
   'add-page-numbers-watermark-pdf': {
     seoTitle: 'Add Page Numbers & Watermark to PDF Online Free',

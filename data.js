@@ -284,6 +284,7 @@ const TOOL_ARTICLES={
   'jpg-to-pdf':['convert-jpg-to-pdf','best-free-pdf-tools-2026'],
   'png-to-pdf':['best-free-pdf-tools-2026'],
   'pdf-to-text':['best-free-pdf-tools-2026'],
+  'edit-pdf':['best-free-pdf-tools-2026','merge-pdf-online-free'],
   'sign-pdf':['best-free-pdf-tools-2026','merge-pdf-online-free'],
   'add-page-numbers-watermark-pdf':['best-free-pdf-tools-2026','add-watermark-photos'],
   'pdf-to-word':['best-free-pdf-tools-2026','how-to-convert-word-to-pdf'],
@@ -360,6 +361,7 @@ const AI_SUMMARY={
   'jpg-to-pdf':'This free JPG to PDF converter combines JPG images into a single multi-page PDF with A4, Letter, or custom page sizes, processed in-browser.',
   'png-to-pdf':'This free PNG to PDF converter combines PNG images into a single multi-page PDF preserving transparency, processed in-browser.',
   'pdf-to-text':'This free PDF to text extractor pulls plain-text content from searchable PDFs and exports it as a .txt file, processed in-browser.',
+  'edit-pdf':'This free PDF editor edits existing text in place where the PDF allows it, and adds text boxes and images to any page, entirely in your browser. Scanned pages need OCR before their text can be edited.',
   'sign-pdf':'This free PDF signing tool lets you draw, type or upload a signature and place it on any page of a PDF, entirely in your browser. It adds a visual signature, not a certificate-based digital signature.',
   'add-page-numbers-watermark-pdf':'This free tool adds page numbers in four formats and six positions, and a text or image watermark with opacity, rotation and tiling, to a PDF in your browser, with a live preview of the real output.',
   'pdf-to-word':'This free PDF to Word converter turns a PDF into an editable .docx in the browser, rebuilding paragraphs, headings, tables, images, headers and footers from the PDF, with OCR for scanned pages. It approximates the layout rather than copying it exactly.',
@@ -503,6 +505,7 @@ const TOOLS=[
  ['jpg-to-pdf','JPG to PDF Converter','pdf','Convert JPG images to PDF online in seconds. Combine multiple JPGs into one PDF or convert individually.',['JPG→PDF']],
  ['png-to-pdf','PNG to PDF Converter','pdf','Convert PNG images to PDF online. Preserves transparency as white background. Merge multiple PNGs into one document.',['PNG→PDF']],
  ['pdf-to-text','PDF to Text Converter','pdf','Extract text from a PDF file online. Convert PDF to plain TXT for editing, copying or analysis — no software needed.',['PDF→TXT']],
+ ['edit-pdf','Edit PDF Online','pdf','Edit PDF text, add text boxes and images, then download the edited PDF. Free, and it runs in your browser, so your document is never uploaded.',['PDF','EDIT']],
  ['sign-pdf','Sign PDF Online','pdf','Sign a PDF free: draw, type or upload your signature and place it on any page. It runs in your browser, so your document is never uploaded.',['PDF','SIGN']],
  ['add-page-numbers-watermark-pdf','Add Page Numbers & Watermark to PDF','pdf','Add page numbers and a text or image watermark to a PDF, with a live preview of the real result. Free, and it runs in your browser: no upload.',['PDF']],
  ['pdf-to-word','PDF to Word Converter','pdf','Convert PDF to an editable Word document (.docx): text, headings, tables, images and layout, with OCR for scans. Free, runs in your browser: no upload.',['PDF→DOCX']],
@@ -722,6 +725,18 @@ FAQ['sign-pdf']=[
   ['Can I sign a password-protected PDF?','Yes, if you know its password. You can protect the signed copy with the same password. Restrictions on editing or printing are not carried over.'],
   ['Why does it warn about an existing digital signature?','Some PDFs are already certified with a digital signature. Any change to such a file, including adding a visible signature, makes that certificate show as invalid. Ask the sender how they want the document signed.'],
   ['Is my signature saved?','No. Signatures are kept only while the page is open so you can place them several times. Nothing is stored in your browser or on a server.']
+];
+FAQ['edit-pdf']=[
+  ['Can I edit the text that is already in my PDF?','Yes, in most PDFs made from Word, Google Docs, a browser or design software. Choose Edit text, click a line and type. The old text is removed from the page and your new text is written in the same place, in the original font when that font contains every character you typed. The tool shows which lines can be edited and says why when one cannot.'],
+  ['Why can some text not be edited?','A PDF stores text as positioned drawing instructions, not as paragraphs. Text cannot be edited directly when it is part of a scanned image, drawn with a font the file does not describe fully, stretched or mirrored, or placed inside an embedded graphic. For those you can use Cover & replace, which is clearly marked as an overlay.'],
+  ['Can I edit a scanned PDF?','Not its existing text. In a scan every word is part of a picture, so it needs OCR (optical character recognition) before it can be edited. You can still add new text and images to a scanned page, or cover an area and type over it.'],
+  ['What does Cover & replace do?','It puts a box in the background colour over the text and a new text box on top. It looks replaced, but it is an overlay: the original text stays in the file underneath and can still be selected, copied or found by search. Use real text editing where it is available, and never use an overlay to hide confidential information.'],
+  ['Is my PDF uploaded?','No. The PDF is opened, edited and saved in your browser. The document, its text, your images and any password stay on your device and are gone when you close the page.'],
+  ['Will the edited text use the same font?','When the font embedded in the PDF contains every character you type, yes. Many PDFs embed only the letters they use, so a new letter may be missing. Then the tool uses the closest standard font (Helvetica, Times or Courier, or Noto Sans for Greek and Cyrillic) and tells you so before you download.'],
+  ['Which images can I add?','JPG, PNG and WebP, up to 25 MB each. JPG and PNG files are embedded exactly as they are, so there is no quality loss, and PNG transparency is kept. WebP is converted to PNG without loss.'],
+  ['Does editing change the rest of my PDF?','No. Pages are not turned into pictures. Text you did not touch stays as it was, selectable and searchable, and page sizes, links and other content are kept. Only the lines you edit and the items you add change.'],
+  ['Can I edit a password-protected PDF?','Yes, if you know its password. You can protect the edited copy with the same password. Restrictions on editing or printing are not carried over.'],
+  ['Are there keyboard shortcuts?','Ctrl+Z undoes, Ctrl+Shift+Z or Ctrl+Y redoes, Delete removes the selected item, arrow keys nudge it and Ctrl+S downloads the edited PDF. Shortcuts are ignored while you are typing in a text field.']
 ];
 FAQ['add-page-numbers-watermark-pdf']=[
   ['Does the preview match the downloaded PDF?','Yes. The preview is not a drawing over the page: the current page is turned into a real PDF with your settings, by the same code that writes the download, and that file is shown.'],

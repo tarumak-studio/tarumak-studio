@@ -40,8 +40,12 @@ function validateCategory(catKey, cat) {
   if (wfInvalid.length) throw new Error(`category-content.js [${catKey}]: invalid workflow slugs: ${wfInvalid.join(', ')}`);
 }
 
+function accentStyle(cat) {
+  return `--cat-accent:${cat.accent};--cat-accent-bg:color-mix(in srgb, ${cat.accent} 12%, transparent);--cat-accent-border:color-mix(in srgb, ${cat.accent} 30%, var(--border))`;
+}
+
 function renderHero(cat) {
-  const style = `--cat-accent:${cat.accent};--cat-accent-bg:color-mix(in srgb, ${cat.accent} 12%, transparent);--cat-accent-border:color-mix(in srgb, ${cat.accent} 30%, var(--border))`;
+  const style = accentStyle(cat);
   return `<div class="cat-hero-row" style="${style}">
     <div class="cat-hero-copy">
       <div class="cat-eyebrow" style="color:${cat.accent}">${esc(cat.eyebrow)}</div>
@@ -74,13 +78,63 @@ function renderFilterBar(cat) {
   </div>`;
 }
 
+/* Card tags: the tool's own format tags from data.js (first 3, short
+   ones only), with "A\u2192B" pairs shown as a from/to chip. */
+function cardTags(t) {
+  const tags = (t[4] || []).filter(x => x.length <= 14).slice(0, 3);
+  if (!tags.length) return '';
+  return `<span class="ctc-tags">${tags.map(x => {
+    const m = x.split('\u2192');
+    return m.length === 2
+      ? `<span class="ctc-tag ctc-pair">${esc(m[0])}<i aria-hidden="true">\u2192</i>${esc(m[1])}</span>`
+      : `<span class="ctc-tag">${esc(x)}</span>`;
+  }).join('')}</span>`;
+}
+
+const CARD_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* Group icons: one Lucide-style glyph per group (keyed by group title)
+   so cards vary across sections; falls back to the category icon. */
+const G = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+const GROUP_ICON = {
+  'AI Tools': G('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'),
+  'Format Converters': G('<path d="M7 4L3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 0 8h-1"/><path d="M17 20l4-4-4-4"/><path d="M21 16H8"/>'),
+  'Editing & Optimization': G('<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>'),
+  'Metadata & Privacy': G('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'),
+  'Utilities': G('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'),
+  'Convert': G('<path d="M7 4L3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 0 8h-1"/><path d="M17 20l4-4-4-4"/><path d="M21 16H8"/>'),
+  'Organize & Edit': G('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+  'Compress': G('<path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/>'),
+  'Security': G('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  'Create': G('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v6"/><path d="M9 15h6"/>'),
+  'Encoding & Formatting': G('<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>'),
+  'Text & Content': G('<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>'),
+  'SEO & Meta': G('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
+  'Generators & Utilities': G('<path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.9 4.9l2.8 2.8"/><path d="M16.3 16.3l2.8 2.8"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.9 19.1l2.8-2.8"/><path d="M16.3 7.7l2.8-2.8"/>'),
+  'Campaign Tools': G('<path d="M3 11l18-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>'),
+  'Design Assets': G('<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 10c0-4.4-4.5-8-10-8z"/>'),
+  'Social Media': G('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/>'),
+  'Document Converters': G('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/>'),
+  'Data Converters': G('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'),
+  'Image & Animation': G('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/>'),
+  'Web Assets': G('<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/>'),
+};
+
+function toolCard(t, isAi, groupIcon) {
+  return `<a href="/${t[0]}" class="cat-tool-card" data-tool-name="${esc(t[1].toLowerCase())}">`
+    + `<span class="ctc-top"><span class="ctc-ico" aria-hidden="true">${groupIcon || ICON[t[2]] || ''}</span>`
+    + (isAi ? '<span class="ctc-ai">AI</span>' : '')
+    + `<span class="cat-arrow">${CARD_ARROW}</span></span>`
+    + `<h3>${esc(t[1])}</h3><p>${esc(trimDesc(t[3], 100))}</p>${cardTags(t)}</a>`;
+}
+
 function renderGroups(cat) {
   return cat.groups.map(([title, slugs]) => {
     const tools = slugs.map(s => TOOLS_BY_SLUG[s]).filter(Boolean);
     return `<div class="cat-group" data-group="${esc(title)}">
       <div class="cat-group-head"><h2>${esc(title)}</h2><span class="count">${tools.length} tool${tools.length === 1 ? '' : 's'}</span></div>
       <div class="cat-group-grid">
-        ${tools.map(t => `<a href="/${t[0]}" class="cat-tool-card" data-tool-name="${esc(t[1].toLowerCase())}"><span class="cat-arrow arr">\u2192</span><h3>${esc(t[1])}</h3><p>${esc(trimDesc(t[3], 100))}</p></a>`).join('\n        ')}
+        ${tools.map(t => toolCard(t, /^AI\b/.test(title), GROUP_ICON[title])).join('\n        ')}
       </div>
     </div>`;
   }).join('\n    ');
@@ -183,7 +237,7 @@ ${HEAD_LINKS}
 ${TOAST_RACK}
 ${active}
 <main>
-  <div class="cat-wrap">
+  <div class="cat-wrap" style="${accentStyle(cat)}">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><a href="/tools">Tools</a><span class="crumb-current" aria-current="page">${esc(cat.name)}</span></nav>
     ${renderHero(cat)}
     ${renderLead(cat)}

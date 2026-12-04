@@ -47,6 +47,7 @@ const LIB_BY_SLUG = {
   'sign-pdf': 'pdf-lib and PDF.js',
   'add-page-numbers-watermark-pdf': 'pdf-lib and PDF.js',
   'edit-pdf': 'pdf-lib and PDF.js',
+  'invoice-generator': 'pdf-lib',
   'pdf-to-word': 'PDF.js and Tesseract.js',
   'ocr-image-to-text': 'Tesseract.js',
   'qr-code-generator': 'QRCode.js',

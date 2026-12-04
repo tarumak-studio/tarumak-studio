@@ -335,6 +335,36 @@ module.exports = {
       ['How large can the PDF be?', 'Up to 200 MB. Long documents take longer, especially scanned ones, because each page is recognised separately. You can cancel at any time.']
     ]
   },
+  'invoice-generator': {
+    lead: 'Fill in your details, add line items and download a professional invoice as a real PDF. Tax, discounts, GST and totals are calculated for you as you type, and nothing leaves your device.',
+    howTo: [
+      ['Add your business details', 'Enter your business name, address and contact details, and upload your logo. Your details are filled in again for the next invoice once you save a draft.'],
+      ['Add the customer', 'Enter who you are billing: name, company, address and, for GST invoices, their GSTIN and state.'],
+      ['Set the invoice details', 'Check the invoice number, issue date and payment terms. The due date follows the terms, or you can set it yourself. Choose the currency.'],
+      ['Add line items', 'Add as many products or services as you need, with quantity, unit, rate, discount and tax rate. Reorder, duplicate or delete rows; totals update instantly.'],
+      ['Choose tax, discounts and charges', 'Pick no tax, a sales tax or VAT, or Indian GST. Add an invoice discount, shipping or other charges and see the full calculation.'],
+      ['Pick a template and download', 'Choose Minimal, Corporate, Creative or Indian GST Invoice, set your colours, then save a draft, print, or download the PDF.']
+    ],
+    sections: [
+      ['Totals you can check', 'Every figure is calculated with exact decimal arithmetic, not floating point, and rounded to the currency\u2019s smallest unit at each step. Item discounts come first, then the invoice discount, then charges, then tax on each line. The calculation panel shows each step, so you can follow how the total was reached.'],
+      ['GST invoices for India', 'Indian GST mode adds GSTINs (with a check-digit test), HSN/SAC codes, place of supply, CGST and SGST for intra-state supplies or IGST for inter-state supplies, the reverse charge status and an HSN-wise tax summary. You choose the supply type and rates; the tool warns about combinations that do not match, such as an intra-state supply to a different state, but it does not decide your tax treatment.'],
+      ['A real PDF that matches the preview', 'The preview and the PDF are drawn from the same page layout with the same font measurements, so what you see is what you download. The PDF has selectable text with embedded fonts, vector lines and your images at full quality, on A4 pages with page numbers.'],
+      ['Drafts on your device', 'Saved invoices are kept in this browser\u2019s storage on this device, never on a server. You can open, edit, duplicate and delete them, and export or import a backup file. Clearing your browsing data removes them, so keep the PDFs you send.'],
+      ['Private by design', 'Your customers, prices and bank details are never uploaded. Payment details appear only on the invoice itself, and you can choose not to keep them in saved drafts.']
+    ],
+    faq: [
+      ['Is this invoice generator really free?', 'Yes. There is no sign-up, no watermark and no limit on invoices or line items. The invoice is built and turned into a PDF in your browser, so there is nothing to pay for.'],
+      ['Are my invoices or bank details uploaded?', 'No. Everything you type, your logo, signature and payment details stay in this browser tab. The PDF is created on your device. The only things the page downloads are its fonts.'],
+      ['Where are my saved invoices kept?', 'Save draft keeps the invoice in this browser on this device (in IndexedDB). Drafts are not synced or uploaded, so clearing your browsing data, using private browsing or switching browser or device means they are not there. Download the PDF, or use Export backup, for anything you need to keep.'],
+      ['Can I make a GST invoice for India?', 'Yes. Turn on Indian GST, add your GSTIN and the customer\'s, choose the place of supply and whether the supply is intra-state (CGST + SGST) or inter-state (IGST), and pick a rate for each item. The Indian GST Invoice template shows HSN/SAC codes, a tax summary, the place of supply and the reverse charge status. The tool does not decide which tax treatment applies, so check the rules for your supply.'],
+      ['In what order are discounts and taxes applied?', 'Quantity times rate gives each line amount. Item discounts come off first, then the invoice discount, which is shared across the items in proportion to their amounts. Shipping and other charges are added with their own tax rate. Tax is then worked out on each line\'s taxable value and rounded to the currency\'s smallest unit, so the line taxes, the tax summary and the total always agree.'],
+      ['Which currencies can I use?', 'Indian rupee, US dollar, euro, pound sterling, Canadian, Australian and Singapore dollars, UAE dirham and Japanese yen, plus any other currency you set up with its code, symbol and decimal places. Amounts are only formatted, never converted, so there are no made-up exchange rates.'],
+      ['Is the PDF a real document or a screenshot?', 'A real PDF. Text is written as text with embedded fonts, so it stays sharp, searchable and selectable. Lines and boxes are vector graphics, and your logo, signature and stamp are embedded at their full resolution. Pages are A4, numbered when there is more than one.'],
+      ['How does invoice numbering work?', 'Each new invoice gets the next number after your saved ones, using a prefix and number of digits you choose, such as INV-0001. You can type any number instead. If a number is already used by a saved invoice, the tool warns you before saving and offers the next free number. It never changes a saved invoice\'s number by itself.'],
+      ['What happens with long invoices?', 'Items flow onto as many A4 pages as needed. The table header repeats on each page, a row is never split between pages, and the totals and payment details are kept together. The preview shows the exact page breaks the PDF will have.'],
+      ['Can I add my logo, signature and company stamp?', 'Yes. Upload PNG, JPG or WebP images up to 5 MB. Transparent PNGs work best for logos. For signatures and stamps you can make a white background transparent, so a photo of a signature on paper sits cleanly on the invoice.']
+    ]
+  },
   'edit-pdf': {
     lead: 'Change the words in a PDF, add your own text and drop in images, then download a real edited PDF. Text you edit is replaced in the file itself, not hidden under a white box, and everything happens on your device.',
     howTo: [

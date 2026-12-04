@@ -46,6 +46,8 @@ const ENGINES = [
   ['pdf-tools.js', 'P2W_V', 'pdf2word-engine.js'],
   ['pdf-tools.js', 'PDE_V', 'pdfeditor-engine.js'],
   ['pdf-tools.js', 'PDC_V', 'pdfeditor-core.js'],
+  ['pdf-tools.js', 'INV_V', 'invoice-engine.js'],
+  ['pdf-tools.js', 'INC_V', 'invoice-core.js'],
 ];
 for (const [bundle, name, engine] of ENGINES) {
   const s = rd(bundle);

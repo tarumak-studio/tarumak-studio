@@ -73,6 +73,7 @@ const HERO_MAP = {
   'sign-pdf':              { type: 'pagePreview' },
   'add-page-numbers-watermark-pdf': { type: 'pagePreview' },
   'edit-pdf':              { type: 'pagePreview' },
+  'invoice-generator':     { type: 'pagePreview' },
 
   /* ─────────────────────── Converter Tools (10) ──────────────────────── */
   'txt-to-pdf':         { type: 'formatConvert', from: 'TXT', to: 'PDF' },

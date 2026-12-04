@@ -210,6 +210,7 @@ const WORKFLOW_NEXT = {
   'image-converter': ['image-compressor', 'compress-image-to-exact-kb', 'heic-to-jpg', 'image-resizer', 'png-to-svg', 'image-to-pdf'],
   'image-compressor': ['background-remover', 'image-resizer', 'png-to-webp', 'social-image-resizer'],
   'ocr-image-to-text': ['pdf-to-text', 'text-diff', 'word-counter', 'markdown-to-html'],
+  'invoice-generator': ['sign-pdf', 'edit-pdf', 'pdf-compressor', 'pdf-merger', 'pdf-password-protect', 'add-page-numbers-watermark-pdf'],
   'edit-pdf': ['sign-pdf', 'add-page-numbers-watermark-pdf', 'pdf-to-word', 'pdf-compressor', 'pdf-organizer', 'pdf-merger'],
   'add-page-numbers-watermark-pdf': ['pdf-merger', 'sign-pdf', 'pdf-password-protect', 'pdf-compressor', 'watermark-image', 'pdf-organizer'],
   'sign-pdf': ['pdf-merger', 'pdf-password-protect', 'pdf-compressor', 'jpg-to-pdf', 'scan-to-pdf', 'pdf-organizer'],
@@ -596,6 +597,28 @@ const TOOL_META = {
     howTo: [],
     tips: [],
     ctaVerb: 'Convert another PDF'
+  },
+  'invoice-generator': {
+    seoTitle: 'Free Invoice Generator Online – Create & Download PDF Invoices',
+    h1: 'Free Invoice Generator Online',
+    lead: 'Fill in your details, add line items and download a professional invoice as a real PDF. Tax, discounts, GST and totals are calculated for you as you type, and nothing leaves your device.',
+    variant: 'A', accent: '#a78bfa',
+    benefits: [
+      ['zap', 'Totals worked out for you', 'Discounts, charges, tax and balance due update as you type, with exact decimal arithmetic and a step-by-step breakdown.'],
+      ['layers', 'GST-ready templates', 'Four print-ready designs, including an Indian GST tax invoice with CGST, SGST or IGST, HSN/SAC codes and a tax summary.'],
+      ['gem', 'A real PDF', 'Selectable, searchable text with embedded fonts, sharp vector lines and your logo, signature and stamp at full quality.'],
+      ['monitor', 'Nothing is uploaded', 'Invoices, customers and bank details stay on your device. Drafts are saved in your browser, not on a server.']
+    ],
+    features: ['Unlimited line items with discounts and tax', 'Indian GST: CGST + SGST or IGST', 'Nine currencies plus custom ones', 'Logo, signature and stamp', 'Drafts, duplicates and automatic numbering', 'Multi-page A4 PDF with page numbers'],
+    useCases: [
+      ['Freelancers', 'Billing clients for hours, projects or retainers, with your bank or UPI details on the invoice.'],
+      ['Small businesses in India', 'Issuing GST tax invoices with HSN/SAC codes and CGST, SGST or IGST.'],
+      ['International clients', 'Invoicing in dollars, euros, pounds, dirhams or yen with the right symbols and decimals.'],
+      ['Shops and agencies', 'Keeping numbered invoices as drafts on one computer and printing or emailing the PDF.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Create another invoice'
   },
   'edit-pdf': {
     seoTitle: 'Edit PDF Online Free – Edit Text, Add Text & Images',

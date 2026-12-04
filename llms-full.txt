@@ -40,6 +40,7 @@
 - [PNG to PDF Converter](https://tarumakstudio.com/png-to-pdf): Convert PNG images to PDF online. Preserves transparency as white background. Merge multiple PNGs into one document.
 - [PDF to Text Converter](https://tarumakstudio.com/pdf-to-text): Extract text from a PDF file online. Convert PDF to plain TXT for editing, copying or analysis — no software needed.
 - [Edit PDF Online](https://tarumakstudio.com/edit-pdf): Edit PDF text, add text boxes and images, then download the edited PDF. Free, and it runs in your browser, so your document is never uploaded.
+- [Invoice Generator](https://tarumakstudio.com/invoice-generator): Create professional invoices with GST, tax, discounts and your logo, then download a real PDF. Free, no sign-up, and nothing is uploaded.
 - [Sign PDF Online](https://tarumakstudio.com/sign-pdf): Sign a PDF free: draw, type or upload your signature and place it on any page. It runs in your browser, so your document is never uploaded.
 - [Add Page Numbers & Watermark to PDF](https://tarumakstudio.com/add-page-numbers-watermark-pdf): Add page numbers and a text or image watermark to a PDF, with a live preview of the real result. Free, and it runs in your browser: no upload.
 - [PDF Password Protector](https://tarumakstudio.com/pdf-password-protect): Add password protection to a PDF online. Encrypt your PDF before sharing to prevent unauthorised access.

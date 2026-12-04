@@ -1,4 +1,4 @@
-/* TARUMAK STUDIO — pdf-tools.js  (16 PDF tools)
+/* TARUMAK STUDIO — pdf-tools.js  (17 PDF tools)
    PSIZE and imagesToPdfTool live in tool-helpers.js. */
 
 
@@ -1082,6 +1082,22 @@ INIT['edit-pdf']=function(panel){
     if(!r[0]||!r[1])throw new Error('missing');
     r[1](panel,{PDFLib:PDFLib,pdfjsLib:pdfjsLib,core:r[0],loadPdfCrypto:loadPdfCrypto,ensurePdfWorker:ensurePdfWorker,download:download,fmtBytes:fmtBytes,dropzone:dropzone,UP:UP,toast:typeof toast==='function'?toast:null});
   }).catch(function(){panel.innerHTML='<div class="status show err">The editor could not be loaded. Check your connection and reload the page.</div>';});
+};
+
+/* ---------- Invoice Generator (PDF) ---------------------------------------
+   Editor and preview live in invoice-engine.js, maths, layout and the PDF
+   writer in invoice-core.js, both fetched only on this page. pdf-lib writes
+   the PDF with embedded fonts; nothing is uploaded. */
+var INV_V='256dc23db2';
+var INC_V='7e16b0bc09';
+INIT['invoice-generator']=function(panel){
+  panel.innerHTML='<div class="status show">Loading the invoice generator…</div>';
+  if(typeof PDFLib==='undefined'||!PDFLib.PDFDocument){
+    panel.innerHTML='<div class="status show err">The PDF library could not be loaded. Check your connection and reload the page.</div>';return;}
+  Promise.all([_loadScript('/invoice-core.js?v='+INC_V,'TarumakInvoiceCore'),_loadScript('/invoice-engine.js?v='+INV_V,'TarumakInvoice')]).then(function(r){
+    if(!r[0]||!r[1])throw new Error('missing');
+    r[1](panel,{PDFLib:PDFLib,core:r[0],download:download,toast:typeof toast==='function'?toast:null});
+  }).catch(function(){panel.innerHTML='<div class="status show err">The invoice generator could not be loaded. Check your connection and reload the page.</div>';});
 };
 
 /* ---------- PDF to Word (DOCX) Converter ---------------------------------

@@ -285,6 +285,7 @@ const TOOL_ARTICLES={
   'png-to-pdf':['best-free-pdf-tools-2026'],
   'pdf-to-text':['best-free-pdf-tools-2026'],
   'edit-pdf':['best-free-pdf-tools-2026','merge-pdf-online-free'],
+  'invoice-generator':['best-free-pdf-tools-2026'],
   'sign-pdf':['best-free-pdf-tools-2026','merge-pdf-online-free'],
   'add-page-numbers-watermark-pdf':['best-free-pdf-tools-2026','add-watermark-photos'],
   'pdf-to-word':['best-free-pdf-tools-2026','how-to-convert-word-to-pdf'],
@@ -362,6 +363,7 @@ const AI_SUMMARY={
   'png-to-pdf':'This free PNG to PDF converter combines PNG images into a single multi-page PDF preserving transparency, processed in-browser.',
   'pdf-to-text':'This free PDF to text extractor pulls plain-text content from searchable PDFs and exports it as a .txt file, processed in-browser.',
   'edit-pdf':'This free PDF editor edits existing text in place where the PDF allows it, and adds text boxes and images to any page, entirely in your browser. Scanned pages need OCR before their text can be edited.',
+  'invoice-generator':'This free invoice generator builds invoices with line items, discounts, sales tax or Indian GST (CGST, SGST and IGST) and your logo, then creates a text-based A4 PDF in your browser without uploading anything.',
   'sign-pdf':'This free PDF signing tool lets you draw, type or upload a signature and place it on any page of a PDF, entirely in your browser. It adds a visual signature, not a certificate-based digital signature.',
   'add-page-numbers-watermark-pdf':'This free tool adds page numbers in four formats and six positions, and a text or image watermark with opacity, rotation and tiling, to a PDF in your browser, with a live preview of the real output.',
   'pdf-to-word':'This free PDF to Word converter turns a PDF into an editable .docx in the browser, rebuilding paragraphs, headings, tables, images, headers and footers from the PDF, with OCR for scanned pages. It approximates the layout rather than copying it exactly.',
@@ -506,6 +508,7 @@ const TOOLS=[
  ['png-to-pdf','PNG to PDF Converter','pdf','Convert PNG images to PDF online. Preserves transparency as white background. Merge multiple PNGs into one document.',['PNG→PDF']],
  ['pdf-to-text','PDF to Text Converter','pdf','Extract text from a PDF file online. Convert PDF to plain TXT for editing, copying or analysis — no software needed.',['PDF→TXT']],
  ['edit-pdf','Edit PDF Online','pdf','Edit PDF text, add text boxes and images, then download the edited PDF. Free, and it runs in your browser, so your document is never uploaded.',['PDF','EDIT']],
+ ['invoice-generator','Invoice Generator','pdf','Create professional invoices with GST, tax, discounts and your logo, then download a real PDF. Free, no sign-up, and nothing is uploaded.',['PDF','GST']],
  ['sign-pdf','Sign PDF Online','pdf','Sign a PDF free: draw, type or upload your signature and place it on any page. It runs in your browser, so your document is never uploaded.',['PDF','SIGN']],
  ['add-page-numbers-watermark-pdf','Add Page Numbers & Watermark to PDF','pdf','Add page numbers and a text or image watermark to a PDF, with a live preview of the real result. Free, and it runs in your browser: no upload.',['PDF']],
  ['pdf-to-word','PDF to Word Converter','pdf','Convert PDF to an editable Word document (.docx): text, headings, tables, images and layout, with OCR for scans. Free, runs in your browser: no upload.',['PDF→DOCX']],
@@ -725,6 +728,18 @@ FAQ['sign-pdf']=[
   ['Can I sign a password-protected PDF?','Yes, if you know its password. You can protect the signed copy with the same password. Restrictions on editing or printing are not carried over.'],
   ['Why does it warn about an existing digital signature?','Some PDFs are already certified with a digital signature. Any change to such a file, including adding a visible signature, makes that certificate show as invalid. Ask the sender how they want the document signed.'],
   ['Is my signature saved?','No. Signatures are kept only while the page is open so you can place them several times. Nothing is stored in your browser or on a server.']
+];
+FAQ['invoice-generator']=[
+  ['Is this invoice generator really free?','Yes. There is no sign-up, no watermark and no limit on invoices or line items. The invoice is built and turned into a PDF in your browser, so there is nothing to pay for.'],
+  ['Are my invoices or bank details uploaded?','No. Everything you type, your logo, signature and payment details stay in this browser tab. The PDF is created on your device. The only things the page downloads are its fonts.'],
+  ['Where are my saved invoices kept?','Save draft keeps the invoice in this browser on this device (in IndexedDB). Drafts are not synced or uploaded, so clearing your browsing data, using private browsing or switching browser or device means they are not there. Download the PDF, or use Export backup, for anything you need to keep.'],
+  ['Can I make a GST invoice for India?','Yes. Turn on Indian GST, add your GSTIN and the customer\'s, choose the place of supply and whether the supply is intra-state (CGST + SGST) or inter-state (IGST), and pick a rate for each item. The Indian GST Invoice template shows HSN/SAC codes, a tax summary, the place of supply and the reverse charge status. The tool does not decide which tax treatment applies, so check the rules for your supply.'],
+  ['In what order are discounts and taxes applied?','Quantity times rate gives each line amount. Item discounts come off first, then the invoice discount, which is shared across the items in proportion to their amounts. Shipping and other charges are added with their own tax rate. Tax is then worked out on each line\'s taxable value and rounded to the currency\'s smallest unit, so the line taxes, the tax summary and the total always agree.'],
+  ['Which currencies can I use?','Indian rupee, US dollar, euro, pound sterling, Canadian, Australian and Singapore dollars, UAE dirham and Japanese yen, plus any other currency you set up with its code, symbol and decimal places. Amounts are only formatted, never converted, so there are no made-up exchange rates.'],
+  ['Is the PDF a real document or a screenshot?','A real PDF. Text is written as text with embedded fonts, so it stays sharp, searchable and selectable. Lines and boxes are vector graphics, and your logo, signature and stamp are embedded at their full resolution. Pages are A4, numbered when there is more than one.'],
+  ['How does invoice numbering work?','Each new invoice gets the next number after your saved ones, using a prefix and number of digits you choose, such as INV-0001. You can type any number instead. If a number is already used by a saved invoice, the tool warns you before saving and offers the next free number. It never changes a saved invoice\'s number by itself.'],
+  ['What happens with long invoices?','Items flow onto as many A4 pages as needed. The table header repeats on each page, a row is never split between pages, and the totals and payment details are kept together. The preview shows the exact page breaks the PDF will have.'],
+  ['Can I add my logo, signature and company stamp?','Yes. Upload PNG, JPG or WebP images up to 5 MB. Transparent PNGs work best for logos. For signatures and stamps you can make a white background transparent, so a photo of a signature on paper sits cleanly on the invoice.']
 ];
 FAQ['edit-pdf']=[
   ['Can I edit the text that is already in my PDF?','Yes, in most PDFs made from Word, Google Docs, a browser or design software. Choose Edit text, click a line and type. The old text is removed from the page and your new text is written in the same place, in the original font when that font contains every character you typed. The tool shows which lines can be edited and says why when one cannot.'],

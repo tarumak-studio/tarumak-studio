@@ -32,6 +32,8 @@ const PATH_REDIRECTS = {
   '/tools/pdf-to-word': '/pdf-to-word',
   '/tools/pdf-to-word/': '/pdf-to-word',
   '/tools/edit-pdf': '/edit-pdf',
+  '/tools/invoice-generator': '/invoice-generator',
+  '/tools/invoice-generator/': '/invoice-generator',
   '/tools/edit-pdf/': '/edit-pdf',
   '/tools/add-page-numbers-watermark-pdf': '/add-page-numbers-watermark-pdf',
   '/tools/add-page-numbers-watermark-pdf/': '/add-page-numbers-watermark-pdf',

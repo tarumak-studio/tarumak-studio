@@ -335,6 +335,36 @@ module.exports = {
       ['How large can the PDF be?', 'Up to 200 MB. Long documents take longer, especially scanned ones, because each page is recognised separately. You can cancel at any time.']
     ]
   },
+  'edit-pdf': {
+    lead: 'Change the words in a PDF, add your own text and drop in images, then download a real edited PDF. Text you edit is replaced in the file itself, not hidden under a white box, and everything happens on your device.',
+    howTo: [
+      ['Open your PDF', 'Drop it in or click to browse. Pages appear with thumbnails down the side; password-protected files ask for their password.'],
+      ['Edit existing text', 'Choose Edit text. Lines that can be edited get a blue outline. Click one and type, and change its size, colour or which edge stays in place.'],
+      ['Add text', 'Choose Add text and click on the page. Type in the panel and pick the font, size, colour, style, alignment, line spacing and opacity.'],
+      ['Add images', 'Choose Image or drag a JPG, PNG or WebP onto the page. Move, resize, rotate and fade it as needed.'],
+      ['Arrange and check', 'Use the layers list to select, reorder, duplicate or delete items. Undo and redo cover every change.'],
+      ['Download', 'Press Download edited PDF (or Ctrl+S). The file is built from your original, page by page, in your browser.']
+    ],
+    sections: [
+      ['Real text editing, where the PDF allows it', 'A PDF does not store paragraphs. It stores instructions such as "draw these letters, in this font, at this point". The editor reads those instructions, finds each line of text with its exact position, font, size and colour, and when you edit a line it removes those instructions and writes your text at the same baseline. Nothing is covered up, and the rest of the line does not move.'],
+      ['When the original font can be reused', 'Most PDFs embed only the letters they use. If every character you type is in the embedded font, your text is written with it. If not, the closest standard font is used (Helvetica, Times or Courier, or Noto Sans for Greek and Cyrillic) and the panel tells you before you download. You can also choose a standard font yourself.'],
+      ['Scanned pages and other limits', 'Scanned pages are pictures of text, so their words need OCR before they can be edited, and the editor says so. Text that is stretched, mirrored, drawn with a font the file does not fully describe, or placed inside an embedded graphic is shown with a grey outline, with the reason. For those, Cover & replace adds a clearly labelled overlay; the original stays in the file underneath.'],
+      ['What you see is what you download', 'Added text is laid out with the same font measurements that are used to write the file, so line breaks and line widths match. Edited lines are previewed by building the page with the same code as the download and rendering it. Pages are never turned into pictures, so text you did not change stays selectable and searchable.'],
+      ['Private by design', 'Your PDF, its text, your images and any password stay in this browser tab and are gone when you close it. Only the Unicode font, if you use it, is downloaded from this site.']
+    ],
+    faq: [
+      ['Can I edit the text that is already in my PDF?', 'Yes, in most PDFs made from Word, Google Docs, a browser or design software. Choose Edit text, click a line and type. The old text is removed from the page and your new text is written in the same place, in the original font when that font contains every character you typed. The tool shows which lines can be edited and says why when one cannot.'],
+      ['Why can some text not be edited?', 'A PDF stores text as positioned drawing instructions, not as paragraphs. Text cannot be edited directly when it is part of a scanned image, drawn with a font the file does not describe fully, stretched or mirrored, or placed inside an embedded graphic. For those you can use Cover & replace, which is clearly marked as an overlay.'],
+      ['Can I edit a scanned PDF?', 'Not its existing text. In a scan every word is part of a picture, so it needs OCR (optical character recognition) before it can be edited. You can still add new text and images to a scanned page, or cover an area and type over it.'],
+      ['What does Cover & replace do?', 'It puts a box in the background colour over the text and a new text box on top. It looks replaced, but it is an overlay: the original text stays in the file underneath and can still be selected, copied or found by search. Use real text editing where it is available, and never use an overlay to hide confidential information.'],
+      ['Is my PDF uploaded?', 'No. The PDF is opened, edited and saved in your browser. The document, its text, your images and any password stay on your device and are gone when you close the page.'],
+      ['Will the edited text use the same font?', 'When the font embedded in the PDF contains every character you type, yes. Many PDFs embed only the letters they use, so a new letter may be missing. Then the tool uses the closest standard font (Helvetica, Times or Courier, or Noto Sans for Greek and Cyrillic) and tells you so before you download.'],
+      ['Which images can I add?', 'JPG, PNG and WebP, up to 25 MB each. JPG and PNG files are embedded exactly as they are, so there is no quality loss, and PNG transparency is kept. WebP is converted to PNG without loss.'],
+      ['Does editing change the rest of my PDF?', 'No. Pages are not turned into pictures. Text you did not touch stays as it was, selectable and searchable, and page sizes, links and other content are kept. Only the lines you edit and the items you add change.'],
+      ['Can I edit a password-protected PDF?', 'Yes, if you know its password. You can protect the edited copy with the same password. Restrictions on editing or printing are not carried over.'],
+      ['Are there keyboard shortcuts?', 'Ctrl+Z undoes, Ctrl+Shift+Z or Ctrl+Y redoes, Delete removes the selected item, arrow keys nudge it and Ctrl+S downloads the edited PDF. Shortcuts are ignored while you are typing in a text field.']
+    ]
+  },
   'add-page-numbers-watermark-pdf': {
     lead: 'Number the pages of a PDF and add a watermark such as CONFIDENTIAL, DRAFT or your logo. The preview shows the real finished page while you change the settings, and nothing is uploaded.',
     howTo: [

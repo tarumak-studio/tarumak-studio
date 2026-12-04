@@ -1,4 +1,4 @@
-/* TARUMAK STUDIO — pdf-tools.js  (15 PDF tools)
+/* TARUMAK STUDIO — pdf-tools.js  (16 PDF tools)
    PSIZE and imagesToPdfTool live in tool-helpers.js. */
 
 
@@ -1065,6 +1065,23 @@ INIT['add-page-numbers-watermark-pdf']=function(panel){
     if(!fn)throw new Error('missing');
     fn(panel,{PDFLib:PDFLib,pdfjsLib:pdfjsLib,loadPdfCrypto:loadPdfCrypto,ensurePdfWorker:ensurePdfWorker,download:download,fmtBytes:fmtBytes,dropzone:dropzone,UP:UP,accept:'application/pdf'});
   }).catch(function(){panel.innerHTML='<div class="status show err">The tool could not be loaded. Check your connection and reload the page.</div>';});
+};
+
+/* ---------- Edit PDF (PDF Editor) ---------------------------------------
+   UI lives in pdfeditor-engine.js and the content-stream text engine in
+   pdfeditor-core.js, both fetched only on this page. pdf-lib writes,
+   PDF.js renders, @cantoo/pdf-lib (loadPdfCrypto) opens protected files. */
+var PDE_V='adc77b3b3b';
+var PDC_V='cb8a9b8598';
+INIT['edit-pdf']=function(panel){
+  panel.innerHTML='<div class="status show">Loading the editor…</div>';
+  ensurePdfWorker();
+  if(typeof PDFLib==='undefined'||!PDFLib.PDFDocument||typeof pdfjsLib==='undefined'||!pdfjsLib.getDocument){
+    panel.innerHTML='<div class="status show err">The PDF libraries could not be loaded. Check your connection and reload the page.</div>';return;}
+  Promise.all([_loadScript('/pdfeditor-core.js?v='+PDC_V,'TarumakPdfCore'),_loadScript('/pdfeditor-engine.js?v='+PDE_V,'TarumakPdfEditor')]).then(function(r){
+    if(!r[0]||!r[1])throw new Error('missing');
+    r[1](panel,{PDFLib:PDFLib,pdfjsLib:pdfjsLib,core:r[0],loadPdfCrypto:loadPdfCrypto,ensurePdfWorker:ensurePdfWorker,download:download,fmtBytes:fmtBytes,dropzone:dropzone,UP:UP,toast:typeof toast==='function'?toast:null});
+  }).catch(function(){panel.innerHTML='<div class="status show err">The editor could not be loaded. Check your connection and reload the page.</div>';});
 };
 
 /* ---------- PDF to Word (DOCX) Converter ---------------------------------

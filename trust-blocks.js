@@ -46,6 +46,7 @@ const LIB_BY_SLUG = {
   'passport-photo-maker': 'MediaPipe Face Landmarker, @imgly/background-removal and pdf-lib',
   'sign-pdf': 'pdf-lib and PDF.js',
   'add-page-numbers-watermark-pdf': 'pdf-lib and PDF.js',
+  'edit-pdf': 'pdf-lib and PDF.js',
   'pdf-to-word': 'PDF.js and Tesseract.js',
   'ocr-image-to-text': 'Tesseract.js',
   'qr-code-generator': 'QRCode.js',

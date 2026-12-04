@@ -1,13 +1,13 @@
 # Tarumak Studio
 
-> Tarumak Studio is a collection of 79 free browser-based tools for designers, marketers, and developers. All processing happens inside the user's browser — files are never uploaded to a server. The site is independently built and maintained, with new tools added continuously including French Academy, a free browser-based French learning platform (A0–C2).
+> Tarumak Studio is a collection of 80 free browser-based tools for designers, marketers, and developers. All processing happens inside the user's browser — files are never uploaded to a server. The site is independently built and maintained, with new tools added continuously including French Academy, a free browser-based French learning platform (A0–C2).
 
-The site offers tools across five categories — Image Tools (24), PDF Tools (19), Converter Tools (12), Marketing Designer Tools (8), and Developer Tools (16) — plus 50 in-depth blog articles covering practical guides for each tool category. Every tool runs entirely client-side using JavaScript APIs (Canvas, FileReader, pdf-lib, jsPDF), making the site privacy-first by design: nothing is sent to any server.
+The site offers tools across five categories — Image Tools (24), PDF Tools (20), Converter Tools (12), Marketing Designer Tools (8), and Developer Tools (16) — plus 50 in-depth blog articles covering practical guides for each tool category. Every tool runs entirely client-side using JavaScript APIs (Canvas, FileReader, pdf-lib, jsPDF), making the site privacy-first by design: nothing is sent to any server.
 
 ## Tool Categories
 
 - [Image Tools](https://tarumakstudio.com/image-tools): Compress, resize, crop, convert (JPG/PNG/WebP/SVG), watermark, remove EXIF, generate QR codes
-- [PDF Tools](https://tarumakstudio.com/pdf-tools): Merge, split, compress, convert to/from images, password-protect, unlock, rotate, organize pages
+- [PDF Tools](https://tarumakstudio.com/pdf-tools): Edit text, add text and images, merge, split, compress, convert to/from images, password-protect, unlock, rotate, organize pages
 - [Converter Tools](https://tarumakstudio.com/converter-tools): TXT to PDF, HTML to PDF, GIF/WebP conversion, color picker, image collage, favicon generator
 - [Marketing Designer Tools](https://tarumakstudio.com/marketing-tools): Social media image resizer, color palette generator, ad copy generator, CTA button generator, UTM builder, Open Graph image generator, PDF lead magnet, brand color extractor
 - [Developer Tools](https://tarumakstudio.com/developer-tools): Word counter, password generator, CSS gradient generator, Base64 encoder/decoder, JSON formatter, meta tag generator, hashtag generator, Lorem Ipsum, color converter, color contrast checker, URL encoder/decoder

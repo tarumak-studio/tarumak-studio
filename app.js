@@ -220,6 +220,32 @@ const FEATURED_PREVIEWS={
       '<div class="fcp-row"><span class="fcp-row-label">4\u00d7, still sharp</span><span class="fcp-img-mini"><i></i><i></i><i></i></span></div>'+
     '</div>',
 
+  'edit-pdf':()=>
+    '<div class="fc-preview fc-preview-stack">'+
+      '<div class="fcp-row"><span class="fcp-row-label">Your PDF</span><span class="fcp-file fcp-file-pdf">PDF</span></div>'+
+      '<span class="fcp-down-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>'+
+      '<div class="fcp-row"><span class="fcp-row-label">Text &amp; images added</span><span class="fcp-file fcp-file-pdf">PDF</span></div>'+
+    '</div>',
+
+  'pdf-to-word':()=>
+    '<div class="fc-preview fc-preview-stack">'+
+      '<div class="fcp-row"><span class="fcp-file fcp-file-pdf">PDF</span></div>'+
+      '<span class="fcp-down-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>'+
+      '<div class="fcp-row"><span class="fcp-file fcp-file-docx">DOCX</span></div>'+
+    '</div>',
+
+  'pdf-compressor':()=>
+    '<div class="fc-preview fc-preview-size">'+
+      '<div class="fcp-bar-row">'+
+        '<span class="fcp-bar fcp-bar-before" style="width:100%"></span>'+
+        '<span class="fcp-size-label">12.4 MB</span>'+
+      '</div>'+
+      '<div class="fcp-bar-row">'+
+        '<span class="fcp-bar fcp-bar-after" style="width:30%"></span>'+
+        '<span class="fcp-size-label fcp-size-label-accent">3.8 MB</span>'+
+      '</div>'+
+    '</div>',
+
   'image-compressor':()=>
     '<div class="fc-preview fc-preview-size">'+
       '<div class="fcp-bar-row">'+

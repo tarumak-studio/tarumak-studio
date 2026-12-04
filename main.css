@@ -1689,6 +1689,9 @@ h1.headline .hw[data-word="marketers"]::before{animation-delay:1.9s}
   line-height: 1.25;
 }
 
+/* Base layout for every card preview (variants below override direction/alignment). */
+.fc-preview { display: flex; align-items: center; gap: 8px; }
+.fcp-down-arrow { display: block; }
 .fc-preview-panel {
   background: rgba(0,0,0,.16);
   border: 1px solid rgba(255,255,255,.05);

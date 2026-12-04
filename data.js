@@ -234,10 +234,10 @@ const CAT={image:'Image Tools',pdf:'PDF Tools',converter:'Converter Tools',marke
     {slug:'ai-object-remover',   hook:'Paint over anything you want gone — it vanishes, seamlessly.'},
     {slug:'ai-photo-enhancer',   hook:'Auto-fix exposure, color and noise in one click — no editing skill needed.'},
     {slug:'ai-image-upscaler',   hook:'Enlarge any photo 2\u00d7 or 4\u00d7 while keeping edges crisp and clean.'},
-    {slug:'pdf-merger',          hook:'Combine any number of PDFs into one file, in seconds.'},
-    {slug:'word-to-pdf',         hook:'Turn any Word doc into a clean, shareable PDF in seconds.'},
-    {slug:'ocr-image-to-text',   hook:'Pull text out of any screenshot, scan or photo instantly.'},
-    {slug:'image-compressor',    hook:'Shrink image file size by up to 80% with zero visible quality loss.'}
+    {slug:'edit-pdf',            hook:'Change text, add text boxes and images, then download your edited PDF.'},
+    {slug:'pdf-to-word',         hook:'Turn any PDF into an editable Word document, with OCR for scans.'},
+    {slug:'pdf-compressor',      hook:'Shrink large PDFs so they fit email and upload limits.'},
+    {slug:'qr-code-generator',   hook:'Make a QR code for any link, text or phone number and download it as a PNG.'}
   ];
 const ICON={image:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',converter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>',marketing:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>',developer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'};
 

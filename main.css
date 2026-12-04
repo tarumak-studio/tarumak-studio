@@ -2419,6 +2419,42 @@ footer{margin-top:40px;border-top:1px solid var(--border);background:color-mix(i
 .cat-group-head h2{font-size:19px;font-weight:700}
 .cat-group-head .count{font-size:12px;color:var(--text-faint)}
 .cat-group-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+/* Category tool cards: full card treatment (surface, accent icon tile,
+   format chips, arrow button). Colours come from --cat-accent, set
+   per category on .cat-wrap. */
+.cat-group-head h2{display:flex;align-items:center;gap:10px}
+.cat-group-head h2::before{content:"";width:4px;height:18px;border-radius:2px;background:linear-gradient(180deg,var(--cat-accent,var(--p1)),color-mix(in srgb,var(--cat-accent,var(--p1)) 25%,transparent))}
+.cat-group .cat-group-head .count{font-family:var(--fm);font-size:11px;padding:2px 9px;border-radius:99px;background:var(--cat-accent-bg,var(--surface));color:color-mix(in srgb,var(--cat-accent,var(--p1)) 70%,var(--text));border:1px solid var(--cat-accent-border,var(--border))}
+.cat-group-grid{gap:14px}
+.cat-tool-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border-radius:16px;text-decoration:none;color:inherit;overflow:hidden;isolation:isolate;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--cat-accent,var(--p1)) 7%,transparent),transparent 55%),var(--surface);
+  border:1px solid var(--border)}
+.cat-tool-card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--cat-accent,var(--p1)),transparent);opacity:0;transition:opacity .22s var(--ease)}
+.cat-tool-card::after{content:"";position:absolute;z-index:-1;width:180px;height:180px;right:-70px;top:-90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cat-accent,var(--p1)) 22%,transparent),transparent 70%);opacity:0;transition:opacity .3s var(--ease)}
+.cat-group-grid .cat-tool-card:hover{border-color:var(--cat-accent-border,var(--border-2))}
+.cat-tool-card:hover::before,.cat-tool-card:hover::after,.cat-tool-card:focus-visible::before{opacity:1}
+.cat-tool-card:focus-visible{outline:2px solid var(--cat-accent,var(--p1));outline-offset:2px}
+.ctc-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.ctc-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;flex-shrink:0;background:var(--cat-accent-bg,var(--surface-2));border:1px solid var(--cat-accent-border,var(--border));color:var(--cat-accent,var(--p1));transition:transform .25s var(--ease)}
+.ctc-ico svg{width:19px;height:19px}
+.cat-tool-card:hover .ctc-ico{transform:rotate(-6deg) scale(1.06)}
+.ctc-ai{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:99px;color:#fff;background:linear-gradient(120deg,var(--cat-accent,var(--p1)),var(--p2))}
+.cat-group-grid .cat-tool-card .cat-arrow{margin-left:auto;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--border);color:var(--text-faint);transition:transform .22s var(--ease),background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease)}
+.cat-tool-card .cat-arrow svg{width:14px;height:14px}
+.cat-tool-card:hover .cat-arrow{background:var(--cat-accent,var(--p1));border-color:transparent;color:#0a0d18;transform:translateX(2px)}
+.cat-tool-card h3{font-size:16px;line-height:1.3;margin:0}
+.cat-tool-card p{font-size:13px;line-height:1.55;color:var(--text-dim);margin:0}
+.ctc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.ctc-tag{font-family:var(--fm);font-size:10.5px;font-weight:600;letter-spacing:.02em;padding:3px 8px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-dim)}
+.ctc-pair{color:color-mix(in srgb,var(--cat-accent,var(--p1)) 75%,var(--text));border-color:var(--cat-accent-border,var(--border));background:var(--cat-accent-bg,var(--surface-2))}
+.ctc-pair i{font-style:normal;margin:0 4px;opacity:.7}
+[data-theme="light"] .ctc-ico,[data-theme="light"] .ctc-pair,[data-theme="light"] .cat-group .cat-group-head .count{color:color-mix(in srgb,var(--cat-accent,var(--p1)) 45%,#161a31)}
+[data-theme="light"] .cat-tool-card:hover .cat-arrow{color:#fff;background:color-mix(in srgb,var(--cat-accent,var(--p1)) 55%,#161a31)}
+[data-theme="light"] .ctc-ai{background:linear-gradient(120deg,color-mix(in srgb,var(--cat-accent,var(--p1)) 55%,#161a31),var(--p2))}
+@media (prefers-reduced-motion:reduce){.cat-tool-card:hover .ctc-ico,.cat-tool-card:hover .cat-arrow{transform:none}}
+/* Featured cards: badge in normal flow so long names never collide with it. */
+.cat-featured-tool .badge{position:static;display:inline-block;margin-bottom:12px}
+.cat-featured-tool h3{padding-right:0}
 
 /* Workflow chain — a horizontal sequence of tools with arrows between
    them, reusing the same visual language as .tp-step (numbered circle)

@@ -1012,7 +1012,7 @@ ${CHROME_TOP}
 ${FOOTER}
 
 <div id="cookie-bar" role="region" aria-label="Cookie consent">
-  <p>We’d like to use Google Analytics cookies to count visits and see which tools are used. They’re only set if you accept. Your files are never uploaded. <a href="/cookie-policy">Cookie Policy</a> · <a href="/privacy-policy">Privacy Policy</a></p>
+  <p>We’d like to use Google Analytics cookies to count visits and see which tools are used. Choose Accept to allow them or Decline to keep them off. Your files are never uploaded. <a href="/cookie-policy">Cookie Policy</a> · <a href="/privacy-policy">Privacy Policy</a></p>
   <div class="cb-btns">
     <button class="cb-decline" id="cb-decline">Decline</button>
     <button class="cb-accept" id="cb-accept">Accept</button>

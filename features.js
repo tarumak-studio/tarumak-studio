@@ -292,10 +292,11 @@ function fadeIn(el){el.classList.remove('fade-in');void el.offsetWidth;el.classL
 /* One banner text for every page. Pages built without the banner
    markup (articles, 404) get it injected, so every visitor can opt in
    or out. The choice is applied by window.tmkConsent (config.js):
-   analytics only load after Accept. window.tmkCookieSettings() reopens
+   in the EU/EEA, UK and Switzerland analytics only load after Accept;
+   elsewhere they load by default and the banner is not shown. window.tmkCookieSettings() reopens
    the banner (used by the Cookie Policy page). */
 (()=>{
-  const TEXT='We’d like to use Google Analytics cookies to count visits and see which tools are used. They’re only set if you accept. Your files are never uploaded. <a href="/cookie-policy">Cookie Policy</a> · <a href="/privacy-policy">Privacy Policy</a>';
+  const TEXT='We’d like to use Google Analytics cookies to count visits and see which tools are used. Choose Accept to allow them or Decline to keep them off. Your files are never uploaded. <a href="/cookie-policy">Cookie Policy</a> · <a href="/privacy-policy">Privacy Policy</a>';
   function ensureBar(){
     let bar=$('#cookie-bar');
     if(!bar){
@@ -324,12 +325,16 @@ function fadeIn(el){el.classList.remove('fade-in');void el.offsetWidth;el.classL
     }
     const ca=bar.querySelector('#cb-accept'),cd=bar.querySelector('#cb-decline');
     if(ca)ca.onclick=()=>{dismiss(true);toast('Analytics enabled — thank you','ok',2000);};
-    if(cd)cd.onclick=()=>{dismiss(false);toast('Analytics stay off','ok',2000);};
+    if(cd)cd.onclick=()=>{dismiss(false);toast('Analytics are off','ok',2000);};
     requestAnimationFrame(()=>bar.classList.add('show'));
   }
   window.tmkCookieSettings=open;
   let choice=null;try{choice=localStorage.getItem('tmk_cookie');}catch(e){}
-  if(choice){const bar=$('#cookie-bar');if(bar)bar.style.display='none';return;}
+  /* Outside the EU/EEA, UK and Switzerland the banner is not shown;
+     analytics can still be turned off on the Cookie Policy page. */
+  const cm=document.querySelector('meta[name="tmk-consent"]');
+  const required=window.tmkConsent?window.tmkConsent.required!==false:!(cm&&cm.getAttribute('content')==='optional');
+  if(choice||!required){const bar=$('#cookie-bar');if(bar)bar.style.display='none';return;}
   /* Show after 1.2s so the page settles first */
   setTimeout(open,1200);
 })();

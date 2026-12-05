@@ -83,6 +83,22 @@ function isBlocked(pathname) {
   return false;
 }
 
+/* Consent region: visitors from the EU/EEA, the UK and Switzerland must
+   accept analytics before Google Analytics loads; elsewhere it loads by
+   default and can be turned off on the Cookie Policy page. The country
+   comes from Cloudflare (request.cf.country) and reaches the page as
+   <meta name="tmk-consent" content="required|optional">. An unknown
+   country (missing, XX, Tor T1) counts as required. */
+const CONSENT_REQUIRED = new Set([
+  'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
+  'IS','LI','NO',
+  'GB','CH',
+]);
+function consentMode(country) {
+  if (!country || country === 'XX' || country === 'T1') return 'required';
+  return CONSENT_REQUIRED.has(country) ? 'required' : 'optional';
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
 
@@ -112,5 +128,14 @@ export async function onRequest(context) {
     return Response.redirect(to.toString(), 301);
   }
 
-  return context.next();
+  const res = await context.next();
+  const type = res.headers.get('Content-Type') || '';
+  if (context.request.method !== 'GET' || !type.includes('text/html')) return res;
+  const mode = consentMode(context.request.cf && context.request.cf.country);
+  const out = new HTMLRewriter()
+    .on('head', { element(el) { el.prepend('<meta name="tmk-consent" content="' + mode + '">', { html: true }); } })
+    .transform(res);
+  const headers = new Headers(out.headers);
+  headers.set('Cache-Control', 'private, no-cache');
+  return new Response(out.body, { status: out.status, statusText: out.statusText, headers });
 }

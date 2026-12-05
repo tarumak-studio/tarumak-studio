@@ -9,11 +9,15 @@ const SITE = {
    No page may load gtag.js on its own (the static <script> tags were
    removed from every page and from build-tool-pages.js).
 
-   Consent model ("basic" Consent Mode v2):
-   - Before a choice, or after Decline: gtag.js is NOT loaded, no
-     events are queued, and any leftover _ga cookies are deleted.
-   - After Accept (localStorage tmk_cookie = '1'): consent is updated
-     to granted, then gtag.js loads and starts measuring.
+   Consent model ("basic" Consent Mode v2), by visitor region. The
+   Cloudflare middleware (functions/_middleware.js) adds
+   <meta name="tmk-consent" content="required|optional">:
+   - required (EU/EEA, UK, Switzerland, unknown country, or no meta):
+     before a choice, or after Decline, gtag.js is NOT loaded and any
+     leftover _ga cookies are deleted. After Accept (localStorage
+     tmk_cookie = '1') gtag.js loads and starts measuring.
+   - optional (everywhere else): gtag.js loads by default, no banner.
+     Decline on the Cookie Policy page (tmk_cookie = '0') turns it off.
    The banner (features.js) calls window.tmkConsent.set(true|false). */
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
@@ -26,6 +30,8 @@ function gtag(){ dataLayer.push(arguments); }
     ad_user_data: 'denied', ad_personalization: 'denied'
   });
   function stored(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  var meta = document.querySelector('meta[name="tmk-consent"]');
+  var REQUIRED = !meta || meta.getAttribute('content') !== 'optional';
   function load(){
     if (loaded) return;
     loaded = true;
@@ -49,6 +55,7 @@ function gtag(){ dataLayer.push(arguments); }
     });
   }
   window.tmkConsent = {
+    required: REQUIRED,
     get: stored,
     granted: function(){ return stored() === '1'; },
     set: function(granted){
@@ -57,7 +64,8 @@ function gtag(){ dataLayer.push(arguments); }
       else { gtag('consent', 'update', { analytics_storage: 'denied' }); clearGaCookies(); }
     }
   };
-  if (stored() === '1') load(); else clearGaCookies();
+  var choice = stored();
+  if (choice === '1' || (!REQUIRED && choice !== '0')) load(); else clearGaCookies();
 })();
 window._ga = function(e,p){ if (window.tmkConsent && window.tmkConsent.granted()) gtag('event', e, p || {}); };
 

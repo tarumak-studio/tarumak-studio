@@ -242,6 +242,7 @@ ${CHROME_ACTIVE}
   </div>
 </main>
 ${FOOTER}
+<script src="/config.js" defer></script>
 <script src="/utils.js" defer></script>
 <script src="/data.js" defer></script>
 <script src="/features.js" defer></script>
@@ -404,6 +405,7 @@ ${CHROME_ACTIVE}
   </div>
 </main>
 ${FOOTER}
+<script src="/config.js" defer></script>
 <script src="/utils.js" defer></script>
 <script src="/data.js" defer></script>
 <script src="/features.js" defer></script>

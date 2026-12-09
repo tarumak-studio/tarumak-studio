@@ -18,13 +18,17 @@ const SITE = {
      tmk_cookie = '1') gtag.js loads and starts measuring.
    - optional (everywhere else): gtag.js loads by default, no banner.
      Decline on the Cookie Policy page (tmk_cookie = '0') turns it off.
-   The banner (features.js) calls window.tmkConsent.set(true|false). */
+   The banner (features.js) calls window.tmkConsent.set(true|false).
+   gtag.js only ever loads on the live host (tarumakstudio.com): local
+   copies and *.pages.dev previews never send data to the property. */
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 (function(){
   var GA_ID = 'G-ER0G4HSYQV';
   var KEY = 'tmk_cookie';
   var loaded = false;
+  var active = false; /* measuring now: loaded and not declined since */
+  var PROD = location.hostname === 'tarumakstudio.com';
   gtag('consent', 'default', {
     analytics_storage: 'denied', ad_storage: 'denied',
     ad_user_data: 'denied', ad_personalization: 'denied'
@@ -33,8 +37,10 @@ function gtag(){ dataLayer.push(arguments); }
   var meta = document.querySelector('meta[name="tmk-consent"]');
   var REQUIRED = !meta || meta.getAttribute('content') !== 'optional';
   function load(){
-    if (loaded) return;
+    if (!PROD) return;
+    if (loaded) { if (!active) { gtag('consent', 'update', { analytics_storage: 'granted' }); active = true; } return; }
     loaded = true;
+    active = true;
     gtag('consent', 'update', { analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', GA_ID);
@@ -58,16 +64,17 @@ function gtag(){ dataLayer.push(arguments); }
     required: REQUIRED,
     get: stored,
     granted: function(){ return stored() === '1'; },
+    active: function(){ return active; },
     set: function(granted){
       try { localStorage.setItem(KEY, granted ? '1' : '0'); } catch (e) {}
       if (granted) { load(); }
-      else { gtag('consent', 'update', { analytics_storage: 'denied' }); clearGaCookies(); }
+      else { active = false; gtag('consent', 'update', { analytics_storage: 'denied' }); clearGaCookies(); }
     }
   };
   var choice = stored();
   if (choice === '1' || (!REQUIRED && choice !== '0')) load(); else clearGaCookies();
 })();
-window._ga = function(e,p){ if (window.tmkConsent && window.tmkConsent.granted()) gtag('event', e, p || {}); };
+window._ga = function(e,p){ if (window.tmkConsent && window.tmkConsent.active()) gtag('event', e, p || {}); };
 
 /* Affiliate links — AFFS declared ONLY in this file */
 const AFFS = {

@@ -384,7 +384,7 @@ h1.headline .hw[data-word="marketers"]::before{animation-delay:1.9s}
 @media (min-width: 768px) and (max-width: 1200px) {
   .nav .btn-primary { display: none; } /* same link as "Tools" */
 }
-@media (min-width: 768px) and (max-width: 1100px) {
+@media (min-width: 768px) and (max-width: 899px) {
   .nav .search { flex: 0 0 40px; min-width: 0; }
   .nav .search-inner { position: relative; padding: 0; justify-content: center; }
   .nav .search-inner input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
@@ -404,17 +404,15 @@ h1.headline .hw[data-word="marketers"]::before{animation-delay:1.9s}
    width, and "Explore Tools" already stuck out 49px past it before
    Templates was added. Measured fixes, in order of least impact:
    - slightly tighter link padding on desktop
-   - 768-899px uses the burger drawer, which has every link and search
-   French Academy moved to the footer, so "Home" fits in the top bar again. */
+   Dec 2026: the top bar now holds only Home, Tools, Templates and Blog
+   (Compare, About, Contact and French Academy are in the footer and the
+   mobile drawer), so tablets 768-899px show the menu again with a search
+   icon, and the full search box returns from 900px. */
 @media (min-width: 1101px) {
   .nav-links { margin-left: 4px; }
   .nav-links > a, .nav-links > .nav-tools-drop > a { padding: 8px 10px; }
   .nav-links > a::after, .nav-links > .nav-tools-drop > a::after { left: 10px; right: 10px; }
   .nav .search { flex: 0 1 220px; min-width: 150px; }
-}
-@media (min-width: 768px) and (max-width: 899px) {
-  .nav-links, .nav .search { display: none; }
-  .hamburger { display: grid; }
 }
 @media (max-width: 380px) {
   .header-wrap.nav { gap: 8px; padding-left: 16px; padding-right: 16px; }

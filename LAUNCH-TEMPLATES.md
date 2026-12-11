@@ -111,5 +111,7 @@ and enter the image URL(s).
 
 - French Academy moved from the top menu and mobile menu to the footer
   only, which made room to show "Home" in the top bar again.
+- The desktop top bar is now Home · Tools · Templates · Blog. Compare,
+  About and Contact are in the footer and the mobile drawer.
 - The image category's mega-menu "NEW" badge has expired (90-day rule) and
   now shows "Editor's Pick". The menu counts were refreshed (23 → 24 Image Tools).

@@ -21,7 +21,7 @@ How to add content, image rules and kit.json fields:
 | `.github/workflows/templates-build.yml` | Rebuilds and commits when `templates-content/` or the config changes |
 | `index.html` → `header-chrome.js` → `resync-chrome.js` | Templates link in the nav, mobile menu and footer; the "Soon" pill |
 | `main.css` | "Soon" pill; header now fits at every width |
-| `terms.html`, `privacy-policy.html` | Template license and refund policy; waitlist privacy (placeholder `[EMAIL PROVIDER NAME]`) |
+| `terms.html`, `privacy-policy.html` | Template license and refund policy; waitlist privacy (signups stay with Web3Forms) |
 | `_headers`, `_redirects` | No-cache for the pages, 1-hour cache for previews; `/templates.html` and `/templates/` → `/templates` |
 
 ## GA4 events
@@ -58,8 +58,9 @@ node build-templates-page.js  # only the Templates pages
 3. **Legal text**: the license and refund policy in terms.html are written
    (one business per license, 14-day refunds for broken links, wrong or
    misdescribed kits and duplicates). Make sure the refund terms you set on
-   Gumroad / Lemon Squeezy match. Replace `[EMAIL PROVIDER NAME]` in
-   privacy-policy.html (delete it if signups stay with Web3Forms).
+   Gumroad / Lemon Squeezy match. The privacy policy says signups stay
+   in your inbox via Web3Forms; update it if you ever move them to an
+   email-list service.
 4. **Currency**: `currency`/`currencySymbol` in templates-config.js are
    USD/$. Change them to match your payment platform before any kit is live.
 

@@ -1722,7 +1722,8 @@ INIT['ai-photo-enhancer']=function(panel){
   };
   var MAX_INPUT_PX=25000000, PROXY_EDGE=1200;
   var srcCanvas=null,proxySrc=null,proxyOut=null,fullOut=null,srcName='image';
-  var settings={},analysis=null,running=null,_urls=[],liveTimer=null;
+  var settings={},analysis=null,running=null,liveTimer=null;
+  var befUrl=null,aftUrl=null,fullKey=null,fullEngine='',_swipeAC=null;
 
   var u=dz(panel,{accept:'image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif',multiple:false,
     formats:['JPG','PNG','WEBP','AVIF'],
@@ -1800,7 +1801,7 @@ INIT['ai-photo-enhancer']=function(panel){
   });
 
   function isBlank(c){try{var t=document.createElement('canvas');t.width=8;t.height=8;var x=t.getContext('2d');x.drawImage(c,0,0,8,8);var d2=x.getImageData(0,0,8,8).data;for(var i=3;i<d2.length;i+=4)if(d2[i]>0)return false;return true;}catch(e){return false;}}
-  function freeUrls(){_urls.forEach(function(uu){try{URL.revokeObjectURL(uu);}catch(e){}});_urls=[];}
+  function freeUrls(){[befUrl,aftUrl].forEach(function(uu){if(uu)try{URL.revokeObjectURL(uu);}catch(e){}});befUrl=aftUrl=null;}
 
   function accept(f){
     if(!f)return;
@@ -1820,7 +1821,11 @@ INIT['ai-photo-enhancer']=function(panel){
       proxySrc.width=Math.max(1,Math.round(w*s));proxySrc.height=Math.max(1,Math.round(h*s));
       var px=proxySrc.getContext('2d');px.imageSmoothingQuality='high';px.drawImage(srcCanvas,0,0,proxySrc.width,proxySrc.height);
       srcName=(f.name||'photo').replace(/\.[^.]+$/,'');
-      fullOut=null;
+      fullOut=null;fullKey=null;freeUrls();
+      /* Output follows the input: a JPG photo saved as PNG is ~8x larger
+         for no visible gain. Transparent/graphic PNGs stay PNG. */
+      var inT=(f.type||'').toLowerCase(),inN=(f.name||'').toLowerCase();
+      $('#enFmt',panel).value=(/png/.test(inT)||/\.png$/.test(inN))?'image/png':(/webp/.test(inT)||/\.webp$/.test(inN))?'image/webp':'image/jpeg';
       /* metadata + analysis */
       setStatus(u.status,'Analyzing image\u2026');
       loadEngine().then(function(){
@@ -1848,7 +1853,7 @@ INIT['ai-photo-enhancer']=function(panel){
      after a real deployment problem confirmed a stale cache serving a
      valid-but-old file never triggers a catch-only retry. Bump this
      whenever enhancer-engine.js's own version bumps. */
-  var EN_ENGINE_V='48dc050526';
+  var EN_ENGINE_V='8af79a0b25';
   function loadEngine(){
     return _loadScript('/enhancer-engine.js?v='+EN_ENGINE_V,'EnhanceEngine').catch(function(){
       return _loadScript('/enhancer-engine.js?v='+EN_ENGINE_V+'&r='+Date.now(),'EnhanceEngine');
@@ -1908,14 +1913,17 @@ INIT['ai-photo-enhancer']=function(panel){
     return items.length?items:(find||[]);
   }
   function showCompare(outCv,engineLabel,elapsedSec){
-    freeUrls();
+    /* The original never changes between previews: encode it once. */
+    var needBef=!befUrl;
     Promise.all([
-      new Promise(function(r){proxySrc.toBlob(function(b){r(b);},'image/png');}),
+      needBef?new Promise(function(r){proxySrc.toBlob(function(b){r(b);},'image/png');}):Promise.resolve(null),
       new Promise(function(r){outCv.toBlob(function(b){r(b);},'image/png');})
     ]).then(function(blobs){
-      if(!blobs[0]||!blobs[1])return;
-      var befU=URL.createObjectURL(blobs[0]),aftU=URL.createObjectURL(blobs[1]);
-      _urls.push(befU,aftU);
+      if((needBef&&!blobs[0])||!blobs[1]||!proxySrc)return;
+      if(needBef)befUrl=URL.createObjectURL(blobs[0]);
+      if(aftUrl)try{URL.revokeObjectURL(aftUrl);}catch(e){}
+      aftUrl=URL.createObjectURL(blobs[1]);
+      var befU=befUrl,aftU=aftUrl;
       var scaled=window.EnhanceEngine.scaleSettings(settings,curStrength);
       var presetLabel=$('#enPresets .active',panel)?$('#enPresets .active',panel).textContent:'Auto';
       var strengthLabel=$('#enStrength .active',panel)?$('#enStrength .active',panel).textContent:'Balanced';
@@ -1928,11 +1936,20 @@ INIT['ai-photo-enhancer']=function(panel){
           '<div><b style="color:var(--text)">Resolution</b><br>'+srcCanvas.width+'\u00d7'+srcCanvas.height+'</div>'+
           (elapsedSec!=null?'<div><b style="color:var(--text)">Processing time</b><br>'+elapsedSec.toFixed(1)+'s</div>':'<div><b style="color:var(--text)">Output</b><br>'+fmtLabel+'</div>')+
         '</div>'+
-        '<p style="text-align:center;font-size:11px;color:var(--text-faint);margin-bottom:10px">Live preview at reduced resolution \u2014 Download processes the full '+srcCanvas.width+'\u00d7'+srcCanvas.height+' px image.</p>'+
+        '<p style="text-align:center;font-size:11px;color:var(--text-faint);margin-bottom:10px">Live preview at reduced resolution \u2014 the saved photo is the full '+srcCanvas.width+'\u00d7'+srcCanvas.height+' px image.</p>'+
         (checklist.length?'<div style="max-width:640px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center">'+
           checklist.map(function(c){return '<span style="font-size:11px;color:var(--p1);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.22);border-radius:99px;padding:4px 10px">\u2713 '+c+'</span>';}).join('')+
         '</div>':'');
-      u.results.innerHTML=meta+
+      /* Already showing a comparison (a slider, preset or strength
+         changed): swap the enhanced image and summary in place, so the
+         divider position, zoom and scroll stay where the user left them. */
+      if($('#enViewportArea',panel)&&$('#enMeta',panel)){
+        $('#enMeta',panel).innerHTML=meta;
+        $$('.enAftImg',panel).forEach(function(im){im.src=aftU;});
+        setStatus(u.status,'Preview updated \u2014 Download, Copy and Share use the full '+srcCanvas.width+'\u00d7'+srcCanvas.height+' px photo.');
+        return;
+      }
+      u.results.innerHTML='<div id="enMeta">'+meta+'</div>'+
         '<div style="display:flex;justify-content:center;margin-bottom:10px"><div class="seg" role="group" aria-label="Comparison mode">'+
           '<button data-m="split" aria-pressed="false">Split</button>'+
           '<button data-m="side" aria-pressed="false">Side by side</button>'+
@@ -1946,7 +1963,7 @@ INIT['ai-photo-enhancer']=function(panel){
           (canShareFiles()?'<button class="btn btn-ghost" id="enShare">Share</button>':'')+
           '<button class="btn btn-ghost" id="enReset">Start over</button>'+
         '</div>'+
-        '<p style="text-align:center;font-size:11px;color:var(--text-faint);margin:6px 0 0">Copy and Share use the preview shown above \u2014 Download processes full resolution.</p>'+
+        '<p style="text-align:center;font-size:11px;color:var(--text-faint);margin:6px 0 0">Download, Copy and Share all use the full-resolution photo.</p>'+
         '<div class="status" id="enDlSt" role="status" aria-live="polite"></div>';
 
       var modeBtns=$$('.seg[aria-label="Comparison mode"] button',panel);
@@ -1967,7 +1984,7 @@ INIT['ai-photo-enhancer']=function(panel){
         if(curCompareMode==='toggle'){
           area.innerHTML=
             '<div style="max-width:640px;margin:0 auto"><div id="enWrap" style="position:relative;border:1px solid var(--border-2);border-radius:14px;overflow:hidden;background:#000">'+
-              '<img id="enToggleA" src="'+aftU+'" style="display:block;width:100%" alt="Enhanced photo" draggable="false">'+
+              '<img id="enToggleA" src="'+aftU+'" style="display:block;width:100%" class="enAftImg" alt="Enhanced photo" draggable="false">'+
               '<img id="enToggleB" src="'+befU+'" style="display:block;width:100%;position:absolute;inset:0;opacity:0;transition:opacity 120ms ease" alt="Original photo" draggable="false">'+
               '<span id="enTag" style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;background:rgba(34,211,238,.85);color:#04222a;padding:3px 8px;border-radius:99px">AFTER</span>'+
             '</div><button class="btn btn-ghost" id="enHoldBtn" style="display:block;margin:10px auto 0" aria-label="Press and hold to see the original photo">Hold to see original</button></div>';
@@ -1984,7 +2001,7 @@ INIT['ai-photo-enhancer']=function(panel){
             '<div id="enWrap" style="max-width:900px;margin:0 auto;max-height:70vh;overflow:auto;border:1px solid var(--border-2);border-radius:14px;background:#000" tabindex="0" aria-label="Side by side comparison. Keys: plus and minus to zoom, zero to fit, F for fullscreen">'+
               '<div id="enCmp" style="display:flex;gap:2px;width:100%">'+
                 '<div style="flex:1;position:relative"><img src="'+befU+'" style="display:block;width:100%" alt="Original photo" draggable="false"><span style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:99px">BEFORE</span></div>'+
-                '<div style="flex:1;position:relative"><img src="'+aftU+'" style="display:block;width:100%" alt="Enhanced photo" draggable="false"><span style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;background:rgba(34,211,238,.85);color:#04222a;padding:3px 8px;border-radius:99px">AFTER</span></div>'+
+                '<div style="flex:1;position:relative"><img src="'+aftU+'" style="display:block;width:100%" class="enAftImg" alt="Enhanced photo" draggable="false"><span style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;background:rgba(34,211,238,.85);color:#04222a;padding:3px 8px;border-radius:99px">AFTER</span></div>'+
               '</div>'+
             '</div>'+zoomCtrl;
           wireZoomPan();return;
@@ -1996,7 +2013,7 @@ INIT['ai-photo-enhancer']=function(panel){
         area.innerHTML=
           '<div id="enWrap" style="max-width:640px;margin:0 auto;max-height:70vh;overflow:auto;border:1px solid var(--border-2);border-radius:14px;background:#000" tabindex="0" aria-label="Before and after comparison. Keys: plus and minus to zoom, zero to fit, F for fullscreen">'+
             '<div id="enCmp" style="position:relative;width:100%">'+
-              '<img src="'+aftU+'" style="display:block;width:100%" alt="Enhanced photo" draggable="false">'+
+              '<img src="'+aftU+'" style="display:block;width:100%" class="enAftImg" alt="Enhanced photo" draggable="false">'+
               '<div id="enBefW" style="position:absolute;top:0;left:0;height:100%;width:50%;overflow:hidden"><img id="enBef" src="'+befU+'" style="display:block;height:100%" alt="Original photo" draggable="false"></div>'+
               '<div id="enHand" style="position:absolute;top:0;left:50%;width:2px;height:100%;background:#22d3ee;box-shadow:0 0 8px rgba(34,211,238,.8);cursor:ew-resize"></div>'+
               '<span style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:99px">BEFORE</span>'+
@@ -2015,9 +2032,12 @@ INIT['ai-photo-enhancer']=function(panel){
         if(curCompareMode==='swipe'){
           var dragging=false;
           function pctFromEvent(e){var r=cmp.getBoundingClientRect();return (e.clientX-r.left)/r.width*100;}
+          if(_swipeAC)_swipeAC.abort();
+          _swipeAC=window.AbortController?new AbortController():null;
+          var lo=_swipeAC?{signal:_swipeAC.signal}:false;
           cmp.addEventListener('pointerdown',function(e){dragging=true;setDivider(pctFromEvent(e));});
-          window.addEventListener('pointermove',function(e){if(dragging)setDivider(pctFromEvent(e));});
-          window.addEventListener('pointerup',function(){dragging=false;});
+          window.addEventListener('pointermove',function(e){if(dragging)setDivider(pctFromEvent(e));},lo);
+          window.addEventListener('pointerup',function(){dragging=false;},lo);
         }
         wireZoomPan();
       }
@@ -2025,13 +2045,20 @@ INIT['ai-photo-enhancer']=function(panel){
         var cmp=$('#enCmp',panel),wrap=$('#enWrap',panel);
         if(!cmp||!wrap)return;
         function setZoom(z,stopKey){
-          zoom=Math.max(.5,Math.min(8,z));cmp.style.width=(zoom*100)+'%';
+          zoom=Math.max(.5,Math.min(16,z));cmp.style.width=(zoom*100)+'%';
           var bef=$('#enBef',panel);if(bef)bef.style.width=cmp.clientWidth+'px';
           $$('.seg[aria-label="Zoom level"] button',panel).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.z===stopKey));});
           if(window.trackEvent)window.trackEvent('zoom_usage',{zoom:Math.round(zoom*100)+'%',mode:curCompareMode});
         }
         $$('.seg[aria-label="Zoom level"] button',panel).forEach(function(b){
-          b.onclick=function(){var stop=ZOOM_STOPS.filter(function(z){return z.k===b.dataset.z;})[0];setZoom(stop.v,stop.k);};
+          b.onclick=function(){
+            var stop=ZOOM_STOPS.filter(function(z){return z.k===b.dataset.z;})[0];
+            if(stop.k==='fit'){setZoom(1,'fit');return;}
+            /* 100% = one preview pixel per screen pixel (Fit and 100%
+               used to be the same thing). Side by side shows two images. */
+            var base=proxySrc.width/Math.max(1,wrap.clientWidth)*(curCompareMode==='side'?2:1);
+            setZoom(base*stop.v,stop.k);
+          };
         });
         var fs=$('#enFS',panel);
         if(fs)fs.onclick=function(){if(document.fullscreenElement){document.exitFullscreen();}else if(wrap.requestFullscreen){wrap.requestFullscreen();}};
@@ -2049,16 +2076,42 @@ INIT['ai-photo-enhancer']=function(panel){
       var enCopyBtn=$('#enCopy',panel);
       if(enCopyBtn)enCopyBtn.onclick=function(){
         var orig=enCopyBtn.textContent;
-        copyCanvasToClipboard(proxyOut).then(function(){
+        if(running)return;
+        if(!navigator.clipboard||!window.ClipboardItem){setStatus(u.status,'Copy isn\u2019t supported in this browser \u2014 use Download instead.',1);return;}
+        /* The clipboard write starts inside the click (browsers require
+           that) and is handed a promise for the full-resolution PNG. */
+        var failed=null;setBusy(true);
+        var blobP=processFull().then(function(r){return new Promise(function(res,rej){r.canvas.toBlob(function(b){b?res(b):rej(new Error('export failed'));},'image/png');});})
+          .catch(function(e){failed=e;throw e;});
+        var w;
+        try{w=navigator.clipboard.write([new ClipboardItem({'image/png':blobP})]);}catch(e){w=Promise.reject(e);}
+        w.then(function(){
+          setBusy(false);
           if(window.trackEvent)window.trackEvent('copy_clicked',{tool:'ai-photo-enhancer'});
           enCopyBtn.textContent='Copied!';setTimeout(function(){enCopyBtn.textContent=orig;},1600);
-        }).catch(function(){
-          setStatus(u.status,'Copy isn\u2019t supported in this browser \u2014 use Download instead.',1);
+        }).catch(function(e){
+          setBusy(false);
+          if(failed){fullFailed(failed,function(){enCopyBtn.click();});return;}
+          setStatus(u.status,(e&&e.name==='NotAllowedError')?'Your browser blocked clipboard access \u2014 use Download instead.':'Copy isn\u2019t supported in this browser \u2014 use Download instead.',1);
         });
       };
       var enShareBtn=$('#enShare',panel);
       if(enShareBtn)enShareBtn.onclick=function(){
-        shareCanvas(proxyOut,srcName+'-enhanced-preview.png','AI Photo Enhancer result').then(function(){
+        if(running)return;
+        /* The share sheet must open straight from a tap. If the full-size
+           photo isn't ready yet, make it first and ask for a second tap. */
+        var key=JSON.stringify(window.EnhanceEngine.scaleSettings(settings,curStrength));
+        if(!(fullOut&&fullKey===key)){
+          setBusy(true);
+          processFull().then(function(){
+            setBusy(false);
+            enShareBtn.textContent='Share full-size photo';
+            setStatus($('#enDlSt',panel)||u.status,'Full-resolution photo ready \u2014 tap Share again to send it.');
+          }).catch(function(e){setBusy(false);fullFailed(e,function(){enShareBtn.click();});});
+          return;
+        }
+        enShareBtn.textContent='Share';
+        shareCanvas(fullOut,srcName+'-enhanced.png','AI Photo Enhancer result').then(function(){
           if(window.trackEvent)window.trackEvent('share_clicked',{tool:'ai-photo-enhancer'});
         }).catch(function(e){
           if(e&&e.name==='AbortError')return;
@@ -2069,30 +2122,33 @@ INIT['ai-photo-enhancer']=function(panel){
     });
   }
 
-  /* ── Full-resolution processing on Download ─────────────────────── */
-  function downloadFull(){
-    if(!srcCanvas||running)return;
-    if(window.trackEvent)window.trackEvent('download_clicked',{preset:curPreset,strength:curStrength});
+  /* ── Full-resolution processing (Download, Copy, Share) ─────────────
+     The full-size result is kept against the exact settings that made
+     it, so Download, Copy and Share one after another process the photo
+     once; any change of settings makes a fresh one. */
+  function setBusy(on){['#enDl','#enCopy','#enShare'].forEach(function(id){var b=$(id,panel);if(b)b.disabled=on;});}
+  function processFull(){
+    var scaled=window.EnhanceEngine.scaleSettings(settings,curStrength);
+    var key=JSON.stringify(scaled);
+    if(fullOut&&fullKey===key)return Promise.resolve({canvas:fullOut,engine:fullEngine,elapsed:null});
     var st=$('#enDlSt',panel)||u.status;
     var signal={cancelled:false};running=signal;
-    var btn=$('#enDl',panel);btn.disabled=true;
     st.className='status show';st.setAttribute('role','status');st.setAttribute('aria-live','polite');
     st.innerHTML=
       '<div class="tp-progress-wrap">'+
-        '<div class="tp-progress-stage" id="enFullStage">Preparing full resolution\u2026</div>'+
+        '<div class="tp-progress-stage" id="enFullStage">Preparing full resolution…</div>'+
         '<div class="tp-progress-track"><div class="tp-progress-fill" id="enFullBar"></div></div>'+
         '<div class="tp-progress-pct" id="enFullPct">0%</div>'+
       '</div>'+
       '<div style="text-align:center;margin-top:8px"><button class="btn btn-ghost" id="enCancel" style="padding:4px 12px;font-size:12px">Cancel</button></div>';
+    $('#enCancel',panel).onclick=function(){signal.cancelled=true;this.disabled=true;this.textContent='Cancelling…';};
     if(window.trackEvent)window.trackEvent('tool_process_started',{preset:curPreset,strength:curStrength});
-    var _t0=performance.now();
-    $('#enCancel',panel).onclick=function(){signal.cancelled=true;};
-    fullOut=document.createElement('canvas');
-    fullOut.width=srcCanvas.width;fullOut.height=srcCanvas.height;
-    fullOut.getContext('2d',{willReadFrequently:true}).drawImage(srcCanvas,0,0);
-    var scaled=window.EnhanceEngine.scaleSettings(settings,curStrength);
-    window.EnhanceEngine.run({
-      canvas:fullOut,settings:scaled,signal:signal,
+    var t0=performance.now();
+    var c=document.createElement('canvas');
+    c.width=srcCanvas.width;c.height=srcCanvas.height;
+    c.getContext('2d',{willReadFrequently:true}).drawImage(srcCanvas,0,0);
+    return window.EnhanceEngine.run({
+      canvas:c,settings:scaled,signal:signal,
       onProgress:function(p,msg){
         var bar=$('#enFullBar',panel),pct=$('#enFullPct',panel),stage=$('#enFullStage',panel);
         if(bar)bar.style.width=Math.round(p*100)+'%';
@@ -2101,47 +2157,59 @@ INIT['ai-photo-enhancer']=function(panel){
       }
     }).then(function(res){
       running=null;
-      if(signal.cancelled){setStatus(st,'Cancelled \u2014 your photo is still here, adjust and try again.');btn.disabled=false;return;}
+      if(signal.cancelled)throw new Error('cancelled');
+      fullOut=res.canvas;fullKey=key;fullEngine=res.engine;
+      var elapsed=Math.round((performance.now()-t0)/100)/10;
+      st.innerHTML='';st.className='status';
+      if(window.trackEvent){
+        window.trackEvent('tool_process_completed',{preset:curPreset,strength:curStrength,engine:res.engine,processing_time:elapsed});
+        window.trackEvent('ai_enhance_completed',{preset:curPreset,strength:curStrength,engine:res.engine,processing_time:elapsed});
+      }
+      return {canvas:fullOut,engine:res.engine,elapsed:elapsed};
+    },function(e){running=null;throw e;});
+  }
+  function fullFailed(e,retry){
+    var st=$('#enDlSt',panel)||u.status;
+    if(e&&e.message==='cancelled'){setStatus(st,'Cancelled — your photo is still here, adjust and try again.');return;}
+    /* Keep the photo and offer Retry rather than resetting the session. */
+    st.className='status show err';st.setAttribute('role','status');st.setAttribute('aria-live','polite');
+    st.innerHTML='<p style="margin:0 0 8px">Processing failed: '+(e&&e.message||e)+'</p>'+
+      '<button class="btn btn-primary" id="enRetry" style="padding:6px 14px;font-size:12.5px">Retry</button>';
+    $('#enRetry',panel).onclick=retry;
+    if(window.trackEvent)window.trackEvent('tool_error',{error_message:String((e&&e.message)||e).slice(0,150)});
+  }
+  function downloadFull(){
+    if(!srcCanvas||running)return;
+    if(window.trackEvent)window.trackEvent('download_clicked',{preset:curPreset,strength:curStrength});
+    setBusy(true);
+    processFull().then(function(res){
+      var st=$('#enDlSt',panel)||u.status;
       var fmt=$('#enFmt',panel).value,ext=fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg';
       var c=res.canvas;
       if(fmt==='image/jpeg'){var f2=document.createElement('canvas');f2.width=c.width;f2.height=c.height;var fx=f2.getContext('2d');fx.fillStyle='#fff';fx.fillRect(0,0,f2.width,f2.height);fx.drawImage(c,0,0);c=f2;}
       c.toBlob(function(b){
-        btn.disabled=false;
-        if(!b){setStatus(st,'Export failed \u2014 try PNG instead.',1);return;}
+        setBusy(false);
+        if(!b){setStatus(st,'Export failed — try PNG instead.',1);return;}
         var nm=srcName+'-enhanced.'+ext;
         download(b,nm);
-        var elapsed=Math.round((performance.now()-_t0)/100)/10;
-        st.innerHTML='<p style="margin:0 0 10px">Saved '+nm+' \u2014 '+c.width+'\u00d7'+c.height+' \u00b7 '+fmtBytes(b.size)+' \u00b7 '+ext.toUpperCase()+' \u00b7 '+elapsed+'s</p>'+
-          '<p style="font-size:12px;color:var(--text-faint);margin:0 0 10px">\u2728 Continue editing</p>'+
+        st.className='status show';
+        st.innerHTML='<p style="margin:0 0 10px">Saved '+nm+' — '+c.width+'×'+c.height+' · '+fmtBytes(b.size)+' · '+ext.toUpperCase()+(res.elapsed!=null?' · '+res.elapsed+'s':'')+'</p>'+
+          '<p style="font-size:12px;color:var(--text-faint);margin:0 0 10px">✨ Continue editing</p>'+
           '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+
             '<a class="btn btn-ghost tp-continue-edit" style="font-size:12.5px;padding:6px 12px" href="/ai-image-upscaler">AI Image Upscaler</a>'+
             '<a class="btn btn-ghost tp-continue-edit" style="font-size:12.5px;padding:6px 12px" href="/background-remover">Background Remover</a>'+
             '<a class="btn btn-ghost tp-continue-edit" style="font-size:12.5px;padding:6px 12px" href="/ai-object-remover">AI Object Remover</a>'+
             '<a class="btn btn-ghost tp-continue-edit" style="font-size:12.5px;padding:6px 12px" href="/image-compressor">Image Compressor</a>'+
           '</div>';
-        if(window.trackEvent){
-          window.trackEvent('tool_process_completed',{preset:curPreset,strength:curStrength,engine:res.engine,processing_time:elapsed});
-          window.trackEvent('ai_enhance_completed',{preset:curPreset,strength:curStrength,engine:res.engine,processing_time:elapsed});
-        }
       },fmt,fmt==='image/png'?undefined:.92);
-    }).catch(function(e){
-      running=null;btn.disabled=false;
-      if(e&&e.message==='cancelled'){setStatus(st,'Cancelled \u2014 your photo is still here, adjust and try again.');return;}
-      /* Preserve the image and offer Retry rather than resetting the
-         session \u2014 srcCanvas/settings are untouched above, so Retry just
-         calls downloadFull() again with everything still in place. */
-      st.className='status show err';st.setAttribute('role','status');st.setAttribute('aria-live','polite');
-      st.innerHTML='<p style="margin:0 0 8px">Processing failed: '+(e&&e.message||e)+'</p>'+
-        '<button class="btn btn-primary" id="enRetry" style="padding:6px 14px;font-size:12.5px">Retry</button>';
-      $('#enRetry',panel).onclick=downloadFull;
-      if(window.trackEvent)window.trackEvent('tool_error',{error_message:String((e&&e.message)||e).slice(0,150)});
-    });
+    }).catch(function(e){setBusy(false);fullFailed(e,downloadFull);});
   }
 
   function resetAll(){
     if(running)running.cancelled=true;running=null;
     if(previewRun)previewRun.cancelled=true;previewRun=null;
-    clearTimeout(liveTimer);freeUrls();
+    clearTimeout(liveTimer);freeUrls();fullKey=null;
+    if(_swipeAC){_swipeAC.abort();_swipeAC=null;}
     if(_resizeH){window.removeEventListener('resize',_resizeH);_resizeH=null;}
     srcCanvas=proxySrc=proxyOut=fullOut=null;analysis=null;settings={};
     curPreset='auto';paintPresets('auto');writeSliders({});

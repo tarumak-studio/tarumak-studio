@@ -47,3 +47,13 @@ function shareCanvas(canvas,filename,title){
     },'image/png');
   });
 }
+
+/* Before/after viewers: size the image so it fits on screen together
+   with the controls under it (slider, zoom buttons), so nobody has to
+   scroll to compare. `below` = room to keep for those controls. */
+function cmpHeaderH(){const h=document.querySelector('header');if(!h)return 0;const p=getComputedStyle(h).position;return (p==='sticky'||p==='fixed')?h.getBoundingClientRect().height:0;}
+function cmpFitH(below){const vh=window.innerHeight||document.documentElement.clientHeight||700;return Math.max(200,Math.round(Math.min(vh*0.82,vh-cmpHeaderH()-(below==null?180:below))));}
+function cmpFitW(aspect,maxW,below){return Math.max(120,Math.min(maxW,Math.round(cmpFitH(below)*(aspect||1))));}
+/* Bring a freshly shown result (from el down to endEl) into view below
+   the sticky header, unless it is already fully on screen. */
+function cmpReveal(el,endEl){if(!el||!el.getBoundingClientRect)return;const top=cmpHeaderH()+8,r=el.getBoundingClientRect(),e=(endEl||el).getBoundingClientRect();if(r.top>=top&&e.bottom<=window.innerHeight)return;el.style.scrollMarginTop=top+'px';const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});}

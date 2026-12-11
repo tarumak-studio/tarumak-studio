@@ -61,8 +61,10 @@ node build-templates-page.js  # only the Templates pages
    Gumroad / Lemon Squeezy match. The privacy policy says signups stay
    in your inbox via Web3Forms; update it if you ever move them to an
    email-list service.
-4. **Currency**: `currency`/`currencySymbol` in templates-config.js are
-   USD/$. Change them to match your payment platform before any kit is live.
+4. **Currency**: prices are in INR (₹, Indian digit grouping such as
+   ₹1,499). Set your Gumroad / Lemon Squeezy products to INR too, so the
+   price on the site matches checkout. To change it, edit `currency`,
+   `currencySymbol` and `numberLocale` in templates-config.js.
 
 ## Going live (per kit)
 

@@ -34,7 +34,7 @@ const CHROME = withActiveNav(CHROME_TOP, 'templates');
 const SITE_NAME = 'Tarumak Studio';
 const OPTIONAL_LINE = 'Templates are an optional extra. Every Tarumak tool stays free.';
 const sym = config.currencySymbol || '';
-const money = n => sym + (Number.isInteger(n) ? String(n) : n.toFixed(2));
+const money = n => sym + n.toLocaleString(config.numberLocale || 'en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const kitUrl = k => '/templates/' + k.slug;
 const abs = u => SITE + u;

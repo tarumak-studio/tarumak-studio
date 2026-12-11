@@ -18,8 +18,9 @@ module.exports = {
   minPreviewsLive: 6,
 
   /* Prices in kit.json are plain numbers in this currency. */
-  currency: 'USD',          /* ISO 4217 code, used in Product JSON-LD */
-  currencySymbol: '$',      /* shown on the page */
+  currency: 'INR',          /* ISO 4217 code, used in Product JSON-LD */
+  currencySymbol: '₹',      /* shown on the page */
+  numberLocale: 'en-IN',    /* digit grouping on the page: ₹1,499 / ₹1,00,000 */
 
   /* Waitlist form. Posts JSON to endpoint. accessKey is sent as
      "access_key" (Web3Forms, the provider the contact form already uses,
@@ -40,7 +41,7 @@ module.exports = {
   bundle: {
     title: 'All-access bundle',
     status: 'coming_soon',
-    price: null,              /* e.g. 49 */
+    price: null,              /* e.g. 999 */
     checkoutUrl: '',          /* Gumroad / Lemon Squeezy product URL */
     shortDesc: 'Every niche kit in one purchase, including kits added later.'
   },

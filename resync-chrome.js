@@ -40,11 +40,15 @@ function activeKeyFor(file) {
   if (file === 'about.html') return 'about';
   if (file === 'french-academy.html') return 'french-academy';
   if (file === 'contact.html') return 'contact';
+  if (file === 'compare.html' || file.startsWith('vs-') || /-vs-|-alternative/.test(file)) return 'compare';
+  if (file === 'templates.html' || file.startsWith('templates/')) return 'templates';
   return null;
 }
 
+/* Root pages plus the generated Templates pages in templates/ */
 const targets = fs.readdirSync('.')
   .filter(f => f.endsWith('.html'))
+  .concat(fs.existsSync('templates') ? fs.readdirSync('templates').filter(f => f.endsWith('.html')).map(f => 'templates/' + f) : [])
   .filter(f => fs.readFileSync(f, 'utf8').includes('<header id="header">'));
 
 console.log(`Found ${targets.length} pages with the shared header`);
@@ -81,10 +85,16 @@ for (const file of targets) {
     const mainStart = chromeEnd !== -1 ? chromeEnd : html.indexOf('<main', headerStart); /* fallback: old behaviour if mobile-menu absent */
     if (headerStart === -1 || mainStart === -1) throw new Error('header/main boundary not found');
 
-    const key = activeKeyFor(file);
+    /* Keep the page's CURRENT highlight. activeKeyFor() only knows a few
+       file names, so mapping from it alone stripped "Tools" from every
+       tool and category page and "Compare" from comparison pages. The
+       map is now only a fallback for pages with no highlight yet. */
+    const curHeader = html.slice(headerStart, mainStart);
+    const curActive = curHeader.match(/<a data-nav="([a-z-]*)" class="nav-active"/);
+    const key = curActive ? curActive[1] : activeKeyFor(file);
     const chrome = key !== null ? withActiveNav(BASE, key) : BASE;
     const toastPrefix = html.includes('id="toast-rack"') ? '' : TOAST_RACK + '\n';
-    html = html.slice(0, headerStart) + toastPrefix + chrome + '\n' + html.slice(mainStart).replace(/^\n+/, '');
+    html = html.slice(0, headerStart) + toastPrefix + chrome + '\n' + html.slice(mainStart).replace(/^\s+/, '');
 
     /* Footer: always re-stamp with the current shared FOOTER, except
        404.html (kept deliberately minimal by design). Earlier this

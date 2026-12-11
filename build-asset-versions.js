@@ -62,7 +62,9 @@ for (const [bundle, name, engine] of ENGINES) {
 const cache = {};
 const ver = f => cache[f] || (cache[f] = hash(f));
 let links = 0;
-for (const page of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
+const PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))
+  .concat(fs.existsSync(path.join(ROOT, 'templates')) ? fs.readdirSync(path.join(ROOT, 'templates')).filter(f => f.endsWith('.html')).map(f => 'templates/' + f) : []); /* + generated Templates pages */
+for (const page of PAGES) {
   const s = rd(page);
   const out = s.replace(/(<(?:script|link)\b[^>]*?\s(?:src|href)=")(\/?)([A-Za-z0-9_-]+\.(?:js|css))(?:\?[^"]*)?"/g, (m, pre, slash, file) => {
     if (!fs.existsSync(path.join(ROOT, file))) throw new Error(page + ' links to missing file ' + file);

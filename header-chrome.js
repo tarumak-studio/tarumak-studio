@@ -67,7 +67,11 @@ function getChrome() {
     if (!m) throw new Error('header-chrome: harvest failed: ' + label);
     return m[0];
   }
-  let CHROME_TOP = indexSrc.slice(indexSrc.indexOf('<header id="header">'), indexSrc.indexOf('<main'));
+  /* trimEnd: index.html is itself re-stamped by resync-chrome.js, so any
+     whitespace between the mobile menu and <main> used to be harvested,
+     re-inserted, and harvested again, growing by a few blank lines on
+     every run (resync was never idempotent). */
+  let CHROME_TOP = indexSrc.slice(indexSrc.indexOf('<header id="header">'), indexSrc.indexOf('<main')).trimEnd();
   if (!CHROME_TOP.includes('mobileMenu') || !CHROME_TOP.includes('navToolsPanel')) {
     throw new Error('header-chrome: index header harvest incomplete');
   }

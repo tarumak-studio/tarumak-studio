@@ -333,9 +333,16 @@ INIT['background-remover'] = function(panel) {
     if (mode === 'solid' && currentImg && currentFile) processImage(currentImg, currentFile, parseInt(tolEl.value), feathEl.checked);
   };
 
-  dropzone(drop, inp, function(files) {
-    if (!files[0]) return;
-    currentFile = files[0];
+  function handleFiles(files) {
+    var f = files && files[0];
+    if (!f || aiRunning) return;
+    if (!/^image\//.test(f.type || '') && !/\.(jpe?g|png|webp|avif|bmp|gif)$/i.test(f.name || '')) {
+      setStatus(st, 'That file isn’t an image — please use a JPG, PNG or WebP photo.', true); return;
+    }
+    if (f.size > 50 * 1024 * 1024) {
+      setStatus(st, 'This file is over 50 MB — too large to process in the browser. Resize it first with the Image Resizer.', true); return;
+    }
+    currentFile = f;
     currentImg = null;
     autoTolSet = false;
     if (mode === 'ai') {
@@ -345,17 +352,74 @@ INIT['background-remover'] = function(panel) {
         processImage(currentImg, currentFile, parseInt(tolEl.value), feathEl.checked);
       });
     }
-  });
+  }
+  dropzone(drop, inp, handleFiles);
+  /* Paste an image (Ctrl+V / Cmd+V), like the other image tools */
+  function onPaste(e) {
+    if (!panel.isConnected) { document.removeEventListener('paste', onPaste); return; }
+    var items = (e.clipboardData || {}).items || [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].kind === 'file' && /^image\//.test(items[i].type)) {
+        var pf = items[i].getAsFile();
+        if (pf) { e.preventDefault(); handleFiles([pf]); return; }
+      }
+    }
+  }
+  document.addEventListener('paste', onPaste);
 
-  /* ── AI ENGINE ──────────────────────────────────────────────── */
+  /* ── AI ENGINE ──────────────────────────────────────────────────
+     Runs in a module Web Worker (bgremove-worker.js): the model's
+     ~20 s inference used to block the page completely. The worker stays
+     alive between images so the model loads once. If a worker can't be
+     used here, the same library runs on the main thread as before. */
+  var BGW_V='ebfce5f18c';
+  var aiWorker = null, aiWorkerReady = false, aiWorkerBroken = false, aiJob = 0, aiCancel = null, aiRunning = false;
+  var pendingTrack = null;
+  var INF_KEY = 'tmk_bgr_inf_ms';
+
+  function killWorker() { if (aiWorker) { try { aiWorker.terminate(); } catch (e) {} } aiWorker = null; aiWorkerReady = false; }
+  function getWorker() {
+    return new Promise(function(ok, fail) {
+      if (aiWorkerBroken || typeof Worker === 'undefined') { fail(new Error('worker not available')); return; }
+      if (aiWorker && aiWorkerReady) { ok(aiWorker); return; }
+      if (!aiWorker) {
+        try { aiWorker = new Worker('/bgremove-worker.js?v='+BGW_V, { type: 'module' }); }
+        catch (e) { aiWorkerBroken = true; fail(e); return; }
+      }
+      var w = aiWorker;
+      var to = setTimeout(function() { cleanup(); killWorker(); aiWorkerBroken = true; fail(new Error('worker start timeout')); }, 30000);
+      function cleanup() { clearTimeout(to); w.removeEventListener('message', onm); w.removeEventListener('error', one); }
+      function onm(e) { if (e.data && e.data.ready) { aiWorkerReady = true; cleanup(); ok(w); } }
+      function one(ev) { if (ev && ev.preventDefault) ev.preventDefault(); cleanup(); killWorker(); aiWorkerBroken = true; fail(new Error('worker failed to start')); }
+      w.addEventListener('message', onm); w.addEventListener('error', one);
+    });
+  }
+  function removeInWorker(file, onProg) {
+    return getWorker().then(function(w) {
+      return new Promise(function(ok, fail) {
+        var id = ++aiJob;
+        function done() { w.removeEventListener('message', onm); w.removeEventListener('error', one); aiCancel = null; }
+        function onm(e) {
+          var m = e.data || {};
+          if (m.id !== id) return;
+          if (m.key != null) { onProg(m.key, m.current, m.total); return; }
+          done();
+          if (m.error) fail(new Error(m.error)); else ok(m.blob);
+        }
+        function one(ev) { if (ev && ev.preventDefault) ev.preventDefault(); done(); killWorker(); fail(new Error('AI worker stopped unexpectedly')); }
+        w.addEventListener('message', onm); w.addEventListener('error', one);
+        aiCancel = function() { done(); killWorker(); fail(new Error('cancelled')); };
+        w.postMessage({ id: id, file: file });
+      });
+    });
+  }
   function loadAIModule() {
     if (!aiModulePromise) {
       aiModulePromise = import(IMGLY_CDN).then(function(mod) {
-        /* Default export is the removal function (validated); keep a
-           defensive fallback to a named export in case the package
-           reshapes in a future major. */
-        var fn = (typeof mod.default === 'function') ? mod.default
-               : (typeof mod.removeBackground === 'function') ? mod.removeBackground
+        /* The removal function is a named export in this version; keep the
+           default export as a fallback in case the package reshapes. */
+        var fn = (typeof mod.removeBackground === 'function') ? mod.removeBackground
+               : (typeof mod.default === 'function') ? mod.default
                : null;
         if (!fn) throw new Error('AI module loaded but removal function not found');
         return fn;
@@ -365,30 +429,90 @@ INIT['background-remover'] = function(panel) {
     }
     return aiModulePromise;
   }
-
-  function runAI(file) {
-    drop.style.display = 'none';
-    res.innerHTML = ''; res.classList.remove('show');
-    opts.style.display = 'none';
-    setStatus(st, 'Loading AI engine\u2026');
-
-    loadAIModule().then(function(removeBg) {
+  function removeOnMain(file, onProg) {
+    return loadAIModule().then(function(removeBg) {
       return removeBg(file, {
         /* isnet_fp16 is half the download of full-precision isnet (88 vs 176 MB).
            Compared on five photos in November 2026, alpha differed by at most 2/255.
            isnet_quint8 (44 MB) left specks around a product shot. */
         model: 'isnet_fp16',
-        progress: function(key, current, total) {
-          if (key && String(key).indexOf('fetch') === 0 && total) {
-            var pct = Math.min(100, Math.round((current / total) * 100));
-            setStatus(st, 'Downloading AI model \u2014 one-time, cached by your browser\u2026 ' + pct + '%');
-          } else {
-            setStatus(st, 'Removing background on your device\u2026');
-          }
-        },
+        progress: function(key, current, total) { onProg(key, current, total); },
         output: { format: 'image/png', quality: 1 }
       });
+    });
+  }
+
+  function setProg(p, stage, note) {
+    var b = $('#bgrBar', res), s = $('#bgrStage', res), pc = $('#bgrPct', res);
+    if (b) b.style.width = Math.max(2, Math.round(p * 100)) + '%';
+    if (s && stage) s.textContent = stage;
+    if (pc) pc.textContent = note != null ? note : Math.round(p * 100) + '%';
+  }
+
+  function runAI(file) {
+    if (aiRunning) return;
+    aiRunning = true;
+    drop.style.display = 'none';
+    opts.style.display = 'none';
+    st.className = 'status'; st.textContent = '';
+    res.classList.add('show');
+    res.innerHTML =
+      '<div class="tp-progress-wrap" role="status" aria-live="polite" style="max-width:460px;margin:0 auto">' +
+        '<div class="tp-progress-stage" id="bgrStage">Loading AI engine…</div>' +
+        '<div class="tp-progress-track"><div class="tp-progress-fill" id="bgrBar" style="width:2%"></div></div>' +
+        '<div class="tp-progress-pct" id="bgrPct"></div>' +
+        '<button class="btn btn-ghost" id="bgrCancel" style="margin-top:12px">Cancel</button>' +
+      '</div>';
+    var t0 = performance.now(), infStart = 0, ticker = null, cancelled = false;
+    var expect = 20000;
+    try { expect = Math.max(3000, Math.min(120000, +localStorage.getItem(INF_KEY) || 20000)); } catch (e) {}
+    if (window.trackEvent) window.trackEvent('tool_process_started', { mode: 'ai' });
+    $('#bgrCancel', res).onclick = function() {
+      cancelled = true; this.disabled = true; this.textContent = 'Cancelling…';
+      if (aiCancel) aiCancel();
+    };
+    function stopTicker() { if (ticker) { clearInterval(ticker); ticker = null; } }
+    /* The model reports no progress during its main step, so the bar is
+       paced by how long that step took last time on this device. */
+    function startTicker() {
+      stopTicker();
+      setProg(0.38, 'Removing background on your device…', '');
+      ticker = setInterval(function() {
+        var el = performance.now() - infStart, f = Math.min(1, el / expect);
+        setProg(0.38 + 0.57 * f, 'Removing background on your device…',
+          f < 1 ? 'about ' + Math.max(1, Math.round((expect - el) / 1000)) + ' s left' : 'almost done…');
+      }, 250);
+    }
+    function onProg(key, cur, tot) {
+      if (cancelled) return;
+      key = String(key);
+      if (key.indexOf('fetch') === 0) {
+        if (tot) {
+          var f = Math.min(1, cur / tot);
+          setProg(0.02 + f * 0.33, 'Preparing the AI model…', Math.round(f * 100) + '% · the first use downloads about 90 MB, then it’s cached');
+        }
+        return;
+      }
+      if (/decode/.test(key)) { setProg(0.36, 'Reading your image…', ''); return; }
+      if (/inference/.test(key)) { infStart = performance.now(); startTicker(); return; }
+      if (/mask|encode/.test(key)) {
+        if (infStart && /mask/.test(key)) {
+          try { localStorage.setItem(INF_KEY, String(Math.round(performance.now() - infStart))); } catch (e) {}
+          infStart = 0;
+        }
+        stopTicker(); setProg(0.97, 'Finishing edges…', '');
+      }
+    }
+    function finish() { stopTicker(); aiCancel = null; aiRunning = false; }
+
+    removeInWorker(file, onProg).catch(function(e) {
+      if (cancelled || (e && e.message === 'cancelled')) throw e;
+      console.warn('[background-remover] worker path unavailable, using main thread:', e);
+      setProg(0.05, 'Loading AI engine…', '');
+      return removeOnMain(file, onProg);
     }).then(function(blob) {
+      finish();
+      if (cancelled) throw new Error('cancelled');
       /* Draw the AI result into the shared canvas so BOTH engines end
          at the same full-resolution canvas → one result pipeline. */
       var img = new Image();
@@ -398,14 +522,24 @@ INIT['background-remover'] = function(panel) {
         ctx.drawImage(img, 0, 0);
         URL.revokeObjectURL(img.src);
         decontaminateEdges(); /* kill white/colour halos on soft edges */
+        pendingTrack = { mode: 'ai', t0: t0 };
         finalizeResult(currentFile);
       };
-      img.onerror = function() { setStatus(st, 'AI produced an unreadable result \u2014 try Solid mode.', true); drop.style.display = ''; };
+      img.onerror = function() { res.innerHTML = ''; setStatus(st, 'AI produced an unreadable result — try Solid mode.', true); drop.style.display = ''; };
       img.src = URL.createObjectURL(blob);
     }).catch(function(err) {
+      finish();
+      if (cancelled || (err && err.message === 'cancelled')) {
+        res.innerHTML = ''; res.classList.remove('show');
+        drop.style.display = ''; inp.value = '';
+        currentFile = null; currentImg = null;
+        setStatus(st, 'Cancelled — choose a photo to try again.');
+        return;
+      }
       /* Honest, actionable failure + automatic fallback */
       console.warn('[background-remover] AI engine failed:', err);
-      setStatus(st, 'AI engine unavailable (offline or CDN blocked) \u2014 switched to Solid background mode.', true);
+      if (window.trackEvent) window.trackEvent('tool_error', { error_message: String((err && err.message) || err).slice(0, 150), mode: 'ai' });
+      setStatus(st, 'AI engine unavailable (offline or CDN blocked) — switched to Solid background mode.', true);
       mode = 'solid'; paintModes();
       ensureImgThen(function() {
         processImage(currentImg, currentFile, parseInt(tolEl.value), feathEl.checked);
@@ -429,6 +563,8 @@ INIT['background-remover'] = function(panel) {
     drop.style.display = 'none';
     res.innerHTML = ''; res.classList.remove('show');
     setStatus(st, 'Analysing background\u2026');
+    pendingTrack = { mode: 'solid', t0: performance.now() };
+    if (window.trackEvent) window.trackEvent('tool_process_started', { mode: 'solid' });
 
     setTimeout(function() {
       try {
@@ -662,6 +798,10 @@ INIT['background-remover'] = function(panel) {
   function finalizeResult(file) {
     canvas.toBlob(function(blob) {
       cutBlob = blob;
+      if (pendingTrack) {
+        if (window.trackEvent) window.trackEvent('tool_process_completed', { mode: pendingTrack.mode, processing_time: Math.round((performance.now() - pendingTrack.t0) / 100) / 10 });
+        pendingTrack = null;
+      }
       bgChoice = null;
       st.className = 'status';
       res.classList.add('show');
@@ -696,6 +836,8 @@ INIT['background-remover'] = function(panel) {
         '<p style="text-align:center;font-size:11px;color:var(--text-faint);margin-bottom:14px">Drag the divider to compare &middot; If the AI removed a logo or badge, use <strong>Touch up</strong> to paint it back.</p>' +
         '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
           '<button class="btn btn-primary" id="bgrDl">Download PNG</button>' +
+          '<button class="btn" id="bgrDlJpg" style="display:none;background:rgba(255,255,255,.06)" title="Smaller file \u2014 uses the background colour you picked">Download JPG</button>' +
+          '<button class="btn" id="bgrCopy" style="background:rgba(255,255,255,.06)">Copy</button>' +
           '<button class="btn" id="bgrEdit" style="background:rgba(167,139,250,.15);color:#a78bfa">&#9998; Touch up</button>' +
           '<button class="btn" id="bgrAnother" style="background:rgba(255,255,255,.06)">Remove another</button>' +
         '</div>' +
@@ -737,9 +879,26 @@ INIT['background-remover'] = function(panel) {
       function setSplit(clientX) {
         var rect = cmp.getBoundingClientRect();
         var pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        topWrap.style.width = (pct * 100) + '%';
-        handle.style.left   = (pct * 100) + '%';
+        setPct(pct * 100);
       }
+      /* Keyboard: the comparison is a slider (arrows move the divider) */
+      var splitPct = 50;
+      function setPct(p) {
+        splitPct = Math.max(0, Math.min(100, p));
+        topWrap.style.width = splitPct + '%';
+        handle.style.left   = splitPct + '%';
+        cmp.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+      }
+      cmp.setAttribute('tabindex', '0'); cmp.setAttribute('role', 'slider');
+      cmp.setAttribute('aria-label', 'Before and after divider'); cmp.setAttribute('aria-valuemin', '0');
+      cmp.setAttribute('aria-valuemax', '100'); cmp.setAttribute('aria-valuenow', '50');
+      cmp.addEventListener('keydown', function(e) {
+        var k = e.key;
+        if (k === 'ArrowLeft' || k === 'ArrowDown') { e.preventDefault(); setPct(splitPct - 5); }
+        else if (k === 'ArrowRight' || k === 'ArrowUp') { e.preventDefault(); setPct(splitPct + 5); }
+        else if (k === 'Home') { e.preventDefault(); setPct(0); }
+        else if (k === 'End') { e.preventDefault(); setPct(100); }
+      });
       var dragging = false;
       cmp.addEventListener('pointerdown', function(e) { dragging = true; cmp.setPointerCapture(e.pointerId); setSplit(e.clientX); });
       cmp.addEventListener('pointermove', function(e) { if (dragging) setSplit(e.clientX); });
@@ -768,6 +927,7 @@ INIT['background-remover'] = function(panel) {
         } else {
           topWrap.style.background = bgChoice;
         }
+        $('#bgrDlJpg', res).style.display = bgChoice === null ? 'none' : '';
         paintBgBtns();
       }
       for (var b = 0; b < bgBtns.length; b++) {
@@ -796,7 +956,16 @@ INIT['background-remover'] = function(panel) {
           brRestore = $('#bgrBrRestore',  res),
           brErase   = $('#bgrBrErase',    res),
           undoBtn   = $('#bgrUndo',       res);
-      var brushMode = 'restore', editCv = null, editCx = null, srcCv = null;
+      var brushMode = 'restore', editCv = null, editCx = null, srcCv = null, brushRing = null;
+      function moveRing(e) {
+        if (!brushRing) return;
+        var r = editStage.getBoundingClientRect(), sz = parseInt(brSizeEl.value, 10);
+        brushRing.style.width = brushRing.style.height = sz + 'px';
+        brushRing.style.left = (e.clientX - r.left) + 'px'; brushRing.style.top = (e.clientY - r.top) + 'px';
+        brushRing.style.display = '';
+      }
+      editStage.addEventListener('pointermove', moveRing);
+      editStage.addEventListener('pointerleave', function() { if (brushRing) brushRing.style.display = 'none'; });
       var undoStack = [], UNDO_MAX = (canvas.width * canvas.height > 6000000) ? 1 : 4;
 
       brSizeEl.oninput = function() { brSizeV.textContent = brSizeEl.value + 'px'; };
@@ -822,6 +991,10 @@ INIT['background-remover'] = function(panel) {
           editCx.drawImage(canvas, 0, 0);
           editCv.style.cssText = 'display:block;width:100%;height:auto';
           editStage.innerHTML = ''; editStage.appendChild(editCv);
+          /* Brush outline that follows the pointer, so the size is visible */
+          brushRing = document.createElement('div');
+          brushRing.style.cssText = 'position:absolute;pointer-events:none;border:1.5px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.6);transform:translate(-50%,-50%);display:none';
+          editStage.appendChild(brushRing);
           undoStack = []; undoBtn.disabled = true;
           cmp.style.display = 'none'; editor.style.display = '';
         }
@@ -904,6 +1077,28 @@ INIT['background-remover'] = function(panel) {
         editor.style.display = 'none'; cmp.style.display = '';
       };
 
+      /* Result with the chosen background colour, at full resolution */
+      function composite() {
+        if (bgChoice === null) return canvas;
+        var c2 = document.createElement('canvas');
+        c2.width = canvas.width; c2.height = canvas.height;
+        var x2 = c2.getContext('2d');
+        x2.fillStyle = bgChoice; x2.fillRect(0, 0, c2.width, c2.height);
+        x2.drawImage(canvas, 0, 0);
+        return c2;
+      }
+      $('#bgrDlJpg', res).onclick = function() {
+        composite().toBlob(function(b3) { if (b3) download(b3, base + '-bg.jpg'); }, 'image/jpeg', 0.92);
+      };
+      var copyBtn = $('#bgrCopy', res);
+      copyBtn.onclick = function() {
+        copyCanvasToClipboard(composite()).then(function() {
+          if (window.trackEvent) window.trackEvent('copy_clicked', { tool: 'background-remover' });
+          copyBtn.textContent = 'Copied!'; setTimeout(function() { copyBtn.textContent = 'Copy'; }, 1600);
+        }).catch(function(e) {
+          setStatus(st, (e && e.name === 'NotAllowedError') ? 'Your browser blocked clipboard access \u2014 use Download instead.' : 'Copy isn\u2019t supported in this browser \u2014 use Download instead.', true);
+        });
+      };
       $('#bgrDl', res).onclick = function() {
         if (bgChoice === null) { download(cutBlob, base + '-no-bg.png'); return; }
         /* Composite at full resolution on demand */
@@ -918,11 +1113,11 @@ INIT['background-remover'] = function(panel) {
 
       $('#bgrAnother', res).onclick = function() {
         currentImg = null; currentFile = null; autoTolSet = false;
-        cutBlob = null; bgChoice = null;
+        cutBlob = null; bgChoice = null; pendingTrack = null;
         if (origUrl) { URL.revokeObjectURL(origUrl); origUrl = null; }
         if (outUrl)  { URL.revokeObjectURL(outUrl);  outUrl  = null; }
         res.innerHTML = ''; res.classList.remove('show');
-        opts.style.display = 'none'; st.className = 'status';
+        opts.style.display = 'none'; st.className = 'status'; st.textContent = '';
         drop.style.display = ''; inp.value = '';
         window.removeEventListener('resize', syncWidths);
       };

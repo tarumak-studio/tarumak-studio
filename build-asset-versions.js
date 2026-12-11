@@ -33,6 +33,7 @@ const ENGINES = [
   ['converter-tools.js', 'DCV_V', 'datacv-engine.js'],
   ['developer-tools.js', 'CCC_V', 'contrast-engine.js'],
   ['upscaler-engine.js', 'UPW_V', 'upscaler-ai-worker.js'],
+  ['image-tools.js', 'BGW_V', 'bgremove-worker.js'],
   ['image-tools.js', 'ENGINE_V', 'upscaler-engine.js'],
   ['image-tools.js', 'XKB_V', 'exactkb-engine.js'],
   ['image-tools.js', 'EN_ENGINE_V', 'enhancer-engine.js'],

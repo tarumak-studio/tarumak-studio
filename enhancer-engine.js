@@ -32,6 +32,33 @@
   /* ═══════════════════ ANALYSIS ══════════════════════════════════════
      Sample the image on a proxy (≤640px) and measure what's wrong with it.
      Returns both machine settings and human-readable findings. */
+  /* Robust noise level: in 8x8 blocks of a full-res centre crop, RMS of
+     the luma Laplacian residual; the 10th-percentile block is taken, so
+     the flattest areas (where only noise varies) decide, not edges or
+     texture. Clipped blocks are skipped (no noise visible there). */
+  function estimateNoise(canvas) {
+    try {
+      var W = canvas.width, H = canvas.height, cw = Math.min(W, 800), ch = Math.min(H, 800);
+      if (cw < 24 || ch < 24) return 0;
+      var d = canvas.getContext('2d', { willReadFrequently: true }).getImageData((W - cw) >> 1, (H - ch) >> 1, cw, ch).data;
+      var L = new Float32Array(cw * ch), i;
+      for (i = 0; i < cw * ch; i++) L[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+      var B = 8, vals = [];
+      for (var by = 1; by + B < ch - 1; by += B) for (var bx = 1; bx + B < cw - 1; bx += B) {
+        var s = 0, mn = 255, mx = 0;
+        for (var yy = by; yy < by + B; yy++) for (var xx = bx; xx < bx + B; xx++) {
+          i = yy * cw + xx;
+          var r = L[i] - (L[i - 1] + L[i + 1] + L[i - cw] + L[i + cw]) / 4;
+          s += r * r; if (L[i] < mn) mn = L[i]; if (L[i] > mx) mx = L[i];
+        }
+        if (mn > 8 && mx < 247) vals.push(Math.sqrt(s / (B * B)));
+      }
+      if (!vals.length) return 0;
+      vals.sort(function (a, b) { return a - b; });
+      return vals[Math.floor(vals.length * 0.1)];
+    } catch (e) { return 0; }
+  }
+
   function analyze(canvas) {
     var maxEdge = 640, s = Math.min(1, maxEdge / Math.max(canvas.width, canvas.height));
     var w = Math.max(1, Math.round(canvas.width * s)), h = Math.max(1, Math.round(canvas.height * s));
@@ -58,13 +85,10 @@
     for (i = 0; i < n; i++) { var dv = lumas[i] - meanL; varL += dv * dv; }
     var stdL = Math.sqrt(varL / n);
     var meanSat = sumSat / n;
-    /* Noise estimate: mean |horizontal gradient| of luma — high on noisy
-       images, moderate on detailed ones; only large values matter. */
-    var grad = 0, cnt = 0;
-    for (var y = 0; y < h; y += 2) for (var x = 1; x < w; x += 2) {
-      grad += Math.abs(lumas[y * w + x] - lumas[y * w + x - 1]); cnt++;
-    }
-    var noiseEst = grad / cnt;
+    /* Noise is measured on a full-resolution centre crop: on the 640px
+       proxy above, downscaling averages grain away, so it never showed. */
+    var noiseEst = estimateNoise(canvas);
+    var y, x;
     /* Sharpness estimate: variance of 1D Laplacian on luma */
     var lap = 0, lc = 0;
     for (y = 1; y < h - 1; y += 2) for (x = 1; x < w - 1; x += 2) {
@@ -75,14 +99,17 @@
 
     var set = {}, notes = [];
     /* Exposure */
-    if (meanL < 95)  { set.brightness = Math.min(30, Math.round((95 - meanL) * 0.5)); notes.push('underexposed / low light'); }
+    if (meanL < 95)  {
+      var bUp = Math.min(30, Math.round((95 - meanL) * 0.6));
+      if (bUp >= 4) { set.brightness = bUp; notes.push('underexposed / low light'); }
+    }
     if (meanL > 175) { set.brightness = -Math.min(25, Math.round((meanL - 175) * 0.5)); notes.push('overexposed'); }
     /* Contrast: real correction when genuinely flat, PLUS a small always-on
        "punch" floor even on already-decent images. A photo that measures
        fine statistically can still look flat on screen next to nothing —
        every product in this category (Remini, Pixelcut, Fotor) applies
        some baseline punch rather than only correcting outright faults. */
-    if (stdL < 48)   { set.contrast = Math.min(28, Math.round((48 - stdL) * 0.9)); notes.push('low contrast / faded'); }
+    if (stdL < 48)   { set.contrast = Math.max(14, Math.min(28, Math.round((48 - stdL) * 0.9))); notes.push('low contrast / faded'); }
     else             { set.contrast = 11; }
     /* Clipping → shadow lift / highlight recovery */
     if (darkClip / n > 0.05)  { set.shadows = 25; notes.push('crushed shadows'); }
@@ -99,8 +126,9 @@
        exactly why it's the one every competitor leans on hardest. */
     if (meanSat < 0.16) { set.vibrance = 26; notes.push('faded colors'); }
     else                { set.vibrance = 15; }
-    /* Noise */
-    if (noiseEst > 9)   { set.noise = Math.min(45, Math.round((noiseEst - 9) * 5)); notes.push('visible noise'); }
+    /* Noise (calibrated: clean photos ~0-2, dense fine detail ~3.6,
+       visibly grainy 8+) */
+    if (noiseEst > 4.5) { set.noise = Math.min(45, Math.max(10, Math.round((noiseEst - 3.5) * 4.5))); notes.push('visible noise / grain'); }
     /* Softness: real correction when genuinely soft, PLUS a stronger
        always-on baseline than before — 18/10 rounded to nothing once run
        through the pipeline's own amount math (sharpen amt = value/100*0.9,
@@ -113,7 +141,7 @@
     return {
       settings: set,
       findings: notes.length ? notes : ['balanced exposure — applying color, clarity & sharpness enhancement'],
-      stats: { meanLuma: Math.round(meanL), contrastStd: Math.round(stdL), meanSat: +meanSat.toFixed(2), noiseEst: +noiseEst.toFixed(1), sharpnessVar: Math.round(lapVar) }
+      stats: { meanLuma: Math.round(meanL), contrastStd: Math.round(stdL), meanSat: +meanSat.toFixed(2), noiseEst: +noiseEst.toFixed(2), sharpnessVar: Math.round(lapVar) }
     };
   }
 
@@ -186,8 +214,11 @@
       catch (e) { res(); return; }
       var mix = Math.min(1, strength / 100), EDGE = 40;
       var BAND = Math.max(32, Math.round(1200000 / w)), y = 1;
-      var win = new Array(9);
-      function med9(arr) { arr.sort(function (a, b2) { return a - b2; }); return arr[4]; }
+      var win = new Float64Array(9);
+      function med9(a) { /* insertion sort of 9 values, no allocation */
+        for (var p = 1; p < 9; p++) { var v = a[p], q = p - 1; while (q >= 0 && a[q] > v) { a[q + 1] = a[q]; q--; } a[q + 1] = v; }
+        return a[4];
+      }
       function tick() {
         if (signal && signal.cancelled) { rej(new Error('cancelled')); return; }
         var end = Math.min(h - 1, y + BAND);
@@ -199,7 +230,7 @@
               for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
                 win[k++] = src[((yy + dy) * w + (x + dx)) * 4 + c];
               }
-              var m = med9(win.slice());
+              var m = med9(win);
               /* gate: only denoise where the pixel is close to its median
                  (i.e. speckle noise), never across strong edges */
               if (Math.abs(src[i + c] - m) < EDGE) {
@@ -457,7 +488,7 @@
   var ORDER = ['cloudflare-ai', 'replicate', 'fal', 'browser-auto'];
 
   window.EnhanceEngine = {
-    version: '2.1',
+    version: '2.2',
     providers: PROVIDERS,
     remoteConfig: REMOTE,
     analyze: analyze,
@@ -483,5 +514,5 @@
       return attempt(0);
     }
   };
-  try { console.log('[enhancer] engine v2.1 loaded'); } catch (e) {}
+  try { console.log('[enhancer] engine v2.2 loaded'); } catch (e) {}
 })();

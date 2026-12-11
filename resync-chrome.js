@@ -38,7 +38,6 @@ function activeKeyFor(file) {
   if (/^(image|pdf|developer|marketing|converter)-tools\.html$/.test(file)) return 'all';
   if (file === 'blog.html' || file.startsWith('article-')) return 'blog';
   if (file === 'about.html') return 'about';
-  if (file === 'french-academy.html') return 'french-academy';
   if (file === 'contact.html') return 'contact';
   if (file === 'compare.html' || file.startsWith('vs-') || /-vs-|-alternative/.test(file)) return 'compare';
   if (file === 'templates.html' || file.startsWith('templates/')) return 'templates';
@@ -91,7 +90,10 @@ for (const file of targets) {
        map is now only a fallback for pages with no highlight yet. */
     const curHeader = html.slice(headerStart, mainStart);
     const curActive = curHeader.match(/<a data-nav="([a-z-]*)" class="nav-active"/);
-    const key = curActive ? curActive[1] : activeKeyFor(file);
+    let key = curActive ? curActive[1] : activeKeyFor(file);
+    // A link removed from the menu (e.g. French Academy, now footer-only)
+    // leaves its page with nothing to highlight instead of failing the build.
+    if (key !== null && !BASE.includes('<a data-nav="' + key + '"')) key = null;
     const chrome = key !== null ? withActiveNav(BASE, key) : BASE;
     const toastPrefix = html.includes('id="toast-rack"') ? '' : TOAST_RACK + '\n';
     html = html.slice(0, headerStart) + toastPrefix + chrome + '\n' + html.slice(mainStart).replace(/^\s+/, '');

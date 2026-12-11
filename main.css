@@ -403,11 +403,9 @@ h1.headline .hw[data-word="marketers"]::before{animation-delay:1.9s}
    is capped at 1196px (1240px max-width minus padding) at EVERY desktop
    width, and "Explore Tools" already stuck out 49px past it before
    Templates was added. Measured fixes, in order of least impact:
-   - "Home" is hidden from the top bar at all widths: the logo links home,
-     and the mobile drawer still lists Home (it was already hidden 768-860px)
    - slightly tighter link padding on desktop
-   - 768-899px uses the burger drawer, which has every link and search */
-.nav-links > a[data-nav=""] { display: none; }
+   - 768-899px uses the burger drawer, which has every link and search
+   French Academy moved to the footer, so "Home" fits in the top bar again. */
 @media (min-width: 1101px) {
   .nav-links { margin-left: 4px; }
   .nav-links > a, .nav-links > .nav-tools-drop > a { padding: 8px 10px; }

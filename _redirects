@@ -35,6 +35,8 @@ http://tarumakstudio.com/*       https://tarumakstudio.com/:splat  301
 /article-free-tools-freelancers  /article-best-free-tools-designers-2026  301
 /article-free-tools-freelancers.html  /article-best-free-tools-designers-2026  301
 /privacy                                /privacy-policy                         301
+/templates.html                         /templates                              301
+/templates/                             /templates                              301
 /privacy.html                           /privacy-policy                         301
 /work-with-me                           /about                                  301
 /work-with-me.html                      /about                                  301

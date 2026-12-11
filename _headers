@@ -38,6 +38,24 @@
 /*.html
   Cache-Control: no-cache, must-revalidate
 
+# Templates section (build-templates-page.js). Pages are served without
+# ".html", so the /*.html rule above never matches them; these make sure a
+# new kit, price or "live" switch is seen on the next request.
+/templates
+  Cache-Control: no-cache, must-revalidate
+
+/templates/*
+  Cache-Control: no-cache, must-revalidate
+
+# Preview images: not fingerprinted (their names come from the uploads),
+# so cache for one hour only. Replacing an image under the SAME file name
+# can show the old one for up to an hour; a new name shows at once.
+/templates-content/*
+  Cache-Control: public, max-age=3600
+
+# CSS needs no rule: every stylesheet link carries a ?v=<hash> that
+# build-asset-versions.js updates whenever the file changes.
+
 # Disable caching for all site JS. Every tool, config.js, and the GA4
 # loader-injection logic live in these files — without this, Cloudflare's
 # default static-asset caching (long max-age) can keep serving a

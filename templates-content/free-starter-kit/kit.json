@@ -1,0 +1,18 @@
+{
+  "title": "Café Starter Kit",
+  "status": "coming_soon",
+  "isFree": true,
+  "price": 0,
+  "checkoutUrl": "",
+  "freeUrl": "",
+  "shortDesc": "A free sampler of editable Canva templates for cafés and small food businesses.",
+  "longDesc": "",
+  "includes": [
+    "Editable Canva templates",
+    "Sized for Instagram posts and stories",
+    "Change colours, fonts, text and photos in Canva"
+  ],
+  "faqs": [],
+  "demoVideo": "",
+  "alt": {}
+}

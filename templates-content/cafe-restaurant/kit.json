@@ -1,0 +1,17 @@
+{
+  "title": "Café & Restaurant Kit",
+  "status": "coming_soon",
+  "isFree": false,
+  "price": null,
+  "checkoutUrl": "",
+  "shortDesc": "Menus, specials, opening-hours posts and stories for cafés and restaurants.",
+  "longDesc": "",
+  "includes": [
+    "Editable Canva templates",
+    "Sized for Instagram posts and stories",
+    "Change colours, fonts, text and photos in Canva"
+  ],
+  "faqs": [],
+  "demoVideo": "",
+  "alt": {}
+}

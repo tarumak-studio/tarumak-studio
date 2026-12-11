@@ -1,0 +1,17 @@
+{
+  "title": "Real Estate Kit",
+  "status": "coming_soon",
+  "isFree": false,
+  "price": null,
+  "checkoutUrl": "",
+  "shortDesc": "Listing posts, open-house flyers and sold announcements for agents.",
+  "longDesc": "",
+  "includes": [
+    "Editable Canva templates",
+    "Sized for Instagram posts and stories",
+    "Change colours, fonts, text and photos in Canva"
+  ],
+  "faqs": [],
+  "demoVideo": "",
+  "alt": {}
+}

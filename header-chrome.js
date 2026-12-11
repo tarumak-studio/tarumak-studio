@@ -67,7 +67,21 @@ function getChrome() {
     if (!m) throw new Error('header-chrome: harvest failed: ' + label);
     return m[0];
   }
-  let CHROME_TOP = indexSrc.slice(indexSrc.indexOf('<header id="header">'), indexSrc.indexOf('<main'));
+  /* trimEnd: index.html is itself re-stamped by resync-chrome.js, so any
+     whitespace between the mobile menu and <main> used to be harvested,
+     re-inserted, and harvested again, growing by a few blank lines on
+     every run (resync was never idempotent). */
+  let CHROME_TOP = indexSrc.slice(indexSrc.indexOf('<header id="header">'), indexSrc.indexOf('<main')).trimEnd();
+  /* Templates nav item: a small "Soon" pill while no template kit is live
+     (templates-loader.js decides). index.html is itself re-stamped, so any
+     pill already in the harvest is removed first, then added back only if
+     still needed. When the first kit goes live, rebuilding drops it. */
+  CHROME_TOP = CHROME_TOP.replace(/ ?<span class="nav-soon"[^>]*>[^<]*<\/span>/g, '');
+  if (!require('./templates-loader.js').templatesAnyLiveSafe()) {
+    CHROME_TOP = CHROME_TOP
+      .replace(/(<a data-nav="templates" href="\/templates">Templates)<\/a>/, '$1 <span class="nav-soon">Soon</span></a>')
+      .replace(/(<a href="\/templates" data-nav-mm="templates">Templates)<\/a>/, '$1 <span class="nav-soon">Soon</span></a>');
+  }
   if (!CHROME_TOP.includes('mobileMenu') || !CHROME_TOP.includes('navToolsPanel')) {
     throw new Error('header-chrome: index header harvest incomplete');
   }

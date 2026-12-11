@@ -27,10 +27,16 @@ const before = html;
 /* ── 1. Swap the standalone inline header for the shared chrome ──────
    No nav-active key: 404 is not honestly "on" any section, matching
    the same choice already made for changelog.html and the legal pages. */
-const headerStart = html.indexOf('<header');
-const headerEnd = html.indexOf('</header>') + '</header>'.length;
-if (headerStart === -1 || headerEnd === -1) throw new Error('build-404: header boundary not found');
-html = html.slice(0, headerStart) + CHROME_TOP + html.slice(headerEnd);
+/* Only the FIRST migration swaps the header. CHROME_TOP includes the
+   mobile menu, which sits after </header>, so re-running this swap added
+   another mobile menu every time (5 copies after four runs). Once the page
+   has the shared header, resync-chrome.js keeps it current instead. */
+if (!html.includes('<header id="header">')) {
+  const headerStart = html.indexOf('<header');
+  const headerEnd = html.indexOf('</header>') + '</header>'.length;
+  if (headerStart === -1 || headerEnd === -1) throw new Error('build-404: header boundary not found');
+  html = html.slice(0, headerStart) + CHROME_TOP + html.slice(headerEnd);
+}
 
 /* ── 2. Replace the single existing /main.css link with the full
    shared HEAD_LINKS block (fonts/preconnect/icon + main.css +

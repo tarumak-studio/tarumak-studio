@@ -107,7 +107,7 @@ and enter the image URL(s).
 
 ## Known side effects in this change
 
-- "Home" is no longer shown in the desktop top bar (the logo links home;
-  the mobile menu still has it). That freed the room for Templates.
+- French Academy moved from the top menu and mobile menu to the footer
+  only, which made room to show "Home" in the top bar again.
 - The image category's mega-menu "NEW" badge has expired (90-day rule) and
   now shows "Editor's Pick". The menu counts were refreshed (23 → 24 Image Tools).

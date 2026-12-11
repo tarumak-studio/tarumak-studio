@@ -1,0 +1,53 @@
+# Rebuild the site's pages when Templates content changes.
+#
+# Why: Cloudflare Pages serves this repo as-is (no build step there), so
+# uploading preview images on github.com would otherwise not update the
+# generated pages. This runs the same build as `node build-site.js` and
+# commits the result; Cloudflare then deploys that commit.
+#
+# Needs: Settings -> Actions -> General -> "Workflow permissions" set to
+# "Read and write permissions". If the build fails (for example a kit is
+# marked "live" without a price), GitHub emails you and nothing is
+# committed; the error message says which kit and what is missing.
+#
+# Do not add [skip ci] to the commit message below: Cloudflare Pages
+# treats that as "don't deploy".
+name: Rebuild Templates pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'templates-content/**'
+      - 'templates-config.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: templates-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build the site
+        run: node build-site.js --check
+      - name: Commit rebuilt pages
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rebuild pages after Templates content change"
+          git pull --rebase origin main
+          git push origin HEAD:main

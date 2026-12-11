@@ -475,6 +475,21 @@ const svg = {
 };
 const BENEFIT_ICON = { zap: svg.zap, monitor: svg.monitor, gem: svg.gem, layers: svg.layers, shield: svg.shield, heart: svg.heart };
 
+/* Templates cross-promotion (templates-config.js -> promo). Only the tools
+   listed there get the script, and only while the promo is switched on
+   ("auto" = once any template kit is live). It never changes the tool:
+   templates-promo.js only adds a small link below it after it has been used. */
+function promoScript(slug) {
+  let cfg;
+  try { cfg = require('./templates-config.js').promo; } catch (e) { return ''; }
+  if (!cfg || !cfg.tools) return '';
+  const t = cfg.tools[slug];
+  if (!t) return '';
+  const on = cfg.enabled === 'auto' ? require('./templates-loader.js').templatesAnyLiveSafe() : cfg.enabled === true;
+  if (!on) return '';
+  const msg = (t && typeof t === 'object' && t.message) || cfg.message || '';
+  return '<script src="/templates-promo.js" data-msg="' + esc(msg) + '" data-href="' + esc(cfg.href || '/templates') + '" defer></script>\n';
+}
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function trimDesc(s, max) {
   if (s.length <= max) return s;
@@ -1048,7 +1063,7 @@ ${NAV_RESPONSIVE_SCRIPT}
 <script src="/tool-hero.js" defer></script>
 <script src="/analytics.js" defer></script>
 <script src="/static-tool-bootstrap.js" defer></script>
-</body>
+${promoScript(slug)}</body>
 </html>`;
 }
 
@@ -1099,6 +1114,7 @@ fs.writeFileSync('sitemap-pages.xml', urlset(pages));
    list of three. */
 const sitemapChildren = ['tools', 'articles', 'pages'];
 if (fs.existsSync('sitemap-comparisons.xml')) sitemapChildren.push('comparisons');
+if (fs.existsSync('sitemap-templates.xml')) sitemapChildren.push('templates'); /* build-templates-page.js */
 
 fs.writeFileSync('sitemap.xml',
   '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

@@ -21,7 +21,13 @@ const {
   esc, trimDesc, TOOL_CSS, SITE, TODAY, TOOLS_BY_SLUG, relCard, getChrome, withActiveNav
 } = require('./build-tool-pages.js');
 
-const T = loadTemplates();
+let T;
+try { T = loadTemplates(); }
+catch (e) {
+  if (!e.templateErrors) throw e;
+  console.error('\n' + e.message + '\n\nNothing was written. Fix the kit(s) above and run the build again.\n');
+  process.exit(1);
+}
 const { config, visible, anyLive, bundle } = T;
 const { CHROME_TOP, FOOTER, HEAD_LINKS, MEGA_MENU_SCRIPT, TOAST_RACK, NAV_RESPONSIVE_SCRIPT } = getChrome();
 const CHROME = withActiveNav(CHROME_TOP, 'templates');
@@ -188,7 +194,8 @@ function buildListing() {
       <div class="tpl-grid">
         ${cards}
       </div>
-    </section>`;
+    </section>
+    ${!sectionSoon && (visible.some(k => k.status !== 'live') || (bundle && bundle.status !== 'live')) ? waitlistForm({ id: 'wl', heading: 'Get notified about new kits', lead: 'We\u2019ll email you when the next kits and the bundle are ready.' }) : ''}`;
   return page({ url, title, desc, ogImage: og, schema, body });
 }
 

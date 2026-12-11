@@ -75,7 +75,7 @@ it to `"alt"` in kit.json:
 | `title` | Shown everywhere. If missing, made from the folder name |
 | `status` | `"coming_soon"` or `"live"`. If missing, the section default in `templates-config.js` |
 | `isFree` | `true` for the free kit. It needs no price; give it a `freeUrl` (a $0 Gumroad / Lemon Squeezy product) or leave that empty to collect emails instead |
-| `price` | A number in the currency set in `templates-config.js` (USD now). Only shown when live |
+| `price` | A number in the currency set in `templates-config.js` (INR now, so `999` shows as ₹999). Only shown when live |
 | `checkoutUrl` | The payment platform's product page. Only shown when live |
 | `shortDesc`, `longDesc` | Plain text |
 | `includes` | Bullet list under "What's included". The template count is added automatically |

@@ -682,7 +682,7 @@ INIT['background-remover'] = function(panel) {
             '<input type="color" id="bgrBgPick" value="#22d3ee" style="width:28px;height:24px;border:0;background:none;cursor:pointer">' +
           '</label>' +
         '</div>' +
-        '<div id="bgrCmp" style="position:relative;max-width:560px;margin:0 auto 8px;border-radius:12px;overflow:hidden;border:1px solid var(--border-2);cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none">' +
+        '<div id="bgrCmp" style="position:relative;max-width:' + cmpFitW(canvas.width / canvas.height, 560, 140) + 'px;margin:0 auto 8px;border-radius:12px;overflow:hidden;border:1px solid var(--border-2);cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none">' +
           '<img id="bgrOrigImg" src="' + origUrl + '" style="display:block;width:100%" draggable="false" alt="Original image">' +
           '<div id="bgrTopWrap" style="position:absolute;top:0;left:0;height:100%;width:50%;overflow:hidden;' + CHECKER + '">' +
             '<img id="bgrOutImg" src="' + outUrl + '" style="display:block" draggable="false" alt="Background removed">' +
@@ -709,7 +709,7 @@ INIT['background-remover'] = function(panel) {
             '<button class="btn btn-ghost" id="bgrUndo" style="padding:6px 14px;font-size:12.5px" disabled>&#8630; Undo</button>' +
           '</div>' +
           '<p style="text-align:center;font-size:11.5px;color:var(--text-faint);margin-bottom:10px"><strong>Restore</strong> paints original pixels back (logos, badges, cut-off hair). <strong>Erase</strong> removes leftover background.</p>' +
-          '<div id="bgrEditStage" style="position:relative;max-width:560px;margin:0 auto 12px;border-radius:12px;overflow:hidden;border:1px solid var(--border-2);touch-action:none;cursor:crosshair;' + CHECKER + '"></div>' +
+          '<div id="bgrEditStage" style="position:relative;max-width:' + cmpFitW(canvas.width / canvas.height, 560, 140) + 'px;margin:0 auto 12px;border-radius:12px;overflow:hidden;border:1px solid var(--border-2);touch-action:none;cursor:crosshair;' + CHECKER + '"></div>' +
           '<div style="display:flex;gap:10px;justify-content:center">' +
             '<button class="btn btn-primary" id="bgrEditApply">Apply changes</button>' +
             '<button class="btn btn-ghost" id="bgrEditCancel">Cancel</button>' +
@@ -732,6 +732,7 @@ INIT['background-remover'] = function(panel) {
       outImg.onload  = syncWidths;
       syncWidths();
       window.addEventListener('resize', syncWidths);
+      cmpReveal(cmp.previousElementSibling, cmp);
 
       function setSplit(clientX) {
         var rect = cmp.getBoundingClientRect();
@@ -1522,13 +1523,13 @@ INIT['ai-image-upscaler']=function(panel){
         var area=$('#upViewportArea',panel);
         var ZOOM_STOPS=[{k:'fit',label:'Fit'},{k:'100',label:'100%'},{k:'200',label:'200%'},{k:'400',label:'400%'}];
         var zoomCtrl='<div style="max-width:620px;margin:10px auto 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center">'+
-            '<div class="seg" role="group" aria-label="Zoom level">'+ZOOM_STOPS.map(function(z){return '<button data-z="'+z.k+'" aria-pressed="'+(z.k==='100')+'">'+z.label+'</button>';}).join('')+'<button data-z="reset" aria-label="Reset zoom">Reset</button></div>'+
+            '<div class="seg" role="group" aria-label="Zoom level">'+ZOOM_STOPS.map(function(z){return '<button data-z="'+z.k+'" aria-pressed="'+(z.k==='fit')+'">'+z.label+'</button>';}).join('')+'<button data-z="reset" aria-label="Reset zoom">Reset</button></div>'+
           '</div>'+
           '<p style="text-align:center;font-size:11px;color:var(--text-faint);max-width:480px;margin:8px auto 0">At <b>Fit</b>, both images are shown scaled to the same small size, so extra resolution isn\u2019t visible \u2014 that\u2019s true of any upscaler, not just this one. Use <b>100%\u2013400%</b> (or Ctrl+scroll) to see real pixel detail.</p>';
         if(curCompareMode==='side'){
           area.innerHTML=
-            '<div id="upzoomwrap" style="max-width:900px;margin:0 auto;max-height:66vh;overflow:auto;border:1px solid var(--border-2);border-radius:14px;'+CHK+'" tabindex="0" aria-label="Side by side comparison">'+
-              '<div id="upcmp" style="display:flex;gap:2px;width:100%;align-items:flex-start;transform-origin:top left">'+
+            '<div id="upzoomwrap" style="max-width:900px;margin:0 auto;max-height:'+cmpFitH()+'px;overflow:auto;border:1px solid var(--border-2);border-radius:14px;'+CHK+'" tabindex="0" aria-label="Side by side comparison">'+
+              '<div id="upcmp" style="display:flex;gap:2px;width:100%;margin:0 auto;align-items:flex-start;transform-origin:top left">'+
                 '<div id="upSidePanelBef" style="flex:1;position:relative"><img src="'+beforeUrl+'" style="display:block;width:100%" alt="Original" draggable="false"><span style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:99px">ORIGINAL</span></div>'+
                 '<div id="upSidePanelAft" style="flex:1;position:relative"><img src="'+afterUrl+'" style="display:block;width:100%" alt="AI upscaled" draggable="false"><span style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;background:rgba(34,211,238,.85);color:#04222a;padding:3px 8px;border-radius:99px">'+factor+'\u00d7 UPSCALED</span></div>'+
               '</div>'+
@@ -1537,8 +1538,8 @@ INIT['ai-image-upscaler']=function(panel){
           wireZoom(ZOOM_STOPS);return;
         }
         area.innerHTML=
-          '<div id="upzoomwrap" style="max-width:620px;margin:0 auto;max-height:66vh;overflow:auto;border:1px solid var(--border-2);border-radius:14px;'+CHK+'" tabindex="0" aria-label="Before and after slider comparison">'+
-            '<div id="upcmp" style="position:relative;width:100%;transform-origin:top left">'+
+          '<div id="upzoomwrap" style="max-width:620px;margin:0 auto;max-height:'+cmpFitH()+'px;overflow:auto;border:1px solid var(--border-2);border-radius:14px;'+CHK+'" tabindex="0" aria-label="Before and after slider comparison">'+
+            '<div id="upcmp" style="position:relative;width:100%;margin:0 auto;transform-origin:top left">'+
               '<img src="'+afterUrl+'" style="display:block;width:100%" alt="AI upscaled result" draggable="false">'+
               '<div id="upbefwrap" style="position:absolute;top:0;left:0;height:100%;width:50%;overflow:hidden">'+
                 '<img id="upbef" src="'+beforeUrl+'" style="display:block;height:100%;image-rendering:pixelated" alt="Original for comparison" draggable="false">'+
@@ -1586,11 +1587,12 @@ INIT['ai-image-upscaler']=function(panel){
            not just a bigger frame around the same information. Fit
            keeps the original equal-flex layout, which is the right
            default for a quick overview. */
-        function setZoom(z,stopKey){
-          zoom=Math.max(.25,Math.min(4,z));
+        function setZoom(z,stopKey,silent){
+          zoom=Math.max(.05,Math.min(4,z));
           if(isSide){
             if(stopKey==='fit'){
-              cmp.style.width='100%';
+              /* fit the pair to the screen height too (tall photos) */
+              cmp.style.width=Math.min(wrap.clientWidth,Math.round(cmpFitH()*befPrev.width/befPrev.height*2))+'px';
               befPanel.style.cssText='flex:1;position:relative';
               aftPanel.style.cssText='flex:1;position:relative';
             }else{
@@ -1609,15 +1611,15 @@ INIT['ai-image-upscaler']=function(panel){
             var bef=$('#upbef',panel);if(bef)bef.style.width=cmp.clientWidth+'px';
           }
           $$('.seg[aria-label="Zoom level"] button[data-z]',panel).forEach(function(b){if(b.dataset.z!=='reset')b.setAttribute('aria-pressed',String(b.dataset.z===stopKey));});
-          if(window.trackEvent)window.trackEvent('zoom_usage',{zoom:Math.round(zoom*100)+'%',mode:curCompareMode,tool:'ai-image-upscaler'});
+          if(!silent&&window.trackEvent)window.trackEvent('zoom_usage',{zoom:Math.round(zoom*100)+'%',mode:curCompareMode,tool:'ai-image-upscaler'});
         }
         function fitZoom(){
           if(isSide)return 1; /* 'fit' is a distinct equal-flex layout in side mode, not a computed scale */
-          return Math.min(1,wrap.clientWidth/outPrev.width);
+          return Math.min(1,wrap.clientWidth/outPrev.width,cmpFitH()/outPrev.height);
         }
         $$('.seg[aria-label="Zoom level"] button',panel).forEach(function(b){
           b.onclick=function(){
-            if(b.dataset.z==='reset'){setZoom(1,'100');return;}
+            if(b.dataset.z==='reset'){setZoom(fitZoom(),'fit');return;}
             if(b.dataset.z==='fit'){setZoom(fitZoom(),'fit');return;}
             var mul={'100':1,'200':2,'400':4}[b.dataset.z]||1;
             setZoom(mul,b.dataset.z);
@@ -1639,13 +1641,22 @@ INIT['ai-image-upscaler']=function(panel){
            extra click first. Centered via rAF (after layout settles)
            rather than left at the top-left corner, which for a typical
            photo is background, not the subject. */
-        setZoom(1,'100');
+        /* Open at Fit: the whole image, slider and zoom buttons on screen
+           at once, on any screen size. 100%-400% show the real detail. */
+        setZoom(fitZoom(),'fit',true);
+        if(panel._upRefit)window.removeEventListener('resize',panel._upRefit);
+        panel._upRefit=function(){
+          if(!document.body.contains(wrap)){window.removeEventListener('resize',panel._upRefit);return;}
+          if($('.seg[aria-label="Zoom level"] button[data-z="fit"][aria-pressed="true"]',panel))setZoom(fitZoom(),'fit',true);
+        };
+        window.addEventListener('resize',panel._upRefit);
         requestAnimationFrame(function(){
           wrap.scrollLeft=Math.max(0,(cmp.scrollWidth-wrap.clientWidth)/2);
           wrap.scrollTop=Math.max(0,(cmp.scrollHeight-wrap.clientHeight)/2);
         });
       }
       renderViewport();
+      cmpReveal($('#upViewportArea',panel).previousElementSibling,$('#upViewportArea',panel));
       $('#updl',panel).onclick=function(){
         if(window.trackEvent)window.trackEvent('download_clicked',{scale:factor+'x',engine:engineLabel});
         var fmt=$('#upfmt',panel).value,ext=fmt==='image/png'?'png':fmt==='image/webp'?'webp':'jpg';
@@ -1983,7 +1994,7 @@ INIT['ai-photo-enhancer']=function(panel){
           '</div>';
         if(curCompareMode==='toggle'){
           area.innerHTML=
-            '<div style="max-width:640px;margin:0 auto"><div id="enWrap" style="position:relative;border:1px solid var(--border-2);border-radius:14px;overflow:hidden;background:#000">'+
+            '<div style="max-width:'+cmpFitW(proxySrc.width/proxySrc.height,640,140)+'px;margin:0 auto"><div id="enWrap" style="position:relative;border:1px solid var(--border-2);border-radius:14px;overflow:hidden;background:#000">'+
               '<img id="enToggleA" src="'+aftU+'" style="display:block;width:100%" class="enAftImg" alt="Enhanced photo" draggable="false">'+
               '<img id="enToggleB" src="'+befU+'" style="display:block;width:100%;position:absolute;inset:0;opacity:0;transition:opacity 120ms ease" alt="Original photo" draggable="false">'+
               '<span id="enTag" style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;background:rgba(34,211,238,.85);color:#04222a;padding:3px 8px;border-radius:99px">AFTER</span>'+
@@ -1998,7 +2009,7 @@ INIT['ai-photo-enhancer']=function(panel){
         }
         if(curCompareMode==='side'){
           area.innerHTML=
-            '<div id="enWrap" style="max-width:900px;margin:0 auto;max-height:70vh;overflow:auto;border:1px solid var(--border-2);border-radius:14px;background:#000" tabindex="0" aria-label="Side by side comparison. Keys: plus and minus to zoom, zero to fit, F for fullscreen">'+
+            '<div id="enWrap" style="max-width:900px;margin:0 auto;max-height:'+cmpFitH()+'px;overflow:auto;border:1px solid var(--border-2);border-radius:14px;background:#000" tabindex="0" aria-label="Side by side comparison. Keys: plus and minus to zoom, zero to fit, F for fullscreen">'+
               '<div id="enCmp" style="display:flex;gap:2px;width:100%">'+
                 '<div style="flex:1;position:relative"><img src="'+befU+'" style="display:block;width:100%" alt="Original photo" draggable="false"><span style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:99px">BEFORE</span></div>'+
                 '<div style="flex:1;position:relative"><img src="'+aftU+'" style="display:block;width:100%" class="enAftImg" alt="Enhanced photo" draggable="false"><span style="position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;background:rgba(34,211,238,.85);color:#04222a;padding:3px 8px;border-radius:99px">AFTER</span></div>'+
@@ -2011,7 +2022,7 @@ INIT['ai-photo-enhancer']=function(panel){
            relies on the slider (or the handle) alone \u2014 genuinely
            different primary interaction, same visual result either way. */
         area.innerHTML=
-          '<div id="enWrap" style="max-width:640px;margin:0 auto;max-height:70vh;overflow:auto;border:1px solid var(--border-2);border-radius:14px;background:#000" tabindex="0" aria-label="Before and after comparison. Keys: plus and minus to zoom, zero to fit, F for fullscreen">'+
+          '<div id="enWrap" style="max-width:640px;margin:0 auto;max-height:'+cmpFitH()+'px;overflow:auto;border:1px solid var(--border-2);border-radius:14px;background:#000" tabindex="0" aria-label="Before and after comparison. Keys: plus and minus to zoom, zero to fit, F for fullscreen">'+
             '<div id="enCmp" style="position:relative;width:100%">'+
               '<img src="'+aftU+'" style="display:block;width:100%" class="enAftImg" alt="Enhanced photo" draggable="false">'+
               '<div id="enBefW" style="position:absolute;top:0;left:0;height:100%;width:50%;overflow:hidden"><img id="enBef" src="'+befU+'" style="display:block;height:100%" alt="Original photo" draggable="false"></div>'+
@@ -2044,16 +2055,17 @@ INIT['ai-photo-enhancer']=function(panel){
       function wireZoomPan(){
         var cmp=$('#enCmp',panel),wrap=$('#enWrap',panel);
         if(!cmp||!wrap)return;
-        function setZoom(z,stopKey){
-          zoom=Math.max(.5,Math.min(16,z));cmp.style.width=(zoom*100)+'%';
+        function fitZ(){var a=proxySrc.width/proxySrc.height*(curCompareMode==='side'?2:1);return Math.min(1,cmpFitH()*a/Math.max(1,wrap.clientWidth));}
+        function setZoom(z,stopKey,silent){
+          zoom=Math.max(.1,Math.min(16,z));cmp.style.width=(zoom*100)+'%';cmp.style.margin='0 auto';
           var bef=$('#enBef',panel);if(bef)bef.style.width=cmp.clientWidth+'px';
           $$('.seg[aria-label="Zoom level"] button',panel).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.z===stopKey));});
-          if(window.trackEvent)window.trackEvent('zoom_usage',{zoom:Math.round(zoom*100)+'%',mode:curCompareMode});
+          if(!silent&&window.trackEvent)window.trackEvent('zoom_usage',{zoom:Math.round(zoom*100)+'%',mode:curCompareMode});
         }
         $$('.seg[aria-label="Zoom level"] button',panel).forEach(function(b){
           b.onclick=function(){
             var stop=ZOOM_STOPS.filter(function(z){return z.k===b.dataset.z;})[0];
-            if(stop.k==='fit'){setZoom(1,'fit');return;}
+            if(stop.k==='fit'){setZoom(fitZ(),'fit');return;}
             /* 100% = one preview pixel per screen pixel (Fit and 100%
                used to be the same thing). Side by side shows two images. */
             var base=proxySrc.width/Math.max(1,wrap.clientWidth)*(curCompareMode==='side'?2:1);
@@ -2066,11 +2078,20 @@ INIT['ai-photo-enhancer']=function(panel){
         wrap.addEventListener('keydown',function(e){
           if(e.key==='+'||e.key==='='){e.preventDefault();setZoom(zoom*1.4,'');}
           else if(e.key==='-'){e.preventDefault();setZoom(zoom/1.4,'');}
-          else if(e.key==='0'){e.preventDefault();setZoom(1,'fit');}
+          else if(e.key==='0'){e.preventDefault();setZoom(fitZ(),'fit');}
           else if(e.key==='f'||e.key==='F'){e.preventDefault();if(fs)fs.click();}
         });
+        /* Open at Fit: whole photo plus its controls on screen at once. */
+        setZoom(fitZ(),'fit',true);
+        if(panel._enRefit)window.removeEventListener('resize',panel._enRefit);
+        panel._enRefit=function(){
+          if(!document.body.contains(wrap)){window.removeEventListener('resize',panel._enRefit);return;}
+          if($('.seg[aria-label="Zoom level"] button[data-z="fit"][aria-pressed="true"]',panel))setZoom(fitZ(),'fit',true);
+        };
+        window.addEventListener('resize',panel._enRefit);
       }
       renderViewport();
+      cmpReveal($('#enViewportArea',panel).previousElementSibling,$('#enViewportArea',panel));
       $('#enDl',panel).onclick=downloadFull;
       $('#enReset',panel).onclick=function(){resetAll();};
       var enCopyBtn=$('#enCopy',panel);
@@ -2310,16 +2331,19 @@ INIT['ai-object-remover']=function(panel){
     u.results.classList.add('show');
     u.results.innerHTML=
       '<p style="text-align:center;font-size:12px;color:var(--text-faint);margin-bottom:8px">'+imgCv.width+'\u00d7'+imgCv.height+' px \u00b7 red = will be removed</p>'+
-      '<div id="orWrap" style="max-width:680px;margin:0 auto;max-height:70vh;overflow:auto;border:1px solid var(--border-2);border-radius:14px;background:#000" tabindex="0" aria-label="Mask editor. Paint over objects to remove. Keys: bracket keys change brush size, E eraser, Ctrl+Z undo, F fullscreen">'+
+      '<div id="orWrap" style="max-width:680px;margin:0 auto;max-height:'+cmpFitH()+'px;overflow:auto;border:1px solid var(--border-2);border-radius:14px;background:#000" tabindex="0" aria-label="Mask editor. Paint over objects to remove. Keys: bracket keys change brush size, E eraser, Ctrl+Z undo, F fullscreen">'+
         '<div id="orStage" style="position:relative;width:100%;touch-action:none;cursor:crosshair"></div>'+
       '</div>'+
       '<div style="max-width:680px;margin:10px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+
-        '<button class="btn btn-ghost" id="orClear" style="font-size:12.5px;padding:6px 14px">Clear selection</button>'+
+        '<button class="btn btn-primary" id="orRun2" style="font-size:12.5px;padding:6px 16px">Remove</button>'+'<button class="btn btn-ghost" id="orClear" style="font-size:12.5px;padding:6px 14px">Clear selection</button>'+
         '<div class="seg" role="group" aria-label="Zoom"><button id="orZO" aria-label="Zoom out">\u2212</button><button id="orZF" aria-pressed="true">Fit</button><button id="orZI" aria-label="Zoom in">+</button></div>'+
         '<button class="btn btn-ghost" id="orFS" aria-label="Fullscreen (F)" style="padding:6px 12px">\u26F6</button>'+
       '</div>'+
       '<div class="status" id="orSt" role="status" aria-live="polite"></div>';
     var stage=$('#orStage',panel),wrap=$('#orWrap',panel);
+    /* Same action as the main Remove button, right under the photo:
+       on phones the settings above push that one off screen. */
+    $('#orRun2',panel).onclick=function(){var m=$('#orRun',panel);if(m&&!m.disabled)m.click();};
     imgCv.style.cssText='display:block;width:100%';
     maskCv.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;opacity:.5;pointer-events:none';
     stage.appendChild(imgCv);stage.appendChild(maskCv);
@@ -2372,10 +2396,12 @@ INIT['ai-object-remover']=function(panel){
     stage.addEventListener('pointercancel',endStroke);
 
     $('#orClear',panel).onclick=function(){pushUndo();maskCv.getContext('2d',{willReadFrequently:true}).clearRect(0,0,maskCv.width,maskCv.height);};
-    function setZoom(z){zoom=Math.max(.5,Math.min(6,z));stage.style.width=(zoom*100)+'%';}
+    function fitZ(){return Math.min(1,cmpFitH()*imgCv.width/imgCv.height/Math.max(1,wrap.clientWidth));}
+    function setZoom(z){zoom=Math.max(.1,Math.min(6,z));stage.style.width=(zoom*100)+'%';stage.style.margin='0 auto';}
+    setZoom(fitZ());cmpReveal(wrap.previousElementSibling,wrap.nextElementSibling);
     $('#orZI',panel).onclick=function(){setZoom(zoom*1.4);};
     $('#orZO',panel).onclick=function(){setZoom(zoom/1.4);};
-    $('#orZF',panel).onclick=function(){setZoom(1);};
+    $('#orZF',panel).onclick=function(){setZoom(fitZ());};
     $('#orFS',panel).onclick=function(){if(document.fullscreenElement){document.exitFullscreen();}else if(wrap.requestFullscreen){wrap.requestFullscreen();}};
     wrap.addEventListener('wheel',function(e){if(e.ctrlKey||e.metaKey){e.preventDefault();setZoom(zoom*(e.deltaY<0?1.15:1/1.15));}},{passive:false});
     wrap.addEventListener('keydown',function(e){
@@ -2387,7 +2413,7 @@ INIT['ai-object-remover']=function(panel){
       else if(e.key==='f'||e.key==='F'){e.preventDefault();$('#orFS',panel).click();}
       else if(e.key==='+'||e.key==='='){e.preventDefault();setZoom(zoom*1.4);}
       else if(e.key==='-'){e.preventDefault();setZoom(zoom/1.4);}
-      else if(e.key==='0'){e.preventDefault();setZoom(1);}
+      else if(e.key==='0'){e.preventDefault();setZoom(fitZ());}
     });
   }
 
@@ -2482,14 +2508,14 @@ INIT['ai-object-remover']=function(panel){
       function renderView(){
         var rv=$('#orResView',panel);
         if(view==='side'){
-          rv.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:840px;margin:0 auto">'+
+          rv.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:'+(cmpFitW(2*imgCv.width/imgCv.height,830,150)+10)+'px;margin:0 auto">'+
             '<figure style="margin:0"><img src="'+befU+'" style="display:block;width:100%;border-radius:10px" alt="Original"><figcaption style="text-align:center;font-size:11px;color:var(--text-faint);margin-top:4px">ORIGINAL</figcaption></figure>'+
             '<figure style="margin:0"><img src="'+aftU+'" style="display:block;width:100%;border-radius:10px" alt="Object removed"><figcaption style="text-align:center;font-size:11px;color:var(--text-faint);margin-top:4px">REMOVED</figcaption></figure></div>';
         }else if(view==='hold'){
           /* Before/After toggle: press-and-hold (mouse, touch or keyboard)
              shows the ORIGINAL; release shows the result. The fastest way
              to spot any leftover artifact. */
-          rv.innerHTML='<div style="max-width:640px;margin:0 auto">'+
+          rv.innerHTML='<div style="max-width:'+cmpFitW(imgCv.width/imgCv.height,640,140)+'px;margin:0 auto">'+
             '<div id="orHoldW" style="position:relative;border:1px solid var(--border-2);border-radius:14px;overflow:hidden">'+
               '<img id="orHoldA" src="'+aftU+'" style="display:block;width:100%" alt="Result with object removed" draggable="false">'+
               '<img id="orHoldB" src="'+befU+'" style="display:block;width:100%;position:absolute;inset:0;opacity:0;transition:opacity 120ms ease" alt="Original" draggable="false">'+
@@ -2504,7 +2530,7 @@ INIT['ai-object-remover']=function(panel){
           hb.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();showB(true);}};
           hb.onkeyup=function(e){if(e.key===' '||e.key==='Enter'){showB(false);}};
         }else{
-          rv.innerHTML='<div style="max-width:640px;margin:0 auto;border:1px solid var(--border-2);border-radius:14px;overflow:hidden">'+
+          rv.innerHTML='<div style="max-width:'+cmpFitW(imgCv.width/imgCv.height,640)+'px;margin:0 auto;border:1px solid var(--border-2);border-radius:14px;overflow:hidden">'+
             '<div id="orCmp" style="position:relative;width:100%">'+
               '<img src="'+aftU+'" style="display:block;width:100%" alt="Result with object removed" draggable="false">'+
               '<div id="orBefW" style="position:absolute;top:0;left:0;height:100%;width:50%;overflow:hidden"><img id="orBef" src="'+befU+'" style="display:block;height:100%" alt="Original" draggable="false"></div>'+
@@ -2522,6 +2548,7 @@ INIT['ai-object-remover']=function(panel){
         }
       }
       renderView();
+      cmpReveal($('#orResView',panel).previousElementSibling,$('#orResView',panel));
       /* The outer u.status line (distinct from the now-destroyed #orSt
          that lived inside the old editor markup) was never updated on
          success — it silently kept showing "Paint over what you want

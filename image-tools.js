@@ -1334,7 +1334,15 @@ INIT['ai-image-upscaler']=function(panel){
         '</ul>'+
         '<button class="btn btn-ghost" id="upcancel" style="margin-top:14px">Cancel</button>'+
       '</div>';
-    $('#upcancel',panel).onclick=function(){signal.cancelled=true;};
+    $('#upcancel',panel).onclick=function(){signal.cancelled=true;this.disabled=true;this.textContent='Cancelling\u2026';};
+    /* The neural engine has fewer, different stages than the classical
+       one: show the list that matches what is actually running. */
+    var NEURAL_STEPS=[
+      {upto:0.05,label:'Loading AI model'},
+      {upto:0.93,label:'Reconstructing detail with AI'},
+      {upto:1.00,label:'Finalizing'}
+    ];
+    function renderSteps(){var ul=$('#upsteps',panel);if(ul)ul.innerHTML=STEPS.map(function(s,i){return '<li id="upstep'+i+'" style="font-size:12px;color:var(--text-faint);padding:3px 0;transition:color .3s ease"><span style="display:inline-block;width:16px">\u25CB</span>'+s.label+'</li>';}).join('');}
     var phase=$('#upphase',panel),bar=$('#upbar',panel),pctEl=$('#uppct',panel);
     var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function paintSteps(p){
@@ -1355,7 +1363,7 @@ INIT['ai-image-upscaler']=function(panel){
        whenever the engine changes, so a cache can't serve last version's
        file under this version's request — it's a genuinely different URL.
        Bump ENGINE_V here whenever upscaler-engine.js's own version bumps. */
-    var ENGINE_V='a202384daa';
+    var ENGINE_V='8cb7167a15';
     _loadScript('/upscaler-engine.js?v='+ENGINE_V,'UpscaleEngine').catch(function(){
       /* Still-rare fallback: a timestamp buster for the case even the
          versioned URL is somehow blocked (e.g. an overzealous proxy
@@ -1364,7 +1372,7 @@ INIT['ai-image-upscaler']=function(panel){
     }).then(function(){
       return window.UpscaleEngine.run({
         canvas:srcCanvas,scale:factor,signal:signal,
-        onEngine:function(label){phase.textContent=label;},
+        onEngine:function(label){phase.textContent=label;if(/ESRGAN|neural/i.test(label)&&STEPS!==NEURAL_STEPS){STEPS=NEURAL_STEPS;renderSteps();}},
         onProgress:function(p,msg){
           var pct=Math.max(2,Math.round(p*100));
           bar.style.width=pct+'%';pctEl.textContent=pct+'%';

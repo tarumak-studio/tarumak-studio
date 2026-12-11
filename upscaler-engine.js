@@ -106,16 +106,8 @@
       var targetW = canvas.width * factor, targetH = canvas.height * factor;
       var neuralInput = canvas, needsFinalMatch = false;
       if (canvas.width * canvas.height > NEURAL_MAX_INPUT_PX) {
-        /* Previously this rejected outright and silently fell through to
-           the classical path for ANY image over ~4MP \u2014 which is most
-           real phone photos, meaning most users never actually got a
-           neural pass at all. Instead: downscale to fit the inference
-           budget, run genuine AI detail recovery on that proxy, then do
-           one final resize to reach the exact requested output size.
-           The detail recovery is real AI, on real (if reduced)
-           resolution; the last step only matches final pixel dimensions,
-           the same kind of step the model's own upsampling does
-           internally regardless. */
+        /* Large photos: run the model on a copy reduced to the inference
+           budget, then resize once to the exact requested output size. */
         var s = Math.sqrt(NEURAL_MAX_INPUT_PX / (canvas.width * canvas.height));
         var dw = Math.max(1, Math.round(canvas.width * s)), dh = Math.max(1, Math.round(canvas.height * s));
         var proxy = document.createElement('canvas');
@@ -125,50 +117,165 @@
         px.drawImage(canvas, 0, 0, dw, dh);
         neuralInput = proxy; needsFinalMatch = true;
       }
-      if (opts.onProgress) opts.onProgress(0.02, needsFinalMatch ? 'Preparing large image for AI processing\u2026' : 'Loading AI model (one-time, cached)\u2026');
-      return BrowserNeural.load(factor).then(function (upscaler) {
-        if (opts.signal && opts.signal.cancelled) throw new Error('cancelled');
-        if (opts.onProgress) opts.onProgress(0.05, 'AI reconstructing detail\u2026');
-        /* UpscalerJS renamed upscale() to execute() around 1.0 — accept
-           whichever this build exposes instead of crashing on the rename. */
-        var call = upscaler.execute || upscaler.upscale;
-        if (typeof call !== 'function') throw new Error('Upscaler instance has neither execute() nor upscale()');
-        return call.call(upscaler, neuralInput, {
-          output: 'base64',
-          patchSize: 64, padding: 2,
-          progress: function (p) {
-            if (opts.signal && opts.signal.cancelled) return;
-            if (opts.onProgress) opts.onProgress(0.05 + p * (needsFinalMatch ? 0.75 : 0.9), 'AI reconstructing detail \u2014 ' + Math.round(p * 100) + '%');
-          }
-        });
-      }).then(function (b64) {
-        if (opts.signal && opts.signal.cancelled) throw new Error('cancelled');
-        return new Promise(function (res, rej) {
-          var img = new Image();
-          img.onload = function () {
-            var c = document.createElement('canvas');
-            c.width = img.naturalWidth; c.height = img.naturalHeight;
-            c.getContext('2d').drawImage(img, 0, 0);
-            res(c);
-          };
-          img.onerror = function () { rej(new Error('neural output decode failed')); };
-          img.src = b64;
-        });
+      /* The model only sees RGB. Transparent pixels are flattened onto
+         the image's own average colour (not black, which would leave dark
+         halos), and the original alpha is put back after upscaling. */
+      var prep = flattenAlpha(neuralInput);
+      if (opts.onProgress) opts.onProgress(0.02, needsFinalMatch ? 'Preparing large image for AI processing…' : 'Loading AI model (one-time, cached)…');
+      var span = needsFinalMatch ? 0.75 : 0.88;
+      var report = progressReporter(opts, span);
+      return runInWorker(prep.canvas, factor, opts, report).catch(function (e) {
+        if (e && e.message === 'cancelled') throw e;
+        /* Worker unavailable (old browser, no OffscreenCanvas WebGL, CDN
+           blocked inside workers): same model on the main thread. */
+        window.UpscaleEngine.lastErrors['browser-neural-worker'] = (e && e.message) || String(e);
+        try { console.warn('[upscaler] worker path unavailable, using main thread:', e); } catch (_) {}
+        return runOnMainThread(prep.canvas, factor, opts, report);
       }).then(function (c) {
-        if (!needsFinalMatch || (c.width === targetW && c.height === targetH)) {
-          return { canvas: c, engine: BrowserNeural.label };
-        }
         if (opts.signal && opts.signal.cancelled) throw new Error('cancelled');
-        if (opts.onProgress) opts.onProgress(0.92, 'Matching final resolution\u2026');
-        var final = document.createElement('canvas');
-        final.width = targetW; final.height = targetH;
-        var fx = final.getContext('2d');
-        fx.imageSmoothingEnabled = true; fx.imageSmoothingQuality = 'high';
-        fx.drawImage(c, 0, 0, targetW, targetH);
-        return { canvas: final, engine: BrowserNeural.label };
+        if (needsFinalMatch && (c.width !== targetW || c.height !== targetH)) {
+          if (opts.onProgress) opts.onProgress(0.92, 'Matching final resolution…');
+          var final = document.createElement('canvas');
+          final.width = targetW; final.height = targetH;
+          var fx = final.getContext('2d');
+          fx.imageSmoothingEnabled = true; fx.imageSmoothingQuality = 'high';
+          fx.drawImage(c, 0, 0, targetW, targetH);
+          c = final;
+        }
+        if (prep.hasAlpha) {
+          if (opts.onProgress) opts.onProgress(0.96, 'Restoring transparency…');
+          restoreAlpha(c, canvas);
+        }
+        return { canvas: c, engine: BrowserNeural.label };
       });
     }
   };
+
+  /* Progress for the model pass, with a time-left estimate measured from
+     the real rate so far (shown once there is enough to go on). */
+  function progressReporter(opts, span) {
+    var t0 = 0;
+    return function (p) {
+      if (opts.signal && opts.signal.cancelled) return;
+      if (!t0) t0 = performance.now();
+      var msg = 'AI reconstructing detail — ' + Math.round(p * 100) + '%';
+      var el = (performance.now() - t0) / 1000;
+      if (p >= 0.08 && p < 1 && el > 2) {
+        var left = Math.max(1, Math.round(el / p * (1 - p)));
+        msg += left < 60 ? ' · about ' + left + ' s left' : ' · about ' + Math.round(left / 60) + ' min left';
+      }
+      if (opts.onProgress) opts.onProgress(0.05 + p * span, msg);
+    };
+  }
+
+  /* One reusable worker: the model stays loaded between runs. Cancel
+     terminates it (a fresh one is made next time). */
+  var UPW_V='11e9b63b24';
+  var aiWorker = null, workerBroken = false;
+  function killWorker() { if (aiWorker) { try { aiWorker.terminate(); } catch (e) {} aiWorker = null; } }
+  function runInWorker(c, factor, opts, report) {
+    return new Promise(function (resolve, reject) {
+      if (workerBroken || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') {
+        reject(new Error('worker path not supported here')); return;
+      }
+      var id;
+      try { id = c.getContext('2d').getImageData(0, 0, c.width, c.height); }
+      catch (e) { reject(e); return; }
+      if (!aiWorker) {
+        try { aiWorker = new Worker('/upscaler-ai-worker.js?v='+UPW_V); }
+        catch (e) { workerBroken = true; reject(e); return; }
+      }
+      var w = aiWorker, done = false;
+      var poll = setInterval(function () {
+        if (opts.signal && opts.signal.cancelled) { finish(); killWorker(); reject(new Error('cancelled')); }
+      }, 200);
+      function finish() { done = true; clearInterval(poll); w.onmessage = null; w.onerror = null; }
+      w.onmessage = function (e) {
+        var m = e.data;
+        if (done) return;
+        if (m.ready) { if (opts.onProgress) opts.onProgress(0.05, 'AI reconstructing detail…'); return; }
+        if (m.p != null) { report(m.p); return; }
+        finish();
+        if (m.error) {
+          killWorker();
+          if (/backend is/.test(m.error)) workerBroken = true;
+          reject(new Error(m.error)); return;
+        }
+        var out = document.createElement('canvas');
+        out.width = m.w; out.height = m.h;
+        out.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(m.buf), m.w, m.h), 0, 0);
+        resolve(out);
+      };
+      w.onerror = function (ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        finish(); killWorker(); workerBroken = true;
+        reject(new Error('worker error: ' + ((ev && ev.message) || 'failed to start')));
+      };
+      w.postMessage({ scale: factor, w: id.width, h: id.height, buf: id.data.buffer, patchSize: 64, padding: 2 }, [id.data.buffer]);
+    });
+  }
+
+  /* Fallback: same model on the main thread (the page is busy while it runs). */
+  function runOnMainThread(c, factor, opts, report) {
+    return BrowserNeural.load(factor).then(function (upscaler) {
+      if (opts.signal && opts.signal.cancelled) throw new Error('cancelled');
+      if (opts.onProgress) opts.onProgress(0.05, 'AI reconstructing detail…');
+      var call = upscaler.execute || upscaler.upscale;
+      if (typeof call !== 'function') throw new Error('Upscaler instance has neither execute() nor upscale()');
+      return call.call(upscaler, c, { output: 'base64', patchSize: 64, padding: 2, progress: report });
+    }).then(function (b64) {
+      if (opts.signal && opts.signal.cancelled) throw new Error('cancelled');
+      return new Promise(function (res, rej) {
+        var img = new Image();
+        img.onload = function () {
+          var o = document.createElement('canvas');
+          o.width = img.naturalWidth; o.height = img.naturalHeight;
+          o.getContext('2d').drawImage(img, 0, 0);
+          res(o);
+        };
+        img.onerror = function () { rej(new Error('neural output decode failed')); };
+        img.src = b64;
+      });
+    });
+  }
+
+  /* Returns {canvas, hasAlpha}. Opaque images are passed through as is. */
+  function flattenAlpha(c) {
+    var ctx = c.getContext('2d', { willReadFrequently: true }), id;
+    try { id = ctx.getImageData(0, 0, c.width, c.height); } catch (e) { return { canvas: c, hasAlpha: false }; }
+    var d = id.data, n = d.length, i, has = false, sr = 0, sg = 0, sb = 0, cnt = 0;
+    for (i = 3; i < n; i += 4) { if (d[i] < 255) { has = true; break; } }
+    if (!has) return { canvas: c, hasAlpha: false };
+    for (i = 0; i < n; i += 4) { if (d[i + 3] > 200) { sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; cnt++; } }
+    var mr = cnt ? sr / cnt : 128, mg = cnt ? sg / cnt : 128, mb = cnt ? sb / cnt : 128;
+    for (i = 0; i < n; i += 4) {
+      var a = d[i + 3] / 255;
+      if (a < 1) {
+        d[i] = d[i] * a + mr * (1 - a); d[i + 1] = d[i + 1] * a + mg * (1 - a); d[i + 2] = d[i + 2] * a + mb * (1 - a);
+        d[i + 3] = 255;
+      }
+    }
+    var out = document.createElement('canvas');
+    out.width = c.width; out.height = c.height;
+    out.getContext('2d').putImageData(id, 0, 0);
+    return { canvas: out, hasAlpha: true };
+  }
+
+  /* Put the source's alpha (resized smoothly to the output size) back. */
+  function restoreAlpha(out, src) {
+    var m = document.createElement('canvas');
+    m.width = out.width; m.height = out.height;
+    var mx = m.getContext('2d', { willReadFrequently: true });
+    mx.imageSmoothingEnabled = true; mx.imageSmoothingQuality = 'high';
+    mx.drawImage(src, 0, 0, out.width, out.height);
+    var ox = out.getContext('2d', { willReadFrequently: true });
+    var od, md;
+    try { od = ox.getImageData(0, 0, out.width, out.height); md = mx.getImageData(0, 0, out.width, out.height).data; }
+    catch (e) { return; }
+    var d = od.data;
+    for (var i = 3; i < d.length; i += 4) d[i] = md[i];
+    ox.putImageData(od, 0, 0);
+  }
 
   /* Gated median denoise — cleans JPEG artifacts/noise BEFORE the resize
      amplifies them, rather than after. Ported from enhancer-engine.js's
@@ -466,7 +573,7 @@
   var PROVIDER_ORDER = ['cloudflare-ai', 'replicate', 'fal', 'browser-neural', 'browser-classical'];
 
   window.UpscaleEngine = {
-    version: '4.2',
+    version: '4.3',
     providers: PROVIDERS,
     remoteConfig: REMOTE,
     lastErrors: {},            /* provider id -> why it fell through (diagnostics) */
@@ -494,5 +601,5 @@
       return attempt(0);
     }
   };
-  try { console.log('[upscaler] engine v4.2 loaded — CDN URLs verified against upscalerjs.com docs'); } catch (e) {}
+  try { console.log('[upscaler] engine v4.3 loaded — CDN URLs verified against upscalerjs.com docs'); } catch (e) {}
 })();

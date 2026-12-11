@@ -329,9 +329,15 @@ function getChrome() {
  * key must match one of the real data-nav values in the header:
  *   ''  Home | 'all'  Tools | 'about' | 'blog' | 'contact'
  */
+const FOOTER_ONLY_KEYS = ['compare', 'about', 'contact', 'french-academy'];
 function withActiveNav(chromeTop, key) {
   const re = new RegExp('<a data-nav="' + key + '"([^>]*)>');
-  if (!re.test(chromeTop)) throw new Error('withActiveNav: no nav link matches data-nav="' + key + '"');
+  if (!re.test(chromeTop)) {
+    // Sections whose link moved to the footer (Compare, About, Contact,
+    // French Academy) keep their key but simply get no top-bar highlight.
+    if (FOOTER_ONLY_KEYS.includes(key)) return chromeTop;
+    throw new Error('withActiveNav: no nav link matches data-nav="' + key + '"');
+  }
   return chromeTop.replace(re, (m, attrs) => '<a data-nav="' + key + '" class="nav-active"' + attrs + '>');
 }
 

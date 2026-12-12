@@ -1634,7 +1634,7 @@ INIT['video-compressor']=function(panel){
       '<div style="text-align:center;margin-bottom:14px"><video src="'+outUrl+'" controls playsinline preload="metadata" style="max-width:100%;max-height:360px;border-radius:12px;border:1px solid var(--border);background:#000"></video></div>'+
       (smaller?'':'<div style="max-width:520px;margin:0 auto 14px;padding:12px 14px;border:1px solid rgba(255,180,80,.35);border-radius:12px;background:rgba(255,180,80,.08);font-size:13.5px;color:var(--text-dim);line-height:1.6"><b style="color:var(--text)">Not smaller than the original.</b> This video was already efficiently compressed. Try “Smallest file” or a lower resolution.</div>')+
       (overTarget?'<div style="max-width:520px;margin:0 auto 14px;padding:12px 14px;border:1px solid rgba(255,180,80,.35);border-radius:12px;background:rgba(255,180,80,.08);font-size:13.5px;color:var(--text-dim);line-height:1.6"><b style="color:var(--text)">'+(blob.size<=p.target*1.1?'Slightly above':'Above')+' your '+fmtBytes(p.target)+' target.</b> This size is very small for a clip this long. Trim it or choose a lower resolution and compress again.</div>':'')+
-      '<div style="max-width:560px;margin:0 auto 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px">'+
+      '<div style="width:100%;max-width:560px;margin:0 auto 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(92px,calc(33.33% - 6px)),1fr));gap:8px">'+
         card('Original',fmtBytes(file.size))+
         card('Compressed',fmtBytes(blob.size))+
         card(smaller?'Saved':'Difference',(pct>=0?pct:'+'+Math.abs(pct))+'%')+

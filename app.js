@@ -139,7 +139,7 @@ function buildFeaturedTools(cat){
     items=meta?meta.popular.map(slug=>({slug:slug,hook:null})):[];
   }
 
-  const NEW_SLUGS=new Set(['ai-object-remover','ai-photo-enhancer','ai-image-upscaler','video-compressor']);
+  const NEW_SLUGS=new Set(['video-compressor']); /* hand-picked; drop a tool once it is no longer recent (video-compressor added 2026-12-12) */
   grid.innerHTML=items.map(f=>{
     const t=bySlug(f.slug);
     if(!t)return '';

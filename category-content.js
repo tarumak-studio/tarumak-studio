@@ -199,13 +199,14 @@ const CATEGORIES = {
       ['0', 'Watermarks'],
     ],
     featured: [
+      ['video-compressor', 'New'],
       ['word-to-pdf', 'Popular'],
-      ['html-to-pdf', 'Recommended'],
       ['favicon-generator', 'Popular'],
     ],
     groups: [
       ['Document Converters', ['txt-to-pdf', 'html-to-pdf', 'word-to-pdf', 'markdown-to-html']],
       ['Data Converters', ['json-csv-excel-converter']],
+      ['Video', ['video-compressor']],
       ['Image & Animation', ['gif-maker', 'gif-compressor', 'gif-to-webp', 'webp-to-gif', 'image-collage', 'color-picker']],
       ['Web Assets', ['favicon-generator']],
     ],

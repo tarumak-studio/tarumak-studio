@@ -81,6 +81,7 @@ const HERO_MAP = {
   'gif-maker':          { type: 'assemble', mode: 'gif' },
   'gif-to-webp':        { type: 'formatConvert', from: 'GIF', to: 'WebP', note: 'smaller' },
   'gif-compressor':     { type: 'sizeReduction', from: '8.4 MB', to: '2.1 MB', saved: '\u221275%' },
+  'video-compressor':   { type: 'sizeReduction', from: '148 MB', to: '15.6 MB', saved: '\u221289%' },
   'webp-to-gif':        { type: 'formatConvert', from: 'WebP', to: 'GIF' },
   'color-picker':       { type: 'eyedropper' },
   'image-collage':      { type: 'assemble', mode: 'grid' },

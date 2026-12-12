@@ -2495,6 +2495,32 @@ footer{margin-top:40px;border-top:1px solid var(--border);background:color-mix(i
 .cat-trust-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .cat-trust-row span{font-size:12.5px;color:var(--text-dim);background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:6px 14px;display:flex;align-items:center;gap:6px}
 .cat-trust-row span::before{content:"\2713";color:var(--cat-accent,var(--p1));font-weight:700}
+/* Compact category hero (Dec 2026). Before: the H1 inherited a 1.6 line
+   height and a 16ch cap that forced 3 lines, a 4-card stat block repeated
+   the trust pills, and the long intro sat above the tools, so "Featured"
+   started below the first screen on every category page (873-956px at
+   1440x900). Now: 2-line H1 at 1.1 line height, one facts row (tool count
+   + trust points), intro paragraph moved below the tool list. */
+.cat-eyebrow{margin-top:18px}
+.cat-h1{font-size:clamp(30px,4.2vw,46px);line-height:1.1;letter-spacing:-1.2px;margin:10px 0 12px;max-width:24ch;text-wrap:balance}
+.cat-hero-row{align-items:center}
+.cat-hero-sub{margin-bottom:0}
+.cat-hero-illust{width:120px;height:120px;border-radius:22px}
+.cat-hero-illust svg{width:48px;height:48px}
+.cat-facts{margin:18px 0 0}
+.cat-facts .cat-fact-count{color:var(--text);border-color:var(--cat-accent-border,var(--border-2));background:var(--cat-accent-bg,var(--surface))}
+.cat-facts .cat-fact-count::before{content:none}
+.cat-facts .cat-fact-count b{font-family:var(--fd);color:var(--cat-accent,var(--p1));font-weight:700}
+.cat-lead{margin:34px 0 0;padding-top:24px;border-top:1px solid var(--border)}
+@media (max-width:760px){
+  .cat-hero-illust{display:none} /* decorative; the eyebrow already names the category */
+  .cat-eyebrow{margin-top:14px}
+  .cat-h1{font-size:clamp(28px,7.4vw,34px);letter-spacing:-.8px}
+  .cat-hero-sub{font-size:15px;line-height:1.6}
+  .cat-facts{gap:8px}
+  .cat-facts span{font-size:12px;padding:5px 11px}
+}
+[data-theme="light"] .cat-facts .cat-fact-count b{color:color-mix(in srgb,var(--cat-accent,var(--p1)) 45%,#161a31)}
 
 /* Client-side filter bar \u2014 no page reload, wired in features.js. */
 .cat-filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:20px 0}

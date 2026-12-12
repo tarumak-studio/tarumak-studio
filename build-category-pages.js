@@ -51,9 +51,7 @@ function renderHero(cat) {
       <div class="cat-eyebrow" style="color:${cat.accent}">${esc(cat.eyebrow)}</div>
       <h1 class="cat-h1">${esc(cat.heroTitle)}</h1>
       <p class="cat-hero-sub">${esc(cat.heroSubtitle)}</p>
-      <div class="cat-stat-cards">
-        ${cat.stats.map(([n, l]) => `<div class="cat-stat-card"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join('\n        ')}
-      </div>
+      ${renderFacts(cat)}
     </div>
     <div class="cat-hero-illust" aria-hidden="true">${ICON[cat.dataCat] || ''}</div>
   </div>`;
@@ -62,7 +60,7 @@ function renderHero(cat) {
 function renderFeatured(cat) {
   const items = cat.featured.map(([slug, badge]) => TOOLS_BY_SLUG[slug] ? [TOOLS_BY_SLUG[slug], badge] : null).filter(Boolean);
   if (!items.length) return '';
-  return `<section aria-labelledby="cat-featured-h" style="margin-top:32px">
+  return `<section aria-labelledby="cat-featured-h" style="margin-top:28px">
     <div class="cat-group-head"><h2 id="cat-featured-h">Featured ${esc(cat.name)}</h2></div>
     <div class="cat-featured-grid">
       ${items.map(([t, badge]) => `<a class="cat-featured-tool" href="/${t[0]}"><span class="badge">${esc(badge)}</span><h3>${esc(t[1])}</h3><p>${esc(trimDesc(t[3], 110))}</p><span class="cta">Open tool <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`).join('\n      ')}
@@ -166,8 +164,18 @@ function renderLead(cat) {
   return `<p class="cat-lead">${esc(cat.leadParagraph)}</p>`;
 }
 
-function renderTrust(cat) {
-  return `<div class="cat-trust-row" style="margin-top:8px">${cat.trust.map(t => `<span>${esc(t)}</span>`).join('')}</div>`;
+/* One compact row in the hero: the tool count (counted from the groups
+   below, so it can't go stale) followed by the trust points. Replaces the
+   old stat cards + separate trust row, which repeated the same claims
+   ("100% runs locally" / "Runs locally in your browser"). cat.stats is no
+   longer rendered. */
+function toolCount(cat) {
+  const s = new Set();
+  cat.groups.forEach(([, slugs]) => slugs.forEach(x => { if (TOOLS_BY_SLUG[x]) s.add(x); }));
+  return s.size;
+}
+function renderFacts(cat) {
+  return `<div class="cat-trust-row cat-facts"><span class="cat-fact-count"><b>${toolCount(cat)}</b> free tools</span>${cat.trust.map(t => `<span>${esc(t)}</span>`).join('')}</div>`;
 }
 
 function renderCompare(cat) {
@@ -240,11 +248,10 @@ ${active}
   <div class="cat-wrap" style="${accentStyle(cat)}">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><a href="/tools">Tools</a><span class="crumb-current" aria-current="page">${esc(cat.name)}</span></nav>
     ${renderHero(cat)}
-    ${renderLead(cat)}
-    ${renderTrust(cat)}
     ${renderFeatured(cat)}
     ${renderFilterBar(cat)}
     ${renderGroups(cat)}
+    ${renderLead(cat)}
     ${renderWorkflow(cat)}
     ${renderInsights(cat)}
     ${renderCompare(cat)}

@@ -170,7 +170,7 @@ const CAT={image:'Image Tools',pdf:'PDF Tools',converter:'Converter Tools',marke
         'png-to-svg':'<svg viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect x="1" y="4" width="2.4" height="2.4" fill="currentColor" opacity=".7"/><rect x="4" y="4" width="2.4" height="2.4" fill="currentColor" opacity=".7"/><rect x="1" y="7" width="2.4" height="2.4" fill="currentColor" opacity=".7"/><rect x="4" y="7" width="2.4" height="2.4" fill="currentColor" opacity=".7"/><path d="M10 10h5m0 0-1.8-1.8M15 10l-1.8 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path d="M18 15c2-8 5-11 8-11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg>',
         'png-to-jpg':'<svg viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect x="2" y="3" width="11" height="11" rx="1.6" stroke="currentColor" stroke-width="1.5" opacity=".85"/><rect x="15" y="6" width="11" height="11" rx="1.6" stroke="currentColor" stroke-width="1.5" opacity=".5"/></svg>'
       },
-      highlight:{type:'pick',slug:'word-to-pdf',label:'Editor\u2019s Pick'},
+      highlight:{type:'new',slug:'video-compressor',label:'Recently Added',dateAdded:'2026-12-12'},
       illustration:'<svg class="mega-illo" viewBox="0 0 160 100" fill="none" aria-hidden="true">'
         +'<rect class="illo-float illo-d1" x="18" y="26" width="42" height="52" rx="6" stroke="currentColor" stroke-width="2" opacity=".55"/>'
         +'<line x1="26" y1="40" x2="52" y2="40" stroke="currentColor" stroke-width="2" opacity=".35"/>'
@@ -212,7 +212,8 @@ const CAT={image:'Image Tools',pdf:'PDF Tools',converter:'Converter Tools',marke
     'ai-object-remover':'2026-06-15',
     'ai-photo-enhancer':'2026-06-20',
     'ai-image-upscaler':'2026-06-24',
-    'pdf-to-excel':'2026-07-13'
+    'pdf-to-excel':'2026-07-13',
+    'video-compressor':'2026-12-12'
   };
 
   /* Sparse per-tool "date added" map — extends the SAME pattern already
@@ -226,7 +227,8 @@ const CAT={image:'Image Tools',pdf:'PDF Tools',converter:'Converter Tools',marke
     'ai-object-remover':'2026-06-15',
     'ai-photo-enhancer':'2026-06-18',
     'ai-image-upscaler':'2026-06-22',
-    'pdf-to-excel':'2026-07-16'
+    'pdf-to-excel':'2026-07-16',
+    'video-compressor':'2026-12-12'
   };
 
   const FEATURED=[
@@ -381,6 +383,7 @@ const AI_SUMMARY={
   'gif-to-webp':'This free GIF to WebP converter turns a GIF into a smaller still WebP image (animated GIFs use their first frame), processed in-browser.',
   'webp-to-gif':'This free WebP to GIF converter turns a WebP image into a GIF for older platforms (animated WebP files use their first frame), processed in-browser.',
   'gif-compressor':'This free GIF compressor reduces animated GIF file size by cutting the color palette, removing duplicate frames, and applying lossy compression \u2014 while keeping the animation intact, processed entirely in your browser.',
+  'video-compressor':'This free video compressor shrinks MP4, MOV, WebM and MKV videos to a smaller MP4 for WhatsApp, email and uploads, with target sizes, resolution, trimming and audio removal, encoded entirely in your browser with no upload.',
   'color-picker':'This free color picker reads pixel-perfect HEX, RGB, and HSL values from any pixel in an uploaded image, processed in-browser.',
   'image-collage':'This free image collage maker combines multiple photos into grid layouts (2-4 cells) with adjustable spacing, exportable as JPG or PNG.',
   'favicon-generator':'This free favicon generator outputs all standard sizes (16x16, 32x32, 48x48, 180x180, 192x192, 512x512) for websites and PWA manifests.',
@@ -526,6 +529,7 @@ const TOOLS=[
  ['gif-to-webp','GIF to WebP Converter','converter','Convert a GIF to a smaller WebP image online. Animated GIFs are converted from their first frame; to shrink an animation, use the GIF Compressor.',['GIF→WEBP']],
  ['webp-to-gif','WebP to GIF Converter','converter','Convert a WebP image to GIF for older browsers, email clients and apps. Animated WebP files are converted from their first frame.',['WEBP→GIF']],
  ['gif-compressor','GIF Compressor','converter','Compress animated GIFs online for free. Reduce file size while preserving animation \u2014 browser-based, privacy-first, no uploads.',['GIF Compress']],
+ ['video-compressor','Video Compressor','converter','Compress videos online for free. Shrink MP4, MOV and WebM files to a target size for WhatsApp, email or uploads \u2014 encoded on your device, no upload, no watermark.',['MP4','MOV','WEBM']],
  ['color-picker','Color Picker from Image','converter','Pick and identify any color from an uploaded image. Get HEX, RGB and HSL values — free online eyedropper tool.',['HEX','RGB']],
  ['image-collage','Image Collage Maker','converter','Create a photo collage online from multiple images. Choose grid layout, gaps and background color — download as PNG.',['JPG','PNG']],
  ['favicon-generator','Favicon Generator','converter','Generate favicons for your website from any image. Creates all required sizes (16x16 to 512x512) — free, instant.',['ICO','PNG']],
@@ -801,6 +805,17 @@ FAQ['gif-compressor']=[
   ['Does quality decrease?','Reducing colors and increasing lossy compression are real trade-offs — smaller files can show visible banding or dithering at aggressive settings. Light and Balanced are built to be close to invisible on typical GIFs; Strong and Maximum prioritize file size and will show more visible compromise.'],
   ['Can I compress multiple GIFs?','One at a time currently. Batch compression is a planned addition — see the tool\'s roadmap.'],
   ['Is my GIF uploaded anywhere?','No — decoding, analysis, and re-encoding all happen locally in your browser using a from-scratch GIF encoder/decoder built for this site. The file never leaves your device.']
+];
+
+FAQ['video-compressor']=[
+  ['Is my video uploaded anywhere?','No. The video is read and re-encoded by your own browser using its built-in video encoder. Nothing is sent to a server, which is also why there is no waiting for an upload.'],
+  ['Which formats can I compress?','MP4, MOV (including iPhone videos), M4V, WebM and MKV, as long as your browser can decode the video inside. The result is always an MP4 with H.264 video, which plays almost everywhere.'],
+  ['How do I make a video small enough for WhatsApp or email?','Choose Under 16 MB for WhatsApp or Under 25 MB for email. The tool works out the bitrate from the video length, lowers the resolution if that will look better, and runs a second pass if the first result comes out above the target.'],
+  ['Why is the result sometimes above my target size?','A target that is very small for the length of the clip cannot be met without the picture falling apart, so the tool tells you before you start. Trimming the video or choosing a lower resolution fixes it.'],
+  ['Will the quality drop?','Some detail is always traded for size. Good quality keeps the full resolution up to 1080p and is hard to tell apart on a phone. Smallest file and small targets lower the resolution and bitrate, so fine detail softens.'],
+  ['Which browsers work?','Current Chrome and Edge on computers and Android, Safari 16.4 or newer on iPhone, iPad and Mac, and Firefox 130 or newer on computers. Older browsers show a message instead of failing.'],
+  ['How long does it take?','Usually faster than the video plays on a recent computer, because the browser uses the graphics chip to encode. Long or 4K videos on older phones can take several minutes. Keep the tab open while it runs.'],
+  ['Is there a file size limit?','There is no fixed limit. Files up to a few hundred megabytes work on most phones; very large files (over about 1.5 GB) are better done on a computer because the compressed result is held in memory before you save it.']
 ];
 
 TOOL_ARTICLES['background-remover']=['how-to-remove-image-background-free'];

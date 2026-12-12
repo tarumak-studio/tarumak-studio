@@ -56,7 +56,8 @@ const LIB_BY_SLUG = {
   'json-csv-excel-converter': 'SheetJS (for Excel files)',
   'gif-maker': 'gif.js',
   'gif-to-webp': 'gif.js',
-  'webp-to-gif': 'gif.js'
+  'webp-to-gif': 'gif.js',
+  'video-compressor': 'Mediabunny'
 };
 
 /* Verified per-category fallbacks */

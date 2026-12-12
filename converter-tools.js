@@ -1363,3 +1363,304 @@ INIT['image-converter']=function(panel){
   }
   refresh();
 };
+
+/* ===== Video Compressor =====
+   Re-encodes a video to H.264 MP4 on the visitor's own device using the
+   browser's WebCodecs encoder (usually hardware-accelerated) through
+   Mediabunny (MPL-2.0, vendored unmodified in /vendor). Nothing is
+   uploaded. The library (~200 KB gzipped) is imported only after a file is
+   chosen, so the page itself stays light.
+   Note: new Quality(number) means a quality LEVEL in Mediabunny, not a
+   bitrate, so bitrates are always passed as new Quality({bitrate}).
+   Size logic: a target size is turned into a video bitrate
+   (size x 8 / duration, minus audio and ~5% container overhead). Quality
+   modes use bits-per-pixel and are capped below the source's own bitrate,
+   so "compress" never quietly produces a bigger file. */
+INIT['video-compressor']=function(panel){
+  var MB_URL='/vendor/mediabunny-1.66.7.min.mjs';
+  var u=dz(panel,{accept:'video/*,.mp4,.mov,.m4v,.webm,.mkv',formats:['MP4','MOV','WEBM','MKV'],title:'Drop a video here or click to browse',sub:'Shrink phone videos for WhatsApp, email and uploads — compressed on your device, saved as MP4.'});
+  var mb=null,file=null,info=null,conv=null,videoUrl=null,goal='balanced',res='auto',trimStart=0,trimEnd=0;
+  var GOALS=[
+    ['balanced','Good quality',null],
+    ['small','Smallest file',null],
+    ['25','Under 25 MB','Email'],
+    ['16','Under 16 MB','WhatsApp'],
+    ['10','Under 10 MB','Discord'],
+    ['custom','Custom size',null]
+  ];
+  var RES=[['auto','Auto'],['1080','1080p'],['720','720p'],['480','480p']];
+
+  var supported=typeof window.VideoEncoder==='function'&&typeof window.VideoDecoder==='function';
+  if(!supported){
+    setStatus(u.status,'Your browser can’t compress video on the device yet. Use a current version of Chrome, Edge or Safari (16.4 or newer), or Firefox 130+ on a computer.',1);
+  }
+
+  function loadLib(){return mb?Promise.resolve(mb):import(MB_URL).then(function(m){mb=m;return m;});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fmtTime(s){s=Math.max(0,s);var m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(1);}
+  function parseTime(v){v=String(v).trim();if(!v)return NaN;var p=v.split(':');var s=0;for(var i=0;i<p.length;i++){var n=parseFloat(p[i]);if(isNaN(n))return NaN;s=s*60+n;}return s;}
+  function even(n){n=Math.round(n);return n%2?n-1:n;}
+  function card(label,value){return '<div class="tp-stat-mini"><div class="n">'+value+'</div><div class="l">'+label+'</div></div>';}
+
+  dropzone(u.drop,u.file,handleFiles);
+
+  async function handleFiles(fs){
+    if(!supported){setStatus(u.status,'Video compression needs a browser with WebCodecs: current Chrome, Edge, Safari 16.4+ or desktop Firefox 130+.',1);return;}
+    var f=[...fs].find(function(x){return /^video\//.test(x.type)||/\.(mp4|mov|m4v|webm|mkv)$/i.test(x.name);});
+    if(!f){setStatus(u.status,'That doesn’t look like a video. Choose an MP4, MOV, WebM or MKV file.',1);return;}
+    file=f;
+    setStatus(u.status,'Reading video…');
+    try{
+      await loadLib();
+      var input=new mb.Input({source:new mb.BlobSource(f),formats:mb.ALL_FORMATS});
+      var vt=await input.getPrimaryVideoTrack();
+      if(!vt){input.dispose();throw new Error('no video track found in this file');}
+      var at=await input.getPrimaryAudioTrack();
+      var duration=await input.computeDuration();
+      var fps=30;
+      try{var st=await vt.computePacketStats(120);if(st&&st.averagePacketRate>1)fps=st.averagePacketRate;}catch(e){}
+      info={w:vt.displayWidth,h:vt.displayHeight,duration:duration,fps:fps,hasAudio:!!at,vcodec:vt.codec,acodec:at?at.codec:null,
+            canDecode:await vt.canDecode()};
+      input.dispose();
+      if(!info.canDecode)throw new Error('this browser can’t decode the video format ('+(info.vcodec||'unknown')+'). Try Chrome or Edge, or convert it to MP4 first');
+      if(!(duration>0))throw new Error('could not read the video length');
+      trimStart=0;trimEnd=duration;
+      if(f.size>1.5*1024*1024*1024)setStatus(u.status,'This is a very large file ('+fmtBytes(f.size)+'). It will work on a computer, but may run out of memory on a phone.');
+      else setStatus(u.status,'');
+      showControls();
+    }catch(e){
+      setStatus(u.status,'Could not read this video: '+(e&&e.message||e)+'.',1);
+    }
+  }
+
+  function sourceBitrate(){return file.size*8/info.duration;}
+  /* Output dimensions for a short-side limit, keeping aspect ratio. */
+  function outSize(shortSide){
+    var w=info.w,h=info.h,s=Math.min(w,h);
+    if(!shortSide||s<=shortSide)return {w:even(w),h:even(h)};
+    var k=shortSide/s;return {w:even(w*k),h:even(h*k)};
+  }
+  function clipLen(){return Math.max(0.1,trimEnd-trimStart);}
+  function targetBytes(){
+    if(goal==='custom'){var v=parseFloat(($('#vcCustom',panel)||{}).value);return v>0?v*1024*1024:0;}
+    if(/^\d+$/.test(goal))return parseInt(goal,10)*1024*1024;
+    return 0;
+  }
+  /* Decide resolution, frame rate and bitrates for the current choices. */
+  function plan(){
+    var noAudio=$('#vcMute',panel)&&$('#vcMute',panel).checked;
+    var aBps=(info.hasAudio&&!noAudio)?(goal==='small'?64000:96000):0;
+    var len=clipLen();
+    var fps=info.fps>31&&goal!=='balanced'?30:info.fps;
+    var tb=targetBytes();
+    var short=res==='auto'?0:parseInt(res,10);
+    var size,vBps,note='';
+    if(tb){
+      var total=tb*8*0.93/len; /* ~7% headroom for MP4 overhead and encoder overshoot */
+      vBps=total-aBps;
+      if(res==='auto'){
+        /* step down until there are enough bits per pixel to look decent */
+        var steps=[0,1080,720,540,480,360];
+        for(var i=0;i<steps.length;i++){
+          size=outSize(steps[i]);short=steps[i];
+          if(vBps/(size.w*size.h*fps)>=0.045)break;
+        }
+      }else size=outSize(short);
+      if(vBps<120000){vBps=120000;note='This target is very small for a '+fmtTime(len)+' clip, so the result may be larger than the target. Trim the video or pick a larger size.';}
+    }else{
+      if(res==='auto')short=goal==='small'?720:1080;
+      size=outSize(short);
+      var bpp=goal==='small'?0.035:0.07;
+      vBps=size.w*size.h*fps*bpp;
+      var cap=Math.max(150000,(sourceBitrate()-(info.hasAudio?128000:0))*0.7);
+      if(vBps>cap)vBps=cap;
+    }
+    vBps=Math.round(Math.min(vBps,40e6));
+    var est=(vBps+aBps)*len/8*1.03;
+    return {w:size.w,h:size.h,fps:fps,vBps:vBps,aBps:aBps,noAudio:noAudio,est:est,note:note,target:tb};
+  }
+
+  function showControls(){
+    u.drop.style.display='none';
+    if(videoUrl)URL.revokeObjectURL(videoUrl);
+    videoUrl=URL.createObjectURL(file);
+    var src=sourceBitrate();
+    u.controls.className='controls show';
+    u.controls.innerHTML=
+      '<div class="tp-panel">'+
+        '<div class="tp-panel-row tp-panel-full">'+
+          card('Size',fmtBytes(file.size))+
+          card('Length',fmtTime(info.duration))+
+          card('Resolution',info.w+'×'+info.h)+
+          card('Bitrate',(src/1e6).toFixed(1)+' Mbps')+
+        '</div>'+
+        '<div class="tp-panel-full" style="text-align:center"><video id="vcPrev" src="'+videoUrl+'" controls playsinline preload="metadata" style="max-width:100%;max-height:340px;border-radius:12px;border:1px solid var(--border);background:#000"></video></div>'+
+        '<div class="ctrl tp-panel-full"><label>Goal</label><div class="seg" id="vcGoal" role="group" aria-label="Compression goal" style="flex-wrap:wrap">'+
+          GOALS.map(function(g){return '<button data-g="'+g[0]+'" aria-pressed="'+(g[0]===goal)+'"'+(g[0]===goal?' class="active"':'')+'>'+g[1]+(g[2]?' <small style="opacity:.7">· '+g[2]+'</small>':'')+'</button>';}).join('')+
+        '</div>'+
+        '<div id="vcCustomRow" style="display:none;margin-top:10px"><label for="vcCustom" style="font-size:13px">Target size in MB</label> <input type="number" id="vcCustom" min="1" step="1" value="50" style="width:110px;margin-left:8px"></div></div>'+
+        '<div class="tp-panel-split">'+
+          '<div class="ctrl"><label>Resolution</label><div class="seg" id="vcRes" role="group" aria-label="Output resolution">'+
+            RES.filter(function(r){return r[0]==='auto'||Math.min(info.w,info.h)>parseInt(r[0],10);}).map(function(r){return '<button data-r="'+r[0]+'" aria-pressed="'+(r[0]===res)+'"'+(r[0]===res?' class="active"':'')+'>'+r[1]+'</button>';}).join('')+
+          '</div><p class="note">Auto lowers the resolution only when it helps the result look better at the chosen size.</p></div>'+
+          '<div class="ctrl"><label>Trim</label>'+
+            '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+
+              '<input type="text" id="vcStart" inputmode="decimal" aria-label="Start time" value="'+fmtTime(0)+'" style="width:84px">'+
+              '<span style="color:var(--text-faint)">to</span>'+
+              '<input type="text" id="vcEnd" inputmode="decimal" aria-label="End time" value="'+fmtTime(info.duration)+'" style="width:84px">'+
+            '</div>'+
+            '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="vcSetStart" type="button">Start here</button><button class="btn btn-ghost btn-sm" id="vcSetEnd" type="button">End here</button></div>'+
+            '<p class="note">Play the video above and press the buttons, or type times like 0:12.5.</p>'+
+            (info.hasAudio?'<div class="tp-check-list" style="margin-top:10px"><label><input type="checkbox" id="vcMute"> Remove audio</label></div>':'<p class="note">This video has no sound track.</p>')+
+          '</div>'+
+        '</div>'+
+        '<div id="vcEst" class="tp-panel-full" aria-live="polite"></div>'+
+        '<div class="tp-panel-full" style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">'+
+          '<button class="btn btn-ghost" id="vcOther" type="button">Choose another video</button>'+
+          '<button class="btn btn-primary" id="vcRun" type="button">Compress video</button>'+
+        '</div>'+
+      '</div>';
+    var prev=$('#vcPrev',panel);
+    $$('#vcGoal button',panel).forEach(function(b){b.onclick=function(){goal=b.dataset.g;$$('#vcGoal button',panel).forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b);});$('#vcCustomRow',panel).style.display=goal==='custom'?'':'none';updateEst();};});
+    $$('#vcRes button',panel).forEach(function(b){b.onclick=function(){res=b.dataset.r;$$('#vcRes button',panel).forEach(function(x){x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b);});updateEst();};});
+    $('#vcCustom',panel).oninput=updateEst;
+    if($('#vcMute',panel))$('#vcMute',panel).onchange=updateEst;
+    function readTrim(){
+      var s=parseTime($('#vcStart',panel).value),e=parseTime($('#vcEnd',panel).value);
+      if(isNaN(s)||s<0)s=0;if(isNaN(e)||e>info.duration)e=info.duration;
+      if(e-s<0.5){e=Math.min(info.duration,s+0.5);if(e-s<0.5)s=Math.max(0,e-0.5);}
+      trimStart=s;trimEnd=e;
+      $('#vcStart',panel).value=fmtTime(s);$('#vcEnd',panel).value=fmtTime(e);
+      updateEst();
+    }
+    $('#vcStart',panel).onchange=readTrim;$('#vcEnd',panel).onchange=readTrim;
+    $('#vcSetStart',panel).onclick=function(){$('#vcStart',panel).value=fmtTime(prev.currentTime||0);readTrim();};
+    $('#vcSetEnd',panel).onclick=function(){$('#vcEnd',panel).value=fmtTime(prev.currentTime||info.duration);readTrim();};
+    $('#vcOther',panel).onclick=resetAll;
+    $('#vcRun',panel).onclick=run;
+    updateEst();
+  }
+
+  function updateEst(){
+    var el=$('#vcEst',panel);if(!el||!info)return;
+    var p=plan();
+    var bigger=!p.target&&p.est>=file.size*0.95&&clipLen()>=info.duration-0.05;
+    el.innerHTML='<div style="padding:12px 14px;border:1px solid var(--border-2);border-radius:12px;background:var(--bg-2);font-size:13.5px;color:var(--text-dim);line-height:1.6">'+
+      'Estimated result: <b style="color:var(--text)">about '+fmtBytes(p.est)+'</b> · '+p.w+'×'+p.h+' · '+Math.round(p.fps)+' fps · '+fmtTime(clipLen())+(p.aBps?'':' · no sound')+
+      (p.note?'<br><span style="color:var(--warn,#f5a524)">'+esc(p.note)+'</span>':'')+
+      (bigger?'<br>This video is already efficiently compressed, so it may not get much smaller. Try “Smallest file”, a lower resolution or trimming.':'')+
+    '</div>';
+  }
+
+  async function encodeOnce(p,onProgress){
+    var input=new mb.Input({source:new mb.BlobSource(file),formats:mb.ALL_FORMATS});
+    var target=new mb.BufferTarget();
+    var output=new mb.Output({format:new mb.Mp4OutputFormat({fastStart:'in-memory'}),target:target});
+    var vcodec='avc';
+    if(!(await mb.canEncodeVideo('avc',{width:p.w,height:p.h,bitrate:p.vBps}))){
+      if(await mb.canEncodeVideo('hevc',{width:p.w,height:p.h,bitrate:p.vBps}))vcodec='hevc';
+      else{input.dispose();throw new Error('this browser has no H.264 video encoder for '+p.w+'×'+p.h+'. Try a lower resolution, or Chrome or Edge');}
+    }
+    var audio;
+    if(p.noAudio||!info.hasAudio)audio={discard:true};
+    else if(await mb.canEncodeAudio('aac',{bitrate:p.aBps}))audio={codec:'aac',quality:new mb.Quality({bitrate:Math.round(p.aBps)})};
+    else audio={}; /* let the library copy the original sound or pick an encoder it has */
+    var opts={input:input,output:output,
+      video:{codec:vcodec,width:p.w,height:p.h,fit:'contain',quality:new mb.Quality({bitrate:Math.round(p.vBps),bitrateMode:'variable'}),forceTranscode:true,frameRate:p.fps<info.fps-1?p.fps:undefined},
+      audio:audio,showWarnings:false};
+    if(trimStart>0.01||trimEnd<info.duration-0.01)opts.trim={start:trimStart,end:trimEnd};
+    conv=await mb.Conversion.init(opts);
+    if(!conv.isValid){
+      var why=conv.discardedTracks.map(function(d){return d.track.type+': '+d.reason.replace(/_/g,' ');}).join(', ');
+      input.dispose();conv=null;
+      throw new Error('this video can’t be converted in this browser ('+why+')');
+    }
+    conv.onProgress=onProgress;
+    try{await conv.execute();}
+    finally{input.dispose();}
+    conv=null;
+    return new Blob([target.buffer],{type:'video/mp4'});
+  }
+
+  async function run(){
+    var p=plan();
+    var runBtn=$('#vcRun',panel);runBtn.disabled=true;$('#vcOther',panel).disabled=true;
+    u.results.classList.add('show');
+    u.results.innerHTML='<div class="tp-progress-wrap" role="status" aria-live="polite" style="max-width:460px;margin:0 auto">'+
+      '<div class="tp-progress-stage" id="vcStage">Starting the encoder…</div>'+
+      '<div class="tp-progress-track"><div class="tp-progress-fill" id="vcBar" style="width:1%"></div></div>'+
+      '<div style="text-align:center;margin-top:12px"><button class="btn btn-ghost btn-sm" id="vcCancel" type="button">Cancel</button></div></div>';
+    var cancelled=false;
+    $('#vcCancel',panel).onclick=function(){cancelled=true;if(conv)conv.cancel();};
+    setStatus(u.status,'Compressing on your device — keep this tab open.');
+    var t0=performance.now(),passLabel='';
+    function onProgress(f){
+      var pct=Math.max(1,Math.min(100,f*100));
+      var el=(performance.now()-t0)/1000,left=f>0.03?el/f-el:0;
+      var bar=$('#vcBar',panel),st=$('#vcStage',panel);
+      if(bar)bar.style.width=pct.toFixed(1)+'%';
+      if(st)st.textContent=passLabel+'Compressing… '+Math.round(pct)+'%'+(left>2?' · about '+(left>90?Math.round(left/60)+' min':Math.round(left)+' s')+' left':'');
+    }
+    try{
+      var blob=await encodeOnce(p,onProgress);
+      /* Target-size mode: one corrective pass if the encoder overshot. */
+      if(p.target&&blob.size>p.target&&!cancelled&&!p.note){
+        var k=p.target/blob.size*0.95;
+        p.vBps=Math.max(100000,Math.round(p.vBps*k-p.aBps*(1-k)));
+        passLabel='Second pass to hit the target · ';t0=performance.now();
+        blob=await encodeOnce(p,onProgress);
+      }
+      var secs=(performance.now()-t0)/1000;
+      showResult(blob,p,secs);
+      if(window.trackEvent)window.trackEvent('tool_process_completed',{original_size:file.size,compressed_size:blob.size,duration_s:Math.round(clipLen()),goal:goal,resolution:p.h+'p',processing_time:Math.round(secs*10)/10});
+    }catch(e){
+      if(cancelled||(mb&&e instanceof mb.ConversionCanceledError)){u.results.innerHTML='';u.results.classList.remove('show');setStatus(u.status,'Cancelled.');}
+      else{u.results.innerHTML='';u.results.classList.remove('show');setStatus(u.status,'Compression failed: '+(e&&e.message||e)+'.',1);}
+    }finally{
+      conv=null;
+      if($('#vcRun',panel))$('#vcRun',panel).disabled=false;
+      if($('#vcOther',panel))$('#vcOther',panel).disabled=false;
+    }
+  }
+
+  function showResult(blob,p,secs){
+    var outUrl=URL.createObjectURL(blob);
+    var trimmed=clipLen()<info.duration-0.05;
+    var smaller=blob.size<file.size;
+    var pct=Math.round((1-blob.size/file.size)*100);
+    var overTarget=p.target&&blob.size>p.target;
+    var name=(file.name||'video').replace(/\.[a-z0-9]+$/i,'')+'-compressed.mp4';
+    u.results.innerHTML=
+      '<div style="text-align:center;margin-bottom:14px"><video src="'+outUrl+'" controls playsinline preload="metadata" style="max-width:100%;max-height:360px;border-radius:12px;border:1px solid var(--border);background:#000"></video></div>'+
+      (smaller?'':'<div style="max-width:520px;margin:0 auto 14px;padding:12px 14px;border:1px solid rgba(255,180,80,.35);border-radius:12px;background:rgba(255,180,80,.08);font-size:13.5px;color:var(--text-dim);line-height:1.6"><b style="color:var(--text)">Not smaller than the original.</b> This video was already efficiently compressed. Try “Smallest file” or a lower resolution.</div>')+
+      (overTarget?'<div style="max-width:520px;margin:0 auto 14px;padding:12px 14px;border:1px solid rgba(255,180,80,.35);border-radius:12px;background:rgba(255,180,80,.08);font-size:13.5px;color:var(--text-dim);line-height:1.6"><b style="color:var(--text)">'+(blob.size<=p.target*1.1?'Slightly above':'Above')+' your '+fmtBytes(p.target)+' target.</b> This size is very small for a clip this long. Trim it or choose a lower resolution and compress again.</div>':'')+
+      '<div style="max-width:560px;margin:0 auto 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px">'+
+        card('Original',fmtBytes(file.size))+
+        card('Compressed',fmtBytes(blob.size))+
+        card(smaller?'Saved':'Difference',(pct>=0?pct:'+'+Math.abs(pct))+'%')+
+        card('Resolution',p.w+'×'+p.h)+
+        card('Length',fmtTime(clipLen())+(trimmed?' (trimmed)':''))+
+        card('Time taken',secs<60?secs.toFixed(1)+' s':Math.round(secs/60)+' min')+
+      '</div>'+
+      '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+
+        '<button class="btn btn-primary" id="vcDl" type="button">Download MP4</button>'+
+        '<button class="btn btn-ghost" id="vcAgain" type="button">Change settings</button>'+
+        '<button class="btn btn-ghost" id="vcNew" type="button">Compress another</button>'+
+      '</div>';
+    $('#vcDl',panel).onclick=function(){download(blob,name);setStatus(u.status,'Saved as '+name+'.');};
+    $('#vcAgain',panel).onclick=function(){URL.revokeObjectURL(outUrl);u.results.innerHTML='';u.results.classList.remove('show');setStatus(u.status,'');var c=$('#vcRun',panel);if(c)c.scrollIntoView({block:'center',behavior:'smooth'});};
+    $('#vcNew',panel).onclick=function(){URL.revokeObjectURL(outUrl);resetAll();};
+    setStatus(u.status,smaller?'Done — '+pct+'% smaller.':'Done.');
+  }
+
+  function resetAll(){
+    if(conv){try{conv.cancel();}catch(e){}}
+    if(videoUrl){URL.revokeObjectURL(videoUrl);videoUrl=null;}
+    file=null;info=null;goal='balanced';res='auto';
+    u.results.innerHTML='';u.results.classList.remove('show');
+    u.controls.innerHTML='';u.controls.className='controls';
+    u.drop.style.display='';u.file.value='';
+    setStatus(u.status,supported?'':'Your browser can’t compress video on the device yet. Use a current version of Chrome, Edge or Safari (16.4 or newer), or Firefox 130+ on a computer.',!supported);
+    if(supported)u.status.className='status';
+  }
+};

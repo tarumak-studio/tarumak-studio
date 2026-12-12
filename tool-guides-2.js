@@ -697,6 +697,27 @@ module.exports = {
       ['Are comments in the file kept?', 'No, metadata is left out.']
     ]
   },
+  'video-compressor': {
+    lead: 'Make a phone video small enough to send. Pick a goal such as Under 16 MB for WhatsApp, trim the parts you don\u2019t need, and save an MP4 that plays almost anywhere, without the video leaving your device.',
+    howTo: [
+      ['Open a video', 'MP4, MOV, WebM or MKV. Size, length, resolution and bitrate are shown.'],
+      ['Choose a goal', 'Good quality, Smallest file, or a size: 25 MB for email, 16 MB for WhatsApp, 10 MB for Discord, or your own.'],
+      ['Trim and adjust', 'Set a start and end, pick a resolution or leave it on Auto, and remove the sound if you don\u2019t need it.'],
+      ['Compress and save', 'Watch the result, check the new size, and download the MP4.']
+    ],
+    sections: [
+      ['Where the size goes', 'A video\u2019s size is its bitrate multiplied by its length. Phones record at a high bitrate so nothing is lost, which is why a one-minute clip can be over 100 MB. Lowering the bitrate is what shrinks the file.'],
+      ['Why Auto sometimes lowers the resolution', 'At a small target, a 4K or 1080p picture gets too few bits per pixel and turns blocky. 720p or 480p at the same size looks cleaner on a phone screen, so Auto steps down only when it helps.'],
+      ['Trimming saves the most', 'Halving the length halves the size at the same quality. Cutting the slow start and end of a clip often does more than any quality setting.'],
+      ['Already small videos', 'Videos that were already compressed, such as downloads from social apps, may not shrink much. The tool caps the bitrate below the original so it never makes a file bigger on purpose, and tells you if the result isn\u2019t smaller.']
+    ],
+    faq: [
+      ['Is there a watermark?', 'No.'],
+      ['What format do I get?', 'MP4 with H.264 video and AAC sound, the most widely supported combination.'],
+      ['Can I compress several videos at once?', 'One at a time.'],
+      ['Does it work offline?', 'Yes, once the page has loaded and you have opened one video.']
+    ]
+  },
   'image-collage': {
     lead: 'Arrange photos in a neat grid for a mood board, a before-and-after or a family post. Choose the columns, the gap and the background, and save the collage as one PNG.',
     howTo: [

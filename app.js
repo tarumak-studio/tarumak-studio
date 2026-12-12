@@ -139,7 +139,7 @@ function buildFeaturedTools(cat){
     items=meta?meta.popular.map(slug=>({slug:slug,hook:null})):[];
   }
 
-  const NEW_SLUGS=new Set(['ai-object-remover','ai-photo-enhancer','ai-image-upscaler']);
+  const NEW_SLUGS=new Set(['ai-object-remover','ai-photo-enhancer','ai-image-upscaler','video-compressor']);
   grid.innerHTML=items.map(f=>{
     const t=bySlug(f.slug);
     if(!t)return '';
@@ -225,6 +225,15 @@ const FEATURED_PREVIEWS={
       '<div class="fcp-row"><span class="fcp-row-label">Your PDF</span><span class="fcp-file fcp-file-pdf">PDF</span></div>'+
       '<span class="fcp-down-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>'+
       '<div class="fcp-row"><span class="fcp-row-label">Text &amp; images added</span><span class="fcp-file fcp-file-pdf">PDF</span></div>'+
+    '</div>',
+
+  /* Representative: a typical phone clip made WhatsApp-ready (matches the
+     tool's own hero numbers). Static, no video asset or library on load. */
+  'video-compressor':()=>
+    '<div class="fc-preview fc-preview-stack">'+
+      '<div class="fcp-row"><span class="fcp-row-label">Phone video \u00b7 148 MB</span><span class="fcp-file">MP4</span></div>'+
+      '<span class="fcp-down-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>'+
+      '<div class="fcp-row"><span class="fcp-row-label">WhatsApp \u00b7 15.6 MB</span><span class="fcp-file fcp-file-mp4">MP4</span></div>'+
     '</div>',
 
   'pdf-to-word':()=>

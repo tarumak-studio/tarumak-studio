@@ -1800,7 +1800,7 @@ h1.headline .hw[data-word="marketers"]::before{animation-delay:1.9s}
   border: 1px solid rgba(255,255,255,.08);
   flex-shrink: 0;
 }
-.fcp-file-pdf, .fcp-file-jpg { background: rgba(34,211,238,.12); color: var(--p1); border-color: rgba(34,211,238,.22); }
+.fcp-file-pdf, .fcp-file-jpg, .fcp-file-mp4 { background: rgba(34,211,238,.12); color: var(--p1); border-color: rgba(34,211,238,.22); }
 
 /* Regex Tester: REAL pattern + REAL highlighted match */
 .fc-preview-regex { flex-direction: column; align-items: stretch; gap: 6px; }

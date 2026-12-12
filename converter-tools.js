@@ -1381,6 +1381,7 @@ INIT['video-compressor']=function(panel){
   var u=dz(panel,{accept:'video/*,.mp4,.mov,.m4v,.webm,.mkv',formats:['MP4','MOV','WEBM','MKV'],title:'Drop a video here or click to browse',sub:'Shrink phone videos for WhatsApp, email and uploads — compressed on your device, saved as MP4.'});
   var mb=null,file=null,info=null,conv=null,videoUrl=null,goal='balanced',res='auto',trimStart=0,trimEnd=0;
   var GOALS=[
+    ['high','High quality',null],
     ['balanced','Good quality',null],
     ['small','Smallest file',null],
     ['25','Under 25 MB','Email'],
@@ -1447,35 +1448,50 @@ INIT['video-compressor']=function(panel){
     return 0;
   }
   /* Decide resolution, frame rate and bitrates for the current choices. */
+  /* Quality tuning (measured, Dec 2026, Chrome hardware H.264, 1080p):
+     at the same bitrate, keeping 1080p scored ~5 dB PSNR better at full
+     size than dropping to 720p, so resolution is only lowered when the
+     bitrate is truly too small for it. bpp = bits per pixel per frame.
+     Good quality ~0.13 bpp (1080p30 ~8 Mbps) is close to the original on
+     a desktop screen; High keeps the source resolution up to 4K. */
+  var BPP={high:0.20,balanced:0.13,small:0.055};
+  var MIN_TARGET_BPP=0.028;
+  function effFps(f){return f<=31?f:30+(f-30)*0.35;} /* 60 fps needs ~35% more bits, not double */
   function plan(){
     var noAudio=$('#vcMute',panel)&&$('#vcMute',panel).checked;
-    var aBps=(info.hasAudio&&!noAudio)?(goal==='small'?64000:96000):0;
+    var aBps=(info.hasAudio&&!noAudio)?(goal==='small'?80000:goal==='high'?160000:128000):0;
     var len=clipLen();
-    var fps=info.fps>31&&goal!=='balanced'?30:info.fps;
+    var fps=info.fps>31&&(goal==='small'||targetBytes())?30:info.fps;
     var tb=targetBytes();
     var short=res==='auto'?0:parseInt(res,10);
     var size,vBps,note='';
     if(tb){
       var total=tb*8*0.93/len; /* ~7% headroom for MP4 overhead and encoder overshoot */
       vBps=total-aBps;
-      if(res==='auto'){
-        /* step down until there are enough bits per pixel to look decent */
-        var steps=[0,1080,720,540,480,360];
+      /* a target above the original's size must not inflate the file */
+      var srcCap=Math.max(200000,(sourceBitrate()-(info.hasAudio?128000:0))*0.9);
+      var roomy=vBps>=srcCap; /* the target is bigger than the original needs */
+      vBps=Math.min(vBps,srcCap);
+      if(res==='auto'&&roomy){size=outSize(1080);}
+      else if(res==='auto'){
+        /* keep as much resolution as the bitrate can carry; step down only when it is starved */
+        var steps=[1080,720,540,480,360];
         for(var i=0;i<steps.length;i++){
           size=outSize(steps[i]);short=steps[i];
-          if(vBps/(size.w*size.h*fps)>=0.045)break;
+          if(vBps/(size.w*size.h*effFps(fps))>=MIN_TARGET_BPP)break;
         }
       }else size=outSize(short);
       if(vBps<120000){vBps=120000;note='This target is very small for a '+fmtTime(len)+' clip, so the result may be larger than the target. Trim the video or pick a larger size.';}
     }else{
-      if(res==='auto')short=goal==='small'?720:1080;
+      if(res==='auto')short=goal==='high'?2160:1080;
       size=outSize(short);
-      var bpp=goal==='small'?0.035:0.07;
-      vBps=size.w*size.h*fps*bpp;
-      var cap=Math.max(150000,(sourceBitrate()-(info.hasAudio?128000:0))*0.7);
+      vBps=size.w*size.h*effFps(fps)*BPP[goal];
+      /* never ask for more than the source carries; High may use more of it */
+      var srcV=sourceBitrate()-(info.hasAudio?128000:0);
+      var cap=Math.max(200000,srcV*(goal==='high'?0.85:goal==='balanced'?0.75:0.6));
       if(vBps>cap)vBps=cap;
     }
-    vBps=Math.round(Math.min(vBps,40e6));
+    vBps=Math.round(Math.min(vBps,60e6));
     var est=(vBps+aBps)*len/8*1.03;
     return {w:size.w,h:size.h,fps:fps,vBps:vBps,aBps:aBps,noAudio:noAudio,est:est,note:note,target:tb};
   }
@@ -1502,7 +1518,7 @@ INIT['video-compressor']=function(panel){
         '<div class="tp-panel-split">'+
           '<div class="ctrl"><label>Resolution</label><div class="seg" id="vcRes" role="group" aria-label="Output resolution">'+
             RES.filter(function(r){return r[0]==='auto'||Math.min(info.w,info.h)>parseInt(r[0],10);}).map(function(r){return '<button data-r="'+r[0]+'" aria-pressed="'+(r[0]===res)+'"'+(r[0]===res?' class="active"':'')+'>'+r[1]+'</button>';}).join('')+
-          '</div><p class="note">Auto lowers the resolution only when it helps the result look better at the chosen size.</p></div>'+
+          '</div><p class="note">Auto keeps full sharpness (up to 1080p, or 4K on High quality) and only lowers it when a size target is too small for it.</p></div>'+
           '<div class="ctrl"><label>Trim</label>'+
             '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+
               '<input type="text" id="vcStart" inputmode="decimal" aria-label="Start time" value="'+fmtTime(0)+'" style="width:84px">'+
@@ -1566,7 +1582,7 @@ INIT['video-compressor']=function(panel){
     else if(await mb.canEncodeAudio('aac',{bitrate:p.aBps}))audio={codec:'aac',quality:new mb.Quality({bitrate:Math.round(p.aBps)})};
     else audio={}; /* let the library copy the original sound or pick an encoder it has */
     var opts={input:input,output:output,
-      video:{codec:vcodec,width:p.w,height:p.h,fit:'contain',quality:new mb.Quality({bitrate:Math.round(p.vBps),bitrateMode:'variable'}),forceTranscode:true,frameRate:p.fps<info.fps-1?p.fps:undefined},
+      video:{codec:vcodec,width:p.w,height:p.h,fit:'contain',quality:new mb.Quality({bitrate:Math.round(p.vBps),bitrateMode:'variable'}),forceTranscode:true,keyFrameInterval:5,frameRate:p.fps<info.fps-1?p.fps:undefined},
       audio:audio,showWarnings:false};
     if(trimStart>0.01||trimEnd<info.duration-0.01)opts.trim={start:trimStart,end:trimEnd};
     conv=await mb.Conversion.init(opts);

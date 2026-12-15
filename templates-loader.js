@@ -165,6 +165,7 @@ function loadTemplates(opts) {
       price: status === 'live' ? price : null,
       checkoutUrl: status === 'live' && !isFree ? checkoutUrl : '',
       freeUrl: status === 'live' && isFree ? freeUrl : '',
+      niche: str(raw.niche, '') || title.replace(/\s*kit$/i, ''),
       shortDesc: str(raw.shortDesc, '') || `Editable Canva templates for ${title.replace(/\s*kit$/i, '')}.`,
       longDesc: str(raw.longDesc, ''),
       includes: arr(raw.includes).filter(x => typeof x === 'string' && x.trim()),

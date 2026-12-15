@@ -144,7 +144,8 @@ function kitCard(k) {
         </a>`;
 }
 function bundleCard(b) {
-  if (!b || !b.count) return '';
+  /* A bundle of one kit is just that kit, so the card waits for a second */
+  if (!b || !b.count || b.kitCount < 2) return '';
   const live = b.status === 'live';
   const attrs = live
     ? `href="${esc(b.checkoutUrl)}" target="_blank" rel="noopener" data-tpl-cta data-slug="bundle" data-free="false"`
@@ -161,11 +162,19 @@ function bundleCard(b) {
         </a>`;
 }
 
+/* Names only the niches that have previews, so the count is never claimed
+   for a kit nobody can see yet: "a", "a and b", "a, b, c and more" */
+function listNiches(kits) {
+  const n = kits.map(k => k.niche);
+  if (n.length > 3) return n.slice(0, 3).join(', ') + ' and more';
+  return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0];
+}
+
 function buildListing() {
   const url = SITE + '/templates';
   const total = visible.reduce((n, k) => n + k.count, 0);
   const title = 'Editable Canva Templates for Small Businesses | ' + SITE_NAME;
-  const desc = trimDesc((total ? total + ' editable Canva templates' : 'Editable Canva templates') + ' for caf\u00e9s, salons, gyms, real estate and other small businesses \u2014 by the maker of Tarumak\u2019s free tools.' + (sectionSoon ? ' Coming soon: join the waitlist.' : ''), 158);
+  const desc = trimDesc((total ? plural(total, 'editable Canva template') + ' for ' + listNiches(visible) : 'Editable Canva templates for caf\u00e9s, salons, gyms, real estate and other small businesses') + ' \u2014 by the maker of Tarumak\u2019s free tools.' + (sectionSoon ? ' Coming soon: join the waitlist.' : ''), 158);
   const og = visible[0] ? abs(visible[0].previews[0].url) : SITE + '/og-image.png';
   const cards = visible.map(kitCard).join('\n        ')
     + (bundle ? '\n        ' + bundleCard(bundle) : '')
@@ -238,7 +247,7 @@ function demoVideo(k) {
 function buildKit(k) {
   const url = SITE + kitUrl(k);
   const live = k.status === 'live';
-  const niche = k.title.replace(/\s*kit$/i, '');
+  const niche = k.niche;
   const title = `${k.title} \u2014 ${plural(k.count, 'Editable Canva Template')} | ${SITE_NAME}`;
   const desc = trimDesc(`${plural(k.count, 'editable Canva template')} for ${niche}. ${k.shortDesc}${live ? (k.isFree ? ' Free.' : '') : ' Coming soon \u2014 join the waitlist.'}`, 158);
   const faqs = k.faqs.concat(live ? DEFAULT_FAQS_LIVE : DEFAULT_FAQS_SOON);

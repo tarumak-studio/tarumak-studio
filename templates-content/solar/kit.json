@@ -1,10 +1,10 @@
 {
   "title": "Solar Installer Kit",
   "niche": "solar installers",
-  "status": "coming_soon",
+  "status": "live",
   "isFree": false,
-  "price": null,
-  "checkoutUrl": "",
+  "price": 799,
+  "checkoutUrl": "https://tarumakstudio.gumroad.com/l/solar-installer-kit",
   "shortDesc": "Consultation, quote, roof-check and battery posts for solar companies.",
   "longDesc": "Each design leads with one clear offer, so there is little to rewrite. Add your logo, phone number, website and QR code, and it is ready to post.",
   "includes": [

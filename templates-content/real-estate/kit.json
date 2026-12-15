@@ -1,17 +1,35 @@
 {
   "title": "Real Estate Kit",
+  "niche": "real estate agents",
   "status": "coming_soon",
   "isFree": false,
   "price": null,
   "checkoutUrl": "",
-  "shortDesc": "Listing posts, open-house flyers and sold announcements for agents.",
-  "longDesc": "",
+  "shortDesc": "Open house, just sold, home value and home buyer posts for agents.",
+  "longDesc": "Posts for buyers, sellers and people still deciding. Add your logo, brokerage name, license number and QR code, and change any photo or offer before you post.",
   "includes": [
     "Editable Canva templates",
-    "Sized for Instagram posts and stories",
+    "Every design in two sizes: tall (1080 × 1350) and square (1080 × 1080)",
+    "Placeholder logo, brokerage line, contact details and QR code to swap for your own",
     "Change colours, fonts, text and photos in Canva"
   ],
-  "faqs": [],
+  "faqs": [
+    {
+      "q": "Does the QR code in the designs work?",
+      "a": "No, it is a placeholder. Make a QR code for your own page and swap it in before you post."
+    },
+    {
+      "q": "Are the homes in the photos real listings?",
+      "a": "No, they are AI-made sample pictures. Replace them with photos of your own listing before you advertise a property."
+    }
+  ],
   "demoVideo": "",
-  "alt": {}
+  "alt": {
+    "01-open-house.webp": "Real estate template: Open House invitation with the day, time, address, and bed and bath details",
+    "02-just-sold.webp": "Real estate template: Just Sold announcement with a free home value estimate offer",
+    "03-home-value.webp": "Real estate template: Know what your home is worth, with a free home estimate offer",
+    "04-dream-home.webp": "Real estate template: Your dream home is out there, with a couple looking at a house and a free home alerts offer",
+    "05-first-time-buyers.webp": "Real estate template: Next home, next chapter, with a free buyer guide offer for first-time buyers",
+    "06-time-to-move.webp": "Real estate template: Is it time to move, with a free moving checklist offer"
+  }
 }

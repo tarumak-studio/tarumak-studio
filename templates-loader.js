@@ -203,7 +203,8 @@ function loadTemplates(opts) {
       shortDesc: str(b.shortDesc, ''),
       kitCount: src.length,
       count: src.reduce((n, k) => n + k.count, 0),
-      thumb: src[0] && src[0].previews[0]
+      /* Second picture, so it differs from the first kit's own card */
+      thumb: src[0] && (src[0].previews[1] || src[0].previews[0])
     };
   }
 

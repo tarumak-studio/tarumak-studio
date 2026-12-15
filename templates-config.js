@@ -52,7 +52,7 @@ module.exports = {
      tools: per-tool switch or message override (false = off for that tool). */
   promo: {
     enabled: 'auto',
-    message: 'Using this for your business\u2019s Instagram? Get free editable Canva templates \u2192',
+    message: 'Using this for your business\u2019s Instagram? See our editable Canva templates \u2192',
     href: '/templates',
     tools: {
       'background-remover': true,

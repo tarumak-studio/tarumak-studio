@@ -73,6 +73,7 @@ it to `"alt"` in kit.json:
 | Field | Notes |
 |---|---|
 | `title` | Shown everywhere. If missing, made from the folder name |
+| `niche` | Optional. Who the kit is for, as it reads after "templates for" in search results (`solar installers`). If missing, the title without "Kit" |
 | `status` | `"coming_soon"` or `"live"`. If missing, the section default in `templates-config.js` |
 | `isFree` | `true` for the free kit. It needs no price; give it a `freeUrl` (a $0 Gumroad / Lemon Squeezy product) or leave that empty to collect emails instead |
 | `price` | A number in the currency set in `templates-config.js` (INR now, so `999` shows as ₹999). Only shown when live |

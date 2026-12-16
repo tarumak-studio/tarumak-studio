@@ -1,10 +1,10 @@
 {
   "title": "Real Estate Kit",
   "niche": "real estate agents",
-  "status": "coming_soon",
+  "status": "live",
   "isFree": false,
-  "price": null,
-  "checkoutUrl": "",
+  "price": 799,
+  "checkoutUrl": "https://tarumakstudio.gumroad.com/l/real-estate-kit",
   "shortDesc": "Open house, just sold, home value and home buyer posts for agents.",
   "longDesc": "Posts for buyers, sellers and people still deciding. Add your logo, brokerage name, license number and QR code, and change any photo or offer before you post.",
   "includes": [

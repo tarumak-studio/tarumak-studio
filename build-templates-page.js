@@ -204,7 +204,7 @@ function buildListing() {
         ${cards}
       </div>
     </section>
-    ${!sectionSoon && (visible.some(k => k.status !== 'live') || (bundle && bundle.status !== 'live')) ? waitlistForm({ id: 'wl', heading: 'Get notified about new kits', lead: 'We\u2019ll email you when the next kits and the bundle are ready.' }) : ''}`;
+    ${!sectionSoon ? waitlistForm({ id: 'wl', heading: 'Get notified about new kits', lead: bundle && bundle.status !== 'live' ? 'We\u2019ll email you when the next kits and the bundle are ready.' : 'We\u2019ll email you when the next kit is ready.' }) : ''}`;
   return page({ url, title, desc, ogImage: og, schema, body });
 }
 

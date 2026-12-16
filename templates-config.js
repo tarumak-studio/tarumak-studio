@@ -40,9 +40,9 @@ module.exports = {
      set, and at least one paid kit is live (the build fails otherwise). */
   bundle: {
     title: 'All-access bundle',
-    status: 'coming_soon',
-    price: null,              /* e.g. 999 */
-    checkoutUrl: '',          /* Gumroad / Lemon Squeezy product URL */
+    status: 'live',
+    price: 1299,
+    checkoutUrl: 'https://tarumakstudio.gumroad.com/l/all-access-bundle',
     shortDesc: 'Every niche kit in one purchase, including kits added later.'
   },
 

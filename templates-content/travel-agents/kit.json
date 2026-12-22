@@ -1,0 +1,39 @@
+{
+  "title": "Travel Agent Kit",
+  "niche": "travel agents",
+  "status": "coming_soon",
+  "isFree": false,
+  "price": null,
+  "checkoutUrl": "",
+  "shortDesc": "Free consultation, getaway offer and trip planning posts for travel agents.",
+  "longDesc": "Posts for people who want a trip but have no time to plan it. Add your logo, contact details and QR code, and change any photo, destination or offer before you post.",
+  "includes": [
+    "Editable Canva templates",
+    "Every design in two sizes: tall (1080 × 1350) and square (1080 × 1080)",
+    "Placeholder logo, contact details and QR code to swap for your own",
+    "Change colours, fonts, text and photos in Canva"
+  ],
+  "faqs": [
+    {
+      "q": "Does the QR code in the designs work?",
+      "a": "No, it is a placeholder. Make a QR code for your own page and swap it in before you post."
+    },
+    {
+      "q": "Are the people and places in the photos real?",
+      "a": "No, they are AI-made sample pictures. Replace them with your own photos, or photos you have the right to use, before you post."
+    },
+    {
+      "q": "Do I have to offer the getaways and dining certificates shown?",
+      "a": "No, they are sample offers. Change them to offers you really provide, and keep the line about terms and conditions."
+    }
+  ],
+  "demoVideo": "",
+  "alt": {
+    "01-too-many-choices.webp": "Travel agent template: Too many choices, with a free travel consultation and a dining certificate offer",
+    "02-no-time-to-plan.webp": "Travel agent template: You don't have time to plan all this, with a free travel consultation offer",
+    "03-someday-starts-today.webp": "Travel agent template: Someday starts today, with a resort stay offer in Puerto Plata",
+    "04-that-trip.webp": "Travel agent template: That trip you keep talking about, with a 3-night getaway offer",
+    "05-need-a-break.webp": "Travel agent template: Need a break, with a 5-night Mexico resort stay offer",
+    "06-escape-the-ordinary.webp": "Travel agent template: Escape the ordinary, with a vacation offer in Punta Cana"
+  }
+}

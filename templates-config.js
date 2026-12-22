@@ -32,7 +32,7 @@ module.exports = {
     endpoint: 'https://api.web3forms.com/submit',
     accessKey: '4185a8d9-0033-4e86-8c04-6b9faa283c61',
     fallbackEmail: ['makenster', 'gmail.com'].join('@'),
-    businessTypes: ['Café / restaurant', 'Salon / spa', 'Gym / fitness', 'Real estate', 'Hotel / hospitality', 'Bakery', 'Retail / boutique', 'Clinic / dental', 'Coaching / education', 'Solar / energy', 'Other']
+    businessTypes: ['Café / restaurant', 'Salon / spa', 'Gym / fitness', 'Real estate', 'Hotel / hospitality', 'Bakery', 'Retail / boutique', 'Clinic / dental', 'Coaching / education', 'Solar / energy', 'Travel agency', 'Other']
   },
 
   /* All-access bundle: every live paid kit. Its template count is computed.

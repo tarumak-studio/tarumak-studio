@@ -130,7 +130,9 @@ function loadTemplates(opts) {
       else if (size.w !== TARGET_WIDTH) warn(`${slug}/previews/${f}: ${size.w}px wide, previews should be ${TARGET_WIDTH}px wide`);
       previews.push({
         file: f,
-        url: '/' + CONTENT_DIR + '/' + slug + '/previews/' + encodeURIComponent(f),
+        /* ?v= is a hash of the file, so a replaced preview gets a new URL and no
+         * browser or Cloudflare cache keeps showing the old picture. */
+        url: '/' + CONTENT_DIR + '/' + slug + '/previews/' + encodeURIComponent(f) + '?v=' + require('crypto').createHash('sha1').update(buf).digest('hex').slice(0, 8),
         w: size ? size.w : 1080, h: size ? size.h : 1350,
         bytes: buf.length,
         alt: str(altMap[f], '') || altFromName(f)

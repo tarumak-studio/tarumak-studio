@@ -1,10 +1,10 @@
 {
   "title": "Travel Agent Kit",
   "niche": "travel agents",
-  "status": "coming_soon",
+  "status": "live",
   "isFree": false,
-  "price": null,
-  "checkoutUrl": "",
+  "price": 799,
+  "checkoutUrl": "https://tarumakstudio.gumroad.com/l/travel-agent-kit",
   "shortDesc": "Free consultation, getaway offer and trip planning posts for travel agents.",
   "longDesc": "Posts for people who want a trip but have no time to plan it. Add your logo, contact details and QR code, and change any photo, destination or offer before you post.",
   "includes": [

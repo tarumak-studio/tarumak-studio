@@ -12,7 +12,8 @@
  *   5. build-comparison-pages.js /compare and comparison pages
  *   6. build-404.js
  *   7. resync-chrome.js         header/footer onto hand-written pages
- *   8. build-asset-versions.js  ?v= hashes on every page
+ *   8. build-page-dates.js     true change dates in sitemaps and pages
+ *   9. build-asset-versions.js  ?v= hashes on every page
  * Used by the GitHub Action in .github/workflows/templates-build.yml too.
  */
 'use strict';
@@ -20,7 +21,7 @@ const { execFileSync } = require('child_process');
 const steps = [
   'build-templates-page.js', 'build-tool-pages.js', 'build-tools-page.js',
   'build-category-pages.js', 'build-comparison-pages.js', 'build-404.js',
-  'resync-chrome.js', 'build-asset-versions.js'
+  'resync-chrome.js', 'build-page-dates.js', 'build-asset-versions.js'
 ];
 for (const s of steps) {
   process.stdout.write('\n> node ' + s + '\n');

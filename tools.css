@@ -1027,3 +1027,36 @@ html.inv-printing .inv-print{display:block!important}
 html.inv-printing .inv-page{width:210mm;height:297mm;box-shadow:none;border-radius:0;break-after:page;page-break-after:always}
 html.inv-printing .inv-page:last-child{break-after:auto;page-break-after:auto}
 }
+
+/* ── Exam Photo and Signature Resizer ── */
+.exr-top{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:start}
+.exr-items button{min-height:42px}
+.exr-custom{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.exr-custom[hidden]{display:none}
+.exr-custom label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--text-dim)}.exr-custom input{width:100%;height:42px}
+.exr-spec{margin:16px 0;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);font-size:13.5px;line-height:1.55;color:var(--text-dim)}
+.exr-spec dl{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0}.exr-spec dt{font-size:12.5px}.exr-spec dd{margin:0;color:var(--text);font-weight:600;font-size:14.5px}
+.exr-spec dl+p,.exr-spec p+p{margin-top:8px}.exr-src{font-size:12.5px}
+.exr-work{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}.exr-work[hidden]{display:none}
+.exr-edit{min-width:0;display:flex;flex-direction:column;gap:12px}
+.exr-stage{position:relative;margin:0 auto;max-width:100%;background:#fff;border-radius:6px;overflow:hidden;cursor:grab;touch-action:none;outline:2px solid var(--p1);outline-offset:2px}
+.exr-stage:active{cursor:grabbing}.exr-stage:focus-visible{outline-width:4px}
+.exr-stage canvas{display:block;width:100%;height:100%}
+.exr-face{position:absolute;left:17%;right:17%;top:9%;bottom:19%;border:2px dashed rgba(34,211,238,.75);border-radius:50%;pointer-events:none}.exr-face[hidden]{display:none}
+.exr-hint{font-size:13px;color:var(--text-dim);line-height:1.5;margin:0}.exr-hint a{color:var(--p1);text-decoration:underline}
+.exr-edit>.exr-hint{text-align:center}
+.exr-btns{display:flex;gap:10px;flex-wrap:wrap}
+.exr #exrCleanL[hidden]{display:none}
+.exr-out{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface-2)}
+.exr-prev{display:grid;place-items:center;min-height:90px;padding:12px;border-radius:12px;background:repeating-conic-gradient(rgba(128,128,128,.22) 0 25%,transparent 0 50%) 0 0/18px 18px}
+.exr-prev img{max-width:100%;height:auto;max-height:260px;width:auto;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.exr-checks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13.5px}
+.exr-checks li{display:flex;gap:9px;line-height:1.45}.exr-checks span{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+.exr-checks .ok span{background:rgba(52,211,153,.18);color:var(--ok)}.exr-checks .no span{background:rgba(251,191,36,.2);color:var(--text)}
+.exr-tw{overflow-x:auto;margin:14px 0;border:1px solid var(--border);border-radius:14px}
+.exr-table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}
+.exr-table th,.exr-table td{padding:10px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--border);color:var(--text-dim)}
+.exr-table thead th{border-top:0;color:var(--text);background:var(--surface-2)}.exr-table tbody th{color:var(--text);font-weight:600}
+.exr-nw{white-space:nowrap}
+.exr-srcs{padding-left:18px;font-size:14px;line-height:1.7;color:var(--text-dim)}
+@media (max-width:860px){.exr-work{grid-template-columns:1fr}}
+@media (max-width:600px){.exr-table{min-width:0;font-size:13px}.exr-table th,.exr-table td{padding:9px 7px}.exr-top{grid-template-columns:1fr}.exr-custom{grid-template-columns:1fr 1fr}.exr-items button{flex:1 1 auto}.exr-btns .btn{flex:1 1 40%;padding-left:10px;padding-right:10px}}

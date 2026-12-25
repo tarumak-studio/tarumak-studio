@@ -41,6 +41,8 @@ const PATH_REDIRECTS = {
   '/tools/sign-pdf/': '/sign-pdf',
   '/tools/image-converter': '/image-converter',
   '/tools/image-converter/': '/image-converter',
+  '/tools/exam-photo-signature-resizer': '/exam-photo-signature-resizer',
+  '/tools/exam-photo-signature-resizer/': '/exam-photo-signature-resizer',
   '/tools/compress-image-to-exact-kb': '/compress-image-to-exact-kb',
   '/tools/compress-image-to-exact-kb/': '/compress-image-to-exact-kb',
   /* Articles merged into a fuller one (November 2026) */

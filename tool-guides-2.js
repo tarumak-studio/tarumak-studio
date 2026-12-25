@@ -275,6 +275,38 @@ module.exports = {
       ['Is my data uploaded?', 'No. Files and pasted data are processed in your browser and never leave your device. Only the Excel reader library is downloaded from a public CDN when an Excel file is involved.']
     ]
   },
+  'exam-photo-signature-resizer': {
+    lead: 'Choose your exam, add your photo or signature, and download a JPG with the right pixels and KB. Sizes for IBPS, SSC CGL, UPSC, NEET UG, JEE Main, CUET UG and UGC-NET come from the official notices. Your images never leave your device.',
+    howTo: [
+      ['Choose your exam', 'You see the KB range, the official size and the document it comes from. For any other form, choose the last option and type in its numbers.'],
+      ['Choose photo or signature', 'IBPS also has the left thumb impression and the handwritten declaration, and NEET has finger and thumb impressions.'],
+      ['Add the image', 'Take a picture with your phone or drop in a scan. A signature is cropped and its paper turned white automatically.'],
+      ['Adjust the crop', 'Drag to move, pinch or scroll to zoom, and rotate or straighten if it is tilted.'],
+      ['Download the JPG', 'The checks show the format, the pixels and the exact KB before you download.']
+    ],
+    table: {
+      title: 'Photo and signature size for each exam',
+      intro: 'These figures were read in the official documents in December 2026. Exam bodies change them, so compare them with the notice for your own exam before you upload.'
+    },
+    sections: [
+      ['How to photograph your signature', 'Sign with a black pen on plain white paper, without lines. Lay the paper flat in daylight, hold the phone straight above it and fill most of the picture with the signature. Do not use a flash, because it leaves a bright spot. For IBPS, do not sign in capital letters.'],
+      ['The UPSC triple signature', 'UPSC asks for three signatures in one image, one below the other, with a gap between them. Write all three on one sheet and take one picture. Files that do not meet the size rules are rejected, according to the UPSC instructions.'],
+      ['Why a file can also be too small', 'Most forms have a smallest size as well as a largest one. A 140 × 60 pixel signature is naturally only a few KB, below the 10 KB that IBPS asks for. When that happens, the tool adds harmless filler data that image programs ignore. The picture itself does not change.'],
+      ['Photo background', 'Most exams ask for a white or light background. This tool does not change the background of your photo. If yours is not plain, make it white in the Passport Photo Maker, save it, and add that file here.'],
+      ['Another form or exam', 'Choose “Other form” and enter the width, height and KB limits from the instructions. If your form only gives a limit in KB, Compress Image to Exact KB does that without cropping.']
+    ],
+    faq: [
+      ['What is the photo and signature size for IBPS?', 'The IBPS notifications ask for a photo of 200 × 230 pixels between 20 and 50 KB, and a signature of 140 × 60 pixels between 10 and 20 KB. The left thumb impression is 240 × 240 pixels, 20 to 50 KB, and the handwritten declaration 800 × 400 pixels, 50 to 100 KB.'],
+      ['What is the signature size for SSC CGL 2026?', 'A JPG between 10 and 20 KB, about 6.0 cm wide and 2.0 cm high. One annexure of the same notice says 4.0 × 2.0 cm. SSC gives no size in pixels.'],
+      ['Do I upload a photo for SSC CGL?', 'No. According to the 2026 notice, the application takes your photo with the camera while you fill in the form. A picture of an existing photo is rejected.'],
+      ['What is the photo and signature size for UPSC?', 'The UPSC upload instructions ask for a JPG photo between 20 and 200 KB, and a JPG with three signatures between 20 and 100 KB and 350 to 500 pixels. The FAQ on the UPSC site mentions up to 300 KB; this tool stays inside the stricter limit.'],
+      ['What is the photo and signature size for NEET UG?', 'The NEET (UG) 2026 bulletin asks for a JPG photo between 10 and 200 KB and a JPG signature between 10 and 100 KB. It gives no size in pixels.'],
+      ['How do I resize a signature to 20 KB?', 'Choose your exam, or “Other form” with 20 KB as the largest size, and add a picture of your signature. The tool finds the best quality that stays below 20 KB and shows the result.'],
+      ['Will my photo or signature be accepted?', 'The tool gets the format, pixels and KB right. No website can promise acceptance: the exam body also checks that the photo is recent and clear and that the signature is readable and matches yours.'],
+      ['Is my photo or signature uploaded?', 'No. Everything happens in your browser. Nothing is stored, and closing the page clears it.'],
+      ['Does it work on a phone?', 'Yes. You can take the picture with the camera, move it with one finger and pinch to zoom.']
+    ]
+  },
   'passport-photo-maker': {
     lead: 'Make a passport, visa or ID photo at home. Choose the country, let the face guide size and centre your photo, switch to a plain background if you need one, and print a sheet of copies at the exact size. Your photo never leaves your device.',
     howTo: [

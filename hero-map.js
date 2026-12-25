@@ -32,6 +32,7 @@ const HERO_MAP = {
   'image-resizer':      { type: 'dimension', from: '4000 \u00d7 3000', to: '1200 \u00d7 900' },
   'image-cropper':      { type: 'crop' },
   'passport-photo-maker': { type: 'dimension', from: 'Any photo', to: '35 \u00d7 45 mm' },
+  'exam-photo-signature-resizer': { type: 'sizeReduction', from: '3.2 MB', to: '18 KB', saved: 'form ready' },
   'image-converter': { type: 'formatConvert', from: 'HEIC', to: 'JPG' },
   'jpg-to-png':         { type: 'formatConvert', from: 'JPG', to: 'PNG' },
   'png-to-jpg':         { type: 'formatConvert', from: 'PNG', to: 'JPG', note: 'smaller' },

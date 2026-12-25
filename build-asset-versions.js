@@ -39,6 +39,7 @@ const ENGINES = [
   ['image-tools.js', 'EN_ENGINE_V', 'enhancer-engine.js'],
   ['image-tools.js', 'OR_ENGINE_V', 'objectremover-engine.js'],
   ['image-tools.js', 'PPM_V', 'passport-engine.js'],
+  ['image-tools.js', 'EXR_V', 'examphoto-engine.js'],
   ['image-tools.js', 'ICR_V', 'cropper-engine.js'],
   ['image-tools.js', 'ICP_V', 'compressor-engine.js'],
   ['image-tools.js', 'IRS_V', 'resizer-engine.js'],

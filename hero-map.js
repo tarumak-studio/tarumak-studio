@@ -90,7 +90,7 @@ const HERO_MAP = {
   'markdown-to-html':   { type: 'formatConvert', from: 'MD', to: 'HTML' },
   'json-csv-excel-converter': { type: 'formatConvert', from: 'JSON', to: 'XLSX' },
 
-  /* ─────────────────────── Marketing Designer (8) ────────────────────── */
+  /* ─────────────────────── Marketing Tools (8) ────────────────────── */
   'social-image-resizer': { type: 'dimension', from: '1080\u00d71080', to: '1080\u00d71920', note: '8+ platforms' },
   'color-palette-gen':    { type: 'palette' },
   'ad-copy-gen':          { type: 'textGen' },

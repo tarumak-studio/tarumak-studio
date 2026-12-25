@@ -69,7 +69,7 @@
 - [Markdown to HTML Converter](https://tarumakstudio.com/markdown-to-html): Convert Markdown to clean HTML with live preview.
 - [GIF Compressor](https://tarumakstudio.com/gif-compressor): Compress animated GIFs online for free. Reduce file size while preserving animation — browser-based, privacy-first, no uploads.
 
-## Marketing Designer Tools
+## Marketing Tools
 
 - [Social Media Image Resizer](https://tarumakstudio.com/social-image-resizer): Resize images for Instagram, Facebook, Twitter, LinkedIn, YouTube and 8 more platforms. Exact pixel dimensions, drag-to-crop.
 - [Color Palette Generator](https://tarumakstudio.com/color-palette-gen): Extract a color palette from any image or generate harmonious color schemes (complementary, triadic, analogous) from a base color.
@@ -117,7 +117,7 @@
 - [How to Convert PDF to JPG Online — Free, Fast and Private](https://tarumakstudio.com/article-pdf-to-jpg-convert): Save PDF pages as JPG images. What resolution you get, when PNG or text extraction is the better choice, and how to prepare pages for slides, posts and print.
 - [How to Convert JPG to PDF Online — Free and Instant](https://tarumakstudio.com/article-convert-jpg-to-pdf): Turn one or many JPG photos into a PDF. Which page size to choose, how to keep the file small enough for e-mail, and how to make phone scans look tidy.
 
-### Marketing Designer
+### Marketing Tools
 
 - [Social Media Image Sizes 2026 — Complete Cheatsheet](https://tarumakstudio.com/article-social-media-image-sizes-2026): Image sizes for Instagram, Facebook, X, LinkedIn, YouTube, Pinterest and WhatsApp in one table, with safe areas, file formats and a way to design once.
 - [UTM Links Explained: How to Build and Track Campaign URLs](https://tarumakstudio.com/article-utm-link-builder-guide): What each UTM parameter means, a naming scheme your whole team can follow, the mistakes that spoil your data, and where to find the results in GA4.

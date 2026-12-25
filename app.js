@@ -48,13 +48,13 @@ function buildArticlePage(slug){
     +(prev?'<a href="/article-'+prev+'.html" style="flex:1;padding:14px;border:1px solid var(--border);border-radius:12px;font-size:13px;font-weight:500;color:var(--text);text-decoration:none">\u2190 '+ARTICLES[prev].title.substring(0,40)+'...</a>':'')
     +(next?'<a href="/article-'+next+'.html" style="flex:1;padding:14px;border:1px solid var(--border);border-radius:12px;font-size:13px;font-weight:500;color:var(--text);text-decoration:none;text-align:right">'+ARTICLES[next].title.substring(0,40)+'... \u2192</a>':'')
     +'</div>'
-    +buildAffBanners((a.cat==='PDF Tools'?'pdf':a.cat==='Marketing Designer'?'marketing':'image'))
+    +buildAffBanners((a.cat==='PDF Tools'?'pdf':a.cat==='Marketing Tools'?'marketing':'image'))
     +'</div></div>';
 }
 
 
 /* Category → landing page URL map */
-var CAT_SLUGS={'Image Tools':'/image-tools','PDF Tools':'/pdf-tools','Developer Tools':'/developer-tools','Marketing Designer':'/marketing-tools','Converter Tools':'/converter-tools'};
+var CAT_SLUGS={'Image Tools':'/image-tools','PDF Tools':'/pdf-tools','Developer Tools':'/developer-tools','Marketing Tools':'/marketing-tools','Converter Tools':'/converter-tools'};
 
 function openBlog(slug){
   homeEl.hidden=true;toolEl.hidden=false;mm.classList.remove('open');

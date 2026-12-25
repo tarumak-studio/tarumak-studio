@@ -26,8 +26,8 @@
  *   - Wording is IDENTICAL within a tier (users learn it, then trust it)
  *     and DIFFERENT across tiers (repetition reads as insistence).
  *   - No absolute "no tracking" claim anywhere: the site's own homepage
- *     copy correctly says traffic analytics exist ("cookieless-by-default
- *     analytics measure traffic — never the content of what you
+ *     copy correctly says traffic analytics exist ("Google Analytics, which
+ *     uses cookies, measures traffic — never the content of what you
  *     process"). Trust claims here are scoped to what is provably true:
  *     FILES never leave the device. A trust framework caught overclaiming
  *     once is worthless forever.

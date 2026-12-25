@@ -636,6 +636,15 @@ function renderGuide(meta, guide) {
       ${guide.sections.map(([h, p]) => `<h3>${esc(h)}</h3><p>${linkTools(esc(p), meta.slug)}</p>`).join('')}
     </section>`;
 }
+/* A table of measured or worked-out figures for one tool (guide.data) */
+function renderDataTable(t, meta) {
+  return `<section class="tp-sec tp-guide-text" aria-labelledby="tp-dt">
+      <h2 id="tp-dt">${esc(t.title)}</h2>
+      <p>${esc(t.intro)}</p>
+      <div class="exr-tw" tabindex="0" role="region" aria-labelledby="tp-dt"><table class="exr-table"><thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => '<tr>' + r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('') + '</tr>').join('')}</tbody></table></div>
+      ${t.note ? `<p>${linkTools(esc(t.note), meta.slug)}</p>` : ''}
+    </section>`;
+}
 /* The size table on the exam photo page: printed from the same data the
    tool uses, so the page and the tool cannot disagree. */
 function renderExamTable(t) {
@@ -921,7 +930,7 @@ function buildPage(t) {
      (the actual guide objects), so it's substituted here rather than
      inside renderSection — this is also what makes variant C (which
      never lists 'guides') correctly show no guides section at all. */
-  const middleHTML = guide ? renderHowTo(meta) + (guide.table ? renderExamTable(guide.table) : '') + renderGuide(meta, guide) : composition.map(k => k === 'guides' ? guidesHTML : renderSection(k, meta)).filter(Boolean).join('\n\n    ');
+  const middleHTML = guide ? renderHowTo(meta) + (guide.table ? renderExamTable(guide.table) : '') + (guide.data ? renderDataTable(guide.data, meta) : '') + renderGuide(meta, guide) : composition.map(k => k === 'guides' ? guidesHTML : renderSection(k, meta)).filter(Boolean).join('\n\n    ');
 
   const relatedHTML = related.length ? `<section class="tp-sec" aria-labelledby="tp-rel">
       <h2 id="tp-rel">Related tools</h2>

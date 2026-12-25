@@ -323,14 +323,45 @@ module.exports = {
       ['Is it safe to publish by accident?', 'It does no harm, but visitors and search engines see it as unfinished content.']
     ]
   },
+  'pdf-to-excel': {
+    lead: "Turn the tables in a PDF into an Excel or CSV file you can edit. The tool reads where each piece of text stands on the page and rebuilds rows and columns from that.",
+    data: {"title": "Which tables convert well?", "intro": "We made test PDFs with different tables and compared the result with the original, cell by cell. These are the limits we found.", "head": ["Table in the PDF", "What happens", "What to do"], "rows": [["Text and numbers with the same start in every row", "Each column stays in one column", "Nothing"], ["Numbers lined up on the right, under a heading", "The heading and the numbers can land in two neighbouring columns", "Move the heading or the numbers over by one column"], ["Numbers of different lengths, such as 2 and 10", "A longer number can land one column to the left", "Check that column before you add it up"], ["A list of 8 rows or more", "In Smart Auto, the first column can be placed above the others instead of beside them", "Choose Editable Spreadsheet, which keeps the rows together"], ["A long description that wraps onto several lines", "In Editable Spreadsheet each line becomes its own row. Smart Auto can put the whole table into one cell", "Choose Editable Spreadsheet and join the lines by hand"], ["Lines around the cells, or none", "No difference: only the position of the text counts", "Nothing"]], "note": "Always compare a total or two with the PDF before you rely on the figures."},
+    howTo: [
+      ["Add your PDF", "Up to 60 MB and 60 pages. For a longer file, take out the pages you need with the PDF Splitter."],
+      ["Choose the reconstruction", "Smart Auto looks at each page. For a page that is one long list, choose Editable Spreadsheet."],
+      ["Choose the output", "Excel with formatting, Excel with data only, or CSV."],
+      ["Convert and read the report", "It shows what kind of page was found, how sure the tool is, and how many tables it made."],
+      ["Compare with the PDF", "Look at the column headings first, then check one total."]
+    ],
+    sections: [
+      ["Why PDF tables are difficult", "A PDF does not contain a table. It contains words and their positions, and perhaps some lines drawn around them. Every converter has to work out from the gaps which words belong together, and none is right every time."],
+      ["Two minutes of checking", "Add up one column in Excel and compare it with the total in the PDF. If they differ, a number has probably landed in the next column. Then look for empty cells in the middle of a row, which show the place."],
+      ["When the columns are off", "Try Editable Spreadsheet first. If the words of one row are spread over two rows, set Table detection to Loose. If two rows run together, set it to Tight. A small shift is often quicker to correct in Excel: select the cells and drag them to the right column."],
+      ["Is the original available?", "If a bank, a shop or a colleague sent you the PDF, ask for a CSV or Excel file. Most online banks can export one, and it is always more reliable than any conversion."],
+      ["Only the words?", "PDF to Text Converter is faster if you do not need the columns, and PDF to Word Converter keeps the look of a report."]
+    ],
+    faq: [
+      ["How does it find the columns?", "It reads the position of each piece of text, puts text at the same height into one row, and text that starts at the same place into one column. Lines drawn around the cells are not used."],
+      ["Why are some numbers in the wrong column?", "Numbers lined up on the right start at different places when they have different lengths, so 2 and 10 may be read as two columns. Check number columns and move the cells if needed."],
+      ["Does it work on scanned PDFs?", "Yes. Pages without text are read with OCR on your device, and the table is built from the words it finds. The result depends on the scan, so check it carefully."],
+      ["Are dates converted?", "They stay as text. 03/04/2026 can mean 3 April or 4 March, and a wrong guess would change your data without telling you."],
+      ["Can it open a PDF with a password?", "Yes, if you know it. The tool asks for the password and uses it only in your browser."],
+      ["Can several tables on one page be kept apart?", "Editable Spreadsheet separates tables when there is a clear empty space between them."],
+      ["Does it keep bold text and borders?", "With Excel, Preserve formatting, bold and italic text are copied and light borders are added. Pictures and logos are left out."],
+      ["Which formats can I save?", "Excel (.xlsx) with formatting, Excel with data only, and CSV."]
+    ]
+  },
   'pdf-to-text': {
     lead: 'Pull the words out of a PDF into a plain text box, ready to copy or save as a .txt file. Useful for quoting, translating, searching or feeding text into another program.',
+    data: {"title": "What different layouts turn into", "intro": "We made small test PDFs and ran them through this tool. This is what came out.", "head": ["In the PDF", "In the text box"], "rows": [["An address on three lines", "One line: Green Street Library 14 Green Street Leeds"], ["A bulleted list", "The words of every item, without the bullets and without line breaks"], ["Bold words in a sentence", "The plain words, sometimes with an extra space beside them"], ["A table with four columns", "Item Qty Price Total Desk lamp 2 24.50 49.00, and so on, all in one line"], ["An empty table cell", "Nothing marks the gap, so you cannot tell which column a number came from"], ["Two columns of text", "The left column first, then the right one, in our test"], ["A header and page number", "Both appear, after the text of the page"]], "note": "Good for quoting, searching, translating and counting words. For tables use PDF to Excel, and to keep headings and paragraphs use PDF to Word Converter."},
     howTo: [
       ['Drop a PDF', 'Extraction starts by itself.'],
       ['Check the result', 'The text appears in a box where you can correct it.'],
       ['Copy or download', 'Copy everything or save extracted-text.txt.']
     ],
     sections: [
+      ["Putting the line breaks back", "Paste the text into Word or Google Docs and work from the PDF beside it. Headings and list items are easy to find, because each one starts with a capital letter in the middle of a line. For more than a page or two, converting with PDF to Word is quicker."],
+      ["Before you paste it into a translator or an AI tool", "Take out the page headers and page numbers first. They end up in the middle of sentences that run over two pages, and the translation stumbles over them."],
       ['Scanned or digital?', 'Try selecting a word in your PDF viewer. If that works, the file contains text and this tool can read it. If the whole page is selected as a picture, it is a scan and the tool will tell you that no text was found; use OCR Image to Text on the page images instead.'],
       ['How the layout changes', 'All text of one page is joined into one block, with a blank line between pages. Line breaks, columns, bold type and tables are not reproduced. In documents with several columns, the order follows how the text is stored in the file, which is usually but not always how you would read it.'],
       ['Need the table, not the words?', 'PDF to Excel rebuilds rows and columns. For figures it is almost always the better choice.'],

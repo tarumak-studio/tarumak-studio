@@ -2,7 +2,7 @@
    TOOLS array, categories, icons, INIT/FEAT/FAQ registries.
    INIT is populated by tool files loaded after this. */
 
-const CAT={image:'Image Tools',pdf:'PDF Tools',converter:'Converter Tools',marketing:'Marketing Designer',developer:'Developer & SEO'};
+const CAT={image:'Image Tools',pdf:'PDF Tools',converter:'Converter Tools',marketing:'Marketing Tools',developer:'Developer & SEO'};
 
   /* ──────────────────────────────────────────────────
      CAT_META — category metadata for the new homepage

@@ -1574,7 +1574,10 @@ h1.headline .hw[data-word="marketers"]::before{animation-delay:1.9s}
   .hero-search-primary .hs-box { padding: 18px 18px; min-height: 58px; }
   .hero-search-primary .hs-icon { width: 21px; height: 21px; }
   .hero-search-primary input { font-size: 16px; } /* 16px minimum prevents iOS auto-zoom on focus */
-  .hero-search-primary .hero-search-primary .hs-kbd { display: none; } /* no physical keyboard shortcut relevance on touch */
+}
+/* The keyboard shortcut means nothing on phones and touch screens. */
+@media (max-width: 720px), (hover: none) and (pointer: coarse) {
+  .hero-search-primary .hs-kbd, .nav .s-kbd { display: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -1967,6 +1970,14 @@ h1.headline .hw[data-word="marketers"]::before{animation-delay:1.9s}
    without scrolling past a large illustration first. The graphic
    itself is kept (not removed) and shrunk further for phones.
    ═══════════════════════════════════════════════════════════ */
+/* tools.css stacks the hero into one column from 980px down, so the order
+   applies from there too. Never put a .stage rule in tools.css: it loads
+   after this file and would win. */
+@media (max-width: 980px) {
+  .hero-copy { order: 1; }
+  .hero-search-row { order: 2; }
+  .stage { order: 3; height: 300px; }
+}
 @media (max-width: 720px) {
   .hero-grid { grid-template-columns: 1fr; gap: 4px; }
   .hero-copy { order: 1; }

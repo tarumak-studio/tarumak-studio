@@ -2983,6 +2983,17 @@ INIT['compress-image-to-exact-kb']=function(panel){
   ['dragover','drop'].forEach(function(ev){u.results.addEventListener(ev,function(e){e.preventDefault();if(ev==='drop')pick(e.dataTransfer.files);});});
 };
 
+/* ---------- Exam Photo and Signature Resizer -------------------------------
+   Sizes and code live in examphoto-engine.js, fetched only on this page. */
+var EXR_V='831bd001e5';
+INIT['exam-photo-signature-resizer']=function(panel){
+  panel.innerHTML='<div class="status show">Loading the tool\u2026</div>';
+  _loadScript('/examphoto-engine.js?v='+EXR_V,'TarumakExamPhoto').then(function(fn){
+    if(!fn)throw new Error('missing');
+    fn(panel,{download:download,dropzone:dropzone,UP:UP});
+  }).catch(function(){panel.innerHTML='<div class="status show err">The tool could not be loaded. Check your connection and reload the page.</div>';});
+};
+
 /* ---------- Passport / ID Photo Maker -------------------------------------
    The editor, face guide, background replacement, sheet and PDF writer live
    in passport-engine.js, fetched only on this page. */

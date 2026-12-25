@@ -206,7 +206,7 @@ const WORKFLOW_NEXT = {
   'ai-image-upscaler': ['ai-object-remover', 'ai-photo-enhancer', 'background-remover', 'image-compressor', 'image-resizer'],
   'ai-photo-enhancer': ['ai-object-remover', 'ai-image-upscaler', 'image-compressor', 'background-remover'],
   'ai-object-remover': ['ai-photo-enhancer', 'ai-image-upscaler', 'background-remover', 'image-compressor', 'watermark-image'],
-  'compress-image-to-exact-kb': ['image-compressor', 'image-resizer', 'image-cropper', 'png-to-webp', 'exif-remover', 'pdf-compressor'],
+  'compress-image-to-exact-kb': ['image-compressor', 'exam-photo-signature-resizer', 'image-resizer', 'image-cropper', 'png-to-webp', 'exif-remover', 'pdf-compressor'],
   'image-converter': ['image-compressor', 'compress-image-to-exact-kb', 'heic-to-jpg', 'image-resizer', 'png-to-svg', 'image-to-pdf'],
   'image-compressor': ['background-remover', 'image-resizer', 'png-to-webp', 'social-image-resizer'],
   'ocr-image-to-text': ['pdf-to-text', 'text-diff', 'word-counter', 'markdown-to-html'],
@@ -215,7 +215,8 @@ const WORKFLOW_NEXT = {
   'add-page-numbers-watermark-pdf': ['pdf-merger', 'sign-pdf', 'pdf-password-protect', 'pdf-compressor', 'watermark-image', 'pdf-organizer'],
   'sign-pdf': ['pdf-merger', 'pdf-password-protect', 'pdf-compressor', 'jpg-to-pdf', 'scan-to-pdf', 'pdf-organizer'],
   'pdf-merger': ['pdf-compressor', 'pdf-splitter', 'pdf-page-rotator', 'pdf-to-excel', 'pdf-organizer'],
-  'passport-photo-maker': ['background-remover', 'image-cropper', 'compress-image-to-exact-kb', 'image-resizer', 'ai-photo-enhancer', 'image-to-pdf'],
+  'exam-photo-signature-resizer': ['passport-photo-maker', 'compress-image-to-exact-kb', 'background-remover', 'image-cropper', 'image-to-pdf', 'heic-to-jpg'],
+  'passport-photo-maker': ['background-remover', 'exam-photo-signature-resizer', 'compress-image-to-exact-kb', 'image-resizer', 'ai-photo-enhancer', 'image-to-pdf'],
   'pdf-to-word': ['pdf-to-excel', 'pdf-to-text', 'word-to-pdf', 'ocr-image-to-text', 'pdf-compressor', 'pdf-merger'],
   'json-csv-excel-converter': ['json-formatter', 'pdf-to-excel', 'text-diff', 'markdown-to-html'],
   'pdf-to-excel': ['pdf-to-text', 'ocr-image-to-text', 'pdf-merger', 'pdf-compressor'],
@@ -554,6 +555,28 @@ const TOOL_META = {
     howTo: [],
     tips: [],
     ctaVerb: 'Convert another file'
+  },
+  'exam-photo-signature-resizer': {
+    seoTitle: 'Photo and Signature Resizer for Exam Forms (IBPS, SSC, NEET)',
+    h1: 'Photo and Signature Resizer for Exam Forms',
+    lead: 'Choose your exam, add your photo or signature, and download a JPG with the right pixels and KB. Sizes for IBPS, SSC CGL, UPSC, NEET UG, JEE Main, CUET UG and UGC-NET come from the official notices. Your images never leave your device.',
+    variant: 'A', accent: '#22d3ee',
+    benefits: [
+      ['gem', 'Sizes from official notices', 'Every preset was read in the exam body\u2019s own document, which is named next to the size.'],
+      ['zap', 'Pixels and KB together', 'The file gets the right width, height and a size between the smallest and largest KB allowed.'],
+      ['layers', 'Clean signatures', 'Shadows and yellow paper turn white, the ink gets darker, and the signature is cropped for you.'],
+      ['monitor', 'Nothing is uploaded', 'Your photo and signature are personal data. They are processed only on your device.']
+    ],
+    features: ['IBPS, SSC, UPSC, NEET, JEE, CUET and UGC-NET', 'Photo, signature, thumb impression and declaration', 'Automatic signature crop', 'White paper and darker ink', 'Move, zoom, rotate and straighten', 'Custom size for any other form'],
+    useCases: [
+      ['Bank exams', 'All four IBPS images: photo, signature, left thumb impression and handwritten declaration.'],
+      ['SSC applications', 'A signature between 10 and 20 KB in the wide shape the notice asks for.'],
+      ['Entrance tests', 'Photo and signature files for NEET UG, JEE Main, CUET UG and UGC-NET.'],
+      ['State and college forms', 'Any other form: type in the width, height and KB limits it gives.']
+    ],
+    howTo: [],
+    tips: [],
+    ctaVerb: 'Make another file'
   },
   'passport-photo-maker': {
     seoTitle: 'Free Passport Photo Maker Online – Create Passport & ID Photos',

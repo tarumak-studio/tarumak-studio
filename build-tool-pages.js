@@ -636,6 +636,20 @@ function renderGuide(meta, guide) {
       ${guide.sections.map(([h, p]) => `<h3>${esc(h)}</h3><p>${linkTools(esc(p), meta.slug)}</p>`).join('')}
     </section>`;
 }
+/* The size table on the exam photo page: printed from the same data the
+   tool uses, so the page and the tool cannot disagree. */
+function renderExamTable(t) {
+  const { EXAMS } = require('./examphoto-engine.js');
+  const rows = Object.entries(EXAMS).filter(([k]) => k !== 'custom').map(([, e]) => e.items.map((a, i) =>
+    `<tr>${i ? '' : `<th scope="rowgroup" rowspan="${e.items.length}">${esc(e.name)}</th>`}<td>${esc(a[1])}</td><td>${a[6].kb ? esc(a[6].kb) : `<span class="exr-nw">${a[4]}\u2013${a[5]} KB</span>`}</td><td>${esc(a[6].px || 'Not given')}</td></tr>`).join('')).map(r => `<tbody>${r}</tbody>`).join('');
+  const src = Object.entries(EXAMS).filter(([k]) => k !== 'custom').map(([, e]) => `<li><b>${esc(e.name)}:</b> ${esc(e.src)}</li>`).join('');
+  return `<section class="tp-sec tp-guide-text" aria-labelledby="tp-ex">
+      <h2 id="tp-ex">${esc(t.title)}</h2>
+      <p>${esc(t.intro)}</p>
+      <div class="exr-tw" tabindex="0" role="region" aria-labelledby="tp-ex"><table class="exr-table"><thead><tr><th scope="col">Exam</th><th scope="col">File</th><th scope="col">Size in KB (JPG)</th><th scope="col">Official dimensions</th></tr></thead>${rows}</table></div>
+      <h3>Where these sizes come from</h3><ul class="exr-srcs">${src}</ul>
+    </section>`;
+}
 function renderHowAIWorks(meta) {
   /* Distinct from renderHowTo: that section is about what YOU click.
      This one is about what the tool actually does after you click it —
@@ -907,7 +921,7 @@ function buildPage(t) {
      (the actual guide objects), so it's substituted here rather than
      inside renderSection — this is also what makes variant C (which
      never lists 'guides') correctly show no guides section at all. */
-  const middleHTML = guide ? renderHowTo(meta) + renderGuide(meta, guide) : composition.map(k => k === 'guides' ? guidesHTML : renderSection(k, meta)).filter(Boolean).join('\n\n    ');
+  const middleHTML = guide ? renderHowTo(meta) + (guide.table ? renderExamTable(guide.table) : '') + renderGuide(meta, guide) : composition.map(k => k === 'guides' ? guidesHTML : renderSection(k, meta)).filter(Boolean).join('\n\n    ');
 
   const relatedHTML = related.length ? `<section class="tp-sec" aria-labelledby="tp-rel">
       <h2 id="tp-rel">Related tools</h2>

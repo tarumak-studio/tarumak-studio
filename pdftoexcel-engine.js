@@ -6,7 +6,8 @@
  * pdfplumber and Camelot's "stream" mode: read each text run's actual (x,y)
  * position from the PDF's own content stream (or, for scanned pages, from
  * OCR word bounding boxes), cluster runs into rows by shared Y position and
- * into columns by shared X start position, then place each run into its
+ * into columns by the horizontal space they share (so left-aligned, centred
+ * and right-aligned columns all work), then place each run into its
  * (row, column) cell. It works well on clean, evenly-spaced tabular data —
  * invoices, exports from spreadsheets, bank statements, most real-world
  * "print to PDF" tables. It does NOT reconstruct tables via drawn ruling
@@ -70,7 +71,7 @@
     var auto = wordGap === 'auto';
     return rows.map(function (row) {
       var runs = [];
-      var rowGap = auto ? autoGapForRow(row) : wordGap;
+      var rowGap = gapForRow(row, auto ? autoGapForRow(row) : wordGap);
       row.items.forEach(function (it) {
         var last = runs[runs.length - 1];
         if (last && (it.x - (last.x + last.w)) <= rowGap) {
@@ -89,6 +90,16 @@
       });
       return { yAvg: row.yAvg, items: runs };
     });
+  }
+  /* A space is wider in larger text, so the gap grows with it. Words read
+     by OCR have no font size, and their boxes hug the letters, which makes
+     the spaces look wider still; there the height of the words is used. */
+  function gapForRow(row, gap) {
+    var ocr = row.items.filter(function (it) { return it.ocr; }).map(function (it) { return it.h; }).sort(function (a, b) { return a - b; });
+    if (ocr.length) return Math.max(gap, ocr[Math.floor(ocr.length / 2)] * 0.7);
+    var size = 10;
+    row.items.forEach(function (it) { if (it.fontSize) size = Math.max(size, it.fontSize); });
+    return Math.max(gap, Math.min(gap * size / 10, size * 0.4));
   }
   function autoGapForRow(row) {
     var maxSize = 10;
@@ -119,25 +130,146 @@
     return cols.map(function (c) { return c.xAvg; });
   }
 
+  /* ── Column layout: which stretches of the page's width are columns? ──
+     Clustering START positions only works for left-aligned text: in a
+     right-aligned column "2" and "10" start in different places, and so
+     does their heading. What the cells of any column do share, however
+     they are aligned, is horizontal space. So:
+       1. Take the rows with two or more cells (titles and paragraphs say
+          nothing about columns) and join all cells that overlap.
+       2. A cell reaching over several columns (a heading such as "2025"
+          above Q1 and Q2) glues them together. While a row still has two
+          cells inside one column, cut it where the most rows have a gap
+          and the fewest cells cross — if the gaps are at least as many.
+       3. A left-aligned heading above short right-aligned numbers may
+          not touch them at all. If a column holds only its heading, and
+          the neighbour has none, they belong together.
+     Returns [{lo, hi}], left to right. ── */
+  function layoutColumns(rows) {
+    var multi = rows.filter(function (r) { return r.items.length > 1; });
+    var src = multi.length ? multi : rows;
+    var runs = [];
+    src.forEach(function (r, ri) {
+      r.items.forEach(function (it) { runs.push({ lo: it.x, hi: it.x + Math.max(it.w, 1), row: ri }); });
+    });
+    function join(list) {
+      var out = [];
+      list.slice().sort(function (a, b) { return a.lo - b.lo; }).forEach(function (r) {
+        var last = out[out.length - 1];
+        if (last && r.lo < last.hi - 0.5) { last.hi = Math.max(last.hi, r.hi); last.runs.push(r); }
+        else out.push({ lo: r.lo, hi: r.hi, runs: [r] });
+      });
+      return out;
+    }
+    function cut(col) {
+      var byRow = {}, clash = false;
+      col.runs.forEach(function (r) {
+        if (byRow[r.row]) clash = true;
+        (byRow[r.row] = byRow[r.row] || []).push(r);
+      });
+      if (!clash) return [col];
+      var edges = [];
+      col.runs.forEach(function (r) { edges.push(r.lo, r.hi); });
+      edges.sort(function (a, b) { return a - b; });
+      var keys = Object.keys(byRow), best = null;
+      for (var i = 1; i < edges.length; i++) {
+        var width = edges[i] - edges[i - 1];
+        if (width < 0.2) continue;
+        var m = (edges[i] + edges[i - 1]) / 2, gaps = 0, crossed = 0;
+        keys.forEach(function (k) {
+          var left = false, right = false, over = false;
+          byRow[k].forEach(function (r) { if (r.hi <= m) left = true; else if (r.lo >= m) right = true; else over = true; });
+          if (over) crossed++; else if (left && right) gaps++;
+        });
+        if (!gaps || gaps < crossed) continue;
+        var score = gaps - 2 * crossed;
+        if (!best || score > best.score || (score === best.score && width > best.width)) best = { m: m, score: score, width: width };
+      }
+      if (!best) return [col];
+      var parts = join(col.runs.filter(function (r) { return r.hi <= best.m || r.lo >= best.m; }));
+      return Array.prototype.concat.apply([], parts.map(cut));
+    }
+    var cols = Array.prototype.concat.apply([], join(runs).map(cut));
+    cols.sort(function (a, b) { return a.lo - b.lo; });
+
+    function has(col, row) { return col.runs.some(function (r) { return r.row === row; }); }
+    function pair(a, b) { /* one is only a heading, the other has none */
+      return (a.runs.length === 1 && has(a, 0) && !has(b, 0)) || (b.runs.length === 1 && has(b, 0) && !has(a, 0));
+    }
+    /* Match as many headings as possible, then prefer the smaller gaps.
+       Taking them one by one can give "Price" to the quantities. */
+    if (multi.length > 2) {
+      var plan = [{ n: 0, d: 0, from: -1 }];
+      for (var c = 1; c <= cols.length; c++) {
+        plan[c] = { n: plan[c - 1].n, d: plan[c - 1].d, from: c - 1 };
+        if (c > 1 && pair(cols[c - 2], cols[c - 1])) {
+          var n = plan[c - 2].n + 1, d = plan[c - 2].d + cols[c - 1].lo - cols[c - 2].hi;
+          if (n > plan[c].n || (n === plan[c].n && d < plan[c].d)) plan[c] = { n: n, d: d, from: c - 2 };
+        }
+      }
+      for (var e = cols.length; e > 0; e = plan[e].from) {
+        if (e - plan[e].from === 2) cols.splice(e - 2, 2, { lo: cols[e - 2].lo, hi: cols[e - 1].hi, runs: cols[e - 2].runs.concat(cols[e - 1].runs) });
+      }
+    }
+    return cols.map(function (c) { return { lo: c.lo, hi: c.hi }; });
+  }
+
+  /* The column a cell belongs to: the one it shares most space with. A
+     cell that covers most of several columns goes into the first of them,
+     as a merged heading does in a spreadsheet. */
+  function columnFor(it, columns) {
+    var lo = it.x, hi = it.x + Math.max(it.w, 1), best = 0, bestOver = 0, near = Infinity, nearest = 0;
+    for (var c = 0; c < columns.length; c++) {
+      var over = Math.min(hi, columns[c].hi) - Math.max(lo, columns[c].lo);
+      if (over > 0) {
+        if (over >= (columns[c].hi - columns[c].lo) * 0.6 && over < (hi - lo) * 0.9) return c;
+        if (over > bestOver) { bestOver = over; best = c; }
+      } else if (-over < near) { near = -over; nearest = c; }
+    }
+    return bestOver ? best : nearest;
+  }
+
+  /* ── A cell whose text wraps onto several lines ───────────────────────
+     Its lines sit close together, and the other cells of that row have
+     only one line. Lines are joined into one row when a tight group has
+     exactly one line with the most cells, the rest hold no numbers, and
+     the space around the group is clearly larger than the space inside. */
+  function joinWrappedLines(rows) {
+    function size(row) { var m = maxRowFontSize(row); return m || 10; }
+    function gap(i) { return rows[i].yAvg - rows[i - 1].yAvg; }
+    var out = [], i = 0;
+    while (i < rows.length) {
+      var j = i, inside = 0;
+      while (j + 1 < rows.length && gap(j + 1) <= 1.45 * Math.min(size(rows[j]), size(rows[j + 1]))) { j++; inside = Math.max(inside, gap(j)); }
+      var group = rows.slice(i, j + 1);
+      var most = Math.max.apply(null, group.map(function (r) { return r.items.length; }));
+      var full = group.filter(function (r) { return r.items.length === most; });
+      var before = i ? gap(i) : Infinity, after = j + 1 < rows.length ? gap(j + 1) : Infinity;
+      if (group.length > 1 && most > 1 && full.length === 1 && Math.min(before, after) >= inside * 1.2 && (i || j + 1 < rows.length) &&
+          group.every(function (r) { return r === full[0] || !r.items.some(function (it) { return isNumeric(it.text); }); })) {
+        out.push({ yAvg: full[0].yAvg, items: Array.prototype.concat.apply([], group.map(function (r) { return r.items; })) });
+      } else out.push.apply(out, group);
+      i = j + 1;
+    }
+    return out;
+  }
+  function isNumeric(s) { return /^[\s(+-]*[$€£¥₹]?\s*[\d.,]*\d[\d.,]*\s*[%)]?$/.test(s); }
+
   /* ── Build the row×column text grid, bucketing each item into its
-     nearest column anchor. Multiple items landing in the same cell (e.g.
+     column. Multiple items landing in the same cell (e.g.
      "Total" and "Cost" both under one wide header) are joined with a
      space rather than one silently overwriting the other. ── */
-  function buildGrid(rows, columnXs) {
+  function buildGrid(rows, columns) {
     var fmt = rows.map(function () {
-      var r = new Array(columnXs.length);
+      var r = new Array(columns.length);
       for (var i = 0; i < r.length; i++) r[i] = { bold: false, italic: false, maxFontSize: 0 };
       return r;
     });
     var grid = rows.map(function (row, rIdx) {
-      var cells = new Array(columnXs.length);
+      var cells = new Array(columns.length);
       for (var i = 0; i < cells.length; i++) cells[i] = '';
       row.items.forEach(function (it) {
-        var bestIdx = 0, bestDist = Infinity;
-        for (var c = 0; c < columnXs.length; c++) {
-          var d = Math.abs(columnXs[c] - it.x);
-          if (d < bestDist) { bestDist = d; bestIdx = c; }
-        }
+        var bestIdx = columnFor(it, columns);
         cells[bestIdx] = cells[bestIdx] ? cells[bestIdx] + ' ' + it.text : it.text;
         if (it.bold) fmt[rIdx][bestIdx].bold = true;
         if (it.italic) fmt[rIdx][bestIdx].italic = true;
@@ -257,7 +389,6 @@
     /* A small table is still a table: several rows that share the same cell
        positions. Without this, anything under 6 rows was read as prose and
        the whole table landed in one cell. */
-    function numeric(s) { return /^[\s(+-]*[$€£¥₹]?\s*[\d.,]*\d[\d.,]*\s*[%)]?$/.test(s); }
     function sameEdge(a, b) { return Math.abs(a.x - b.x) <= 5 || Math.abs(a.x + a.w - b.x - b.w) <= 5; }
     /* Cells are set well apart. Justified prose also leaves gaps between
        words, but narrower ones, and its words don't line up row after row. */
@@ -275,8 +406,14 @@
     }
     var wide = lined(cellRows.filter(function (r) { return r.items.length >= 3; })).length;
     var pairs = lined(cellRows.filter(function (r) { return r.items.length === 2; }));
-    var numPairs = pairs.filter(function (r) { return numeric(r.items[1].text); }).length;
-    if ((wide >= 3 && wide >= rows.length * 0.5) ||
+    var numPairs = pairs.filter(function (r) { return isNumeric(r.items[1].text); }).length;
+    /* Titles, address lines and the extra lines of a wrapped cell are short
+       and stand alone. They don't make a page less of a table; full-width
+       lines of prose do. */
+    var textLo = Math.min.apply(null, items.map(function (it) { return it.x; }));
+    var textHi = Math.max.apply(null, items.map(function (it) { return it.x + it.w; }));
+    var judged = rows.filter(function (r) { return r.items.length > 1 || r.items[0].w > (textHi - textLo) * 0.5; }).length;
+    if ((wide >= 3 && wide >= judged * 0.5) ||
         (pairs.length >= 4 && pairs.length >= rows.length * 0.6 && numPairs >= pairs.length * 0.6)) {
       reasons.push((wide >= 3 ? wide : pairs.length) + ' of ' + rows.length + ' rows share the same cell positions.');
       return { type: 'table', confidence: 'medium', reasons: reasons };
@@ -426,11 +563,15 @@
     opts = opts || {};
     var yTol = opts.yTolerance || 3, wordGap = opts.wordGap != null ? opts.wordGap : 'auto';
     var classification = classifyPage(items, pageWidth);
+    /* A table is never read column by column: a long list has the same wide
+       gaps as a two-column page, and used to lose its first column here. */
+    if (classification.type === 'table') {
+      return { classification: classification, multiColumn: false, results: reconstructPageBlocks(items, opts) };
+    }
     var columnGroups = detectReadingColumns(items, pageWidth);
     var multiColumn = columnGroups.length > 1;
     var results = columnGroups.map(function (colItems) {
       var rows = mergeWordRuns(clusterRows(colItems, yTol), wordGap);
-      if (classification.type === 'table') return tableFromRows(rows);
       var blocks = groupIntoParagraphBlocks(rows, opts);
       return blocksToGrid(blocks);
     });
@@ -440,25 +581,11 @@
   function reconstructTable(items, opts) {
     opts = opts || {};
     var yTol = opts.yTolerance || 3;
-    var xTol = opts.xTolerance || 8;
     var wordGap = opts.wordGap != null ? opts.wordGap : 3;
     if (!items.length) return { grid: [], fmt: [], merges: [] };
     var rows = clusterRows(items, yTol);
     rows = mergeWordRuns(rows, wordGap);
-    var colXs = detectColumnBoundaries(rows, xTol);
-    var built = buildGrid(rows, colXs);
-    var grid = built.grid, fmt = built.fmt;
-    var colCounts = {};
-    grid.forEach(function (row) {
-      var n = row.reduce(function (c, v) { return c + (v ? 1 : 0); }, 0);
-      colCounts[n] = (colCounts[n] || 0) + 1;
-    });
-    var typical = 0, best = -1;
-    Object.keys(colCounts).forEach(function (k) {
-      if (colCounts[k] > best) { best = colCounts[k]; typical = +k; }
-    });
-    var merges = detectMergeRows(grid, typical);
-    return { grid: grid, fmt: fmt, merges: merges, columnCount: colXs.length };
+    return tableFromRows(rows);
   }
 
   /* ── Multi-table-per-page detection ──────────────────────────────────
@@ -475,13 +602,20 @@
     for (var i = 1; i < rows.length; i++) gaps.push(rows[i].yAvg - rows[i - 1].yAvg);
     var sorted = gaps.slice().sort(function (a, b) { return a - b; });
     var median = sorted[Math.floor(sorted.length / 2)] || 12;
-    var threshold = Math.max(median * (gapMultiplier || 2.5), minAbsoluteGap || 24);
+    /* The usual distance between table rows, not between the lines of a
+       wrapped cell, decides what counts as a break. */
+    var usual = sorted[Math.floor((sorted.length - 1) * 0.8)];
+    var threshold = Math.max(median * (gapMultiplier || 2.5), minAbsoluteGap || 24, usual * 1.6);
     var blocks = [], current = [rows[0]];
     for (var j = 1; j < rows.length; j++) {
       if (gaps[j - 1] > threshold) { blocks.push(current); current = []; }
       current.push(rows[j]);
     }
     blocks.push(current);
+    /* A heading on its own belongs to the table below it. */
+    for (var b = 0; b < blocks.length - 1; b++) {
+      if (blocks[b].length === 1 && blocks[b][0].items.length === 1) { blocks[b + 1] = blocks[b].concat(blocks[b + 1]); blocks.splice(b, 1); b--; }
+    }
     return blocks;
   }
 
@@ -492,8 +626,8 @@
      without duplicating the column-detection/grid-build/merge-detect
      logic a second time. */
   function tableFromRows(rows) {
-    var colXs = detectColumnBoundaries(rows, 8);
-    var built = buildGrid(rows, colXs);
+    var columns = layoutColumns(rows);
+    var built = buildGrid(joinWrappedLines(rows), columns);
     var grid = built.grid, fmt = built.fmt;
     var colCounts = {};
     grid.forEach(function (row) {
@@ -503,7 +637,7 @@
     var typical = 0, best = -1;
     Object.keys(colCounts).forEach(function (k) { if (colCounts[k] > best) { best = colCounts[k]; typical = +k; } });
     var merges = detectMergeRows(grid, typical);
-    return { grid: grid, fmt: fmt, merges: merges, columnCount: colXs.length };
+    return { grid: grid, fmt: fmt, merges: merges, columnCount: columns.length };
   }
 
   function reconstructPageBlocks(items, opts) {
@@ -573,7 +707,7 @@
         var b = w.bbox;
         return {
           text: w.text, x: b.x0 / renderScale, y: b.y0 / renderScale,
-          w: (b.x1 - b.x0) / renderScale, h: (b.y1 - b.y0) / renderScale
+          w: (b.x1 - b.x0) / renderScale, h: (b.y1 - b.y0) / renderScale, ocr: true
         };
       });
   }
@@ -613,10 +747,12 @@
   }
 
   window.PdfToExcelEngine = {
-    version: '3.0',
+    version: '3.1',
     clusterRows: clusterRows,
     mergeWordRuns: mergeWordRuns,
     detectColumnBoundaries: detectColumnBoundaries,
+    layoutColumns: layoutColumns,
+    joinWrappedLines: joinWrappedLines,
     buildGrid: buildGrid,
     classifyCell: classifyCell,
     detectMergeRows: detectMergeRows,
@@ -635,5 +771,5 @@
     reconstructSmart: reconstructSmart,
     blocksToGrid: blocksToGrid
   };
-  try { console.log('[pdf-to-excel] engine v3.0 loaded'); } catch (e) {}
+  try { console.log('[pdf-to-excel] engine v3.1 loaded'); } catch (e) {}
 })();

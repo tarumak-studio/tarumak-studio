@@ -41,7 +41,7 @@
       "description": "Turn one or many JPG photos into a PDF. Which page size to choose, how to keep the file small enough for e-mail, and how to make phone scans look tidy.",
       "url": "https://tarumakstudio.com/article-convert-jpg-to-pdf",
       "datePublished": "2026-06-26",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "name": "Sudhir Kumar",
@@ -307,7 +307,7 @@ main{flex:1}
     <div class="art-meta">
       <span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        June 2026 · Updated November 2026
+        June 2026 · Updated December 2026
       </span>
       <span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -330,10 +330,14 @@ main{flex:1}
 </tbody></table></div>
 <p>With Fit to image, one pixel becomes one point, and 72 points make an inch. A 4,000-pixel photo therefore turns into a page about 1.4 metres wide. That looks normal on screen, but a printer has to shrink it, so choose a paper size for anything that will be printed.</p>
 <h2>How large will the PDF be?</h2>
-<p>The JPG data is placed in the document as it is. Nothing is compressed again, so there is no loss of quality, and the size is easy to predict: add up the photos. Ten phone pictures of 4 MB make a PDF of about 40 MB, too much for most mailboxes, which stop at 20 to 25 MB.</p>
+<p>The JPG data is placed in the document as it is. Nothing is compressed again, so there is no loss of quality, and the size is easy to predict: add up the photos. We checked this with eight pages of 436 KB each: together they are 3,487 KB, and the PDF had 3,491 KB. Ten phone pictures of 4 MB make a PDF of about 40 MB, too much for most mailboxes, which stop at 20 to 25 MB.</p>
 <p>To make it smaller, reduce the pictures before you convert them:</p>
 <ul><li><strong>For text documents</strong> scale the photos to about 1,700 pixels on the long side with the <a href="/image-resizer">Image Resizer</a>. That is roughly 150 dots per inch on A4 and still prints legibly.</li><li><strong>For photos on screen</strong> 2,000 pixels and JPG 80% are plenty.</li><li><strong>For a fixed limit</strong> divide it by the number of pages. For 1 MB and eight pages, aim for about 120 KB each with <a href="/compress-image-to-exact-kb">Compress Image to Exact KB</a>.</li></ul>
 <p>If the PDF already exists, the <a href="/pdf-compressor">PDF Compressor</a> can shrink the pictures inside it.</p>
+<h2>How many pixels does a page of text need?</h2>
+<p>We saved the same full A4 page of typed text as a JPG at 80% quality in five sizes. The last column shows how many such pages fit into a 5 MB upload limit.</p>
+<div style="overflow-x:auto;margin:18px 0"><table style="width:100%;border-collapse:collapse;font-size:14.5px"><thead><tr><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-2);color:var(--text)">Resolution</th><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-2);color:var(--text)">Pixels</th><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-2);color:var(--text)">One page</th><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-2);color:var(--text)">Pages in 5 MB</th><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-2);color:var(--text)">Use it for</th></tr></thead><tbody><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">75 DPI</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">620 × 877</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">172 KB</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">29</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">A quick look on a phone</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">100 DPI</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">827 × 1170</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">257 KB</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">19</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">Reading on a screen</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">150 DPI</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">1240 × 1755</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">436 KB</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">11</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">Forms, letters and ordinary printing</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">200 DPI</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">1654 × 2340</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">663 KB</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">7</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">Small print and stamps</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">300 DPI</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">2481 × 3509</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">1.15 MB</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">4</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">Archives, or when it is asked for</td></tr></tbody></table></div>
+<p>This was a clean page made on a computer. A photographed page has shadows and paper texture and is usually larger, so treat the numbers as the lower limit. If your upload limit is tight, going from 300 to 150 DPI saves more than half of the size and stays readable.</p>
 <h2>Photographing documents so they look scanned</h2>
 <ul><li>Lay the page flat on a dark, plain surface next to a window, and switch off the flash.</li><li>Hold the phone parallel to the paper. If the edges of the page look parallel on the screen, they will be in the picture.</li><li>Step back a little and zoom slightly instead of going very close; this reduces distortion at the edges.</li><li>Photograph each page in the same light, and crop the table away with the <a href="/image-cropper">Image Cropper</a>.</li></ul>
 <p>To photograph and build the PDF in one go, try <a href="/scan-to-pdf">Scan to PDF</a>, which uses the camera directly.</p>
@@ -396,7 +400,7 @@ main{flex:1}
 </div></footer>
 <script src="/config.js?v=3bbccbdfd3" defer></script>
 <script src="/utils.js?v=3fc21377b2" defer></script>
-<script src="/data.js?v=c8a7fd247a" defer></script>
+<script src="/data.js?v=11681b2ef6" defer></script>
 <script src="/features.js?v=d3e8876c8a" defer></script>
 <script src="/analytics.js?v=86d10e099b" defer></script>
 <script src="/mega-menu.js?v=d7c748265f" defer></script>

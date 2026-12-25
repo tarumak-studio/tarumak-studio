@@ -28,7 +28,7 @@
       "description": "A practical guide to Markdown: the syntax with the HTML it produces, the mistakes that break lists and tables, and how to use the result in a CMS or e-mail.",
       "url": "https://tarumakstudio.com/article-markdown-to-html-guide",
       "datePublished": "2026-06-28T00:00:00Z",
-      "dateModified": "2026-11-24",
+      "dateModified": "2026-12-25",
       "author": {
         "@type": "Person",
         "name": "Sudhir Kumar",
@@ -92,7 +92,7 @@
           "name": "Why does my table not render?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The line of dashes under the header is missing, or there is no empty line before the table."
+            "text": "Usually the line of dashes under the header is missing. Some older converters also need an empty line before the table."
           }
         },
         {
@@ -280,7 +280,7 @@ main{flex:1}
   <a href="/converter-tools" style="text-decoration:none"><div class="art-cat" style="color:var(--tc-amber)">Converter Tools</div></a>
   <h1 class="art-h1">Markdown to HTML: Complete Conversion Guide for Writers and Developers</h1>
   <div class="art-meta">
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 2026-06-28 · Updated November 2026</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 2026-06-28 · Updated December 2026</span>
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min read</span>
   </div>
   <div class="art-body">
@@ -310,11 +310,14 @@ main{flex:1}
 <p>The second line is compulsory. Colons set the alignment: left, right, or both for centred. Columns need not line up in your text, and a cell cannot contain a list or a second paragraph. For anything complicated, write the table in HTML.</p>
 <h2>Why it does not work: the usual suspects</h2>
 <ul><li><strong>A heading shows the # sign.</strong> There is no space after it. Write “# Title”, not “#Title”.</li>
-<li><strong>A list turns into one long line.</strong> Leave an empty line before the first item.</li>
+<li><strong>A list turns into one long line.</strong> Some older converters need an empty line before the first item. Ours does not, but adding one is safe everywhere.</li>
 <li><strong>Nested items are not nested.</strong> Indent them by as many spaces as the text of the parent item, two after a dash and three after “1.”.</li>
 <li><strong>Text becomes a grey code block by accident.</strong> Four spaces at the start of a line mean code. Remove them.</li>
-<li><strong>Underscores make words italic.</strong> Use a backslash: snake\_case, or put the term in backticks.</li>
+<li><strong>Underscores make words italic.</strong> Underscores inside a word, as in my_file_name, are safe in modern converters. At the start and end of a word they mean italic: write \_word\_ or put the term in backticks.</li>
 <li><strong>A link is cut off.</strong> Spaces in addresses must be written as %20, and closing brackets as %29.</li></ul>
+<h2>Nine small tests, and what really came out</h2>
+<p>We typed these into the <a href="/markdown-to-html">Markdown to HTML Converter</a>. The right column is its actual output, shortened only by leaving out line breaks.</p>
+<div style="overflow-x:auto;margin:18px 0"><table style="width:100%;border-collapse:collapse;font-size:14.5px"><thead><tr><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-2);color:var(--text)">You type</th><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-2);color:var(--text)">You get</th><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-2);color:var(--text)">Lesson</th></tr></thead><tbody><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">#Title</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">&lt;p&gt;#Title&lt;/p&gt;</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">Without a space it is an ordinary paragraph.</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">Line one<br>Line two</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">&lt;p&gt;Line one Line two&lt;/p&gt;</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">A single line break does not show.</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">- a<br> - b</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">&lt;ul&gt;&lt;li&gt;a&lt;/li&gt;&lt;li&gt;b&lt;/li&gt;&lt;/ul&gt;</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">One space is not enough to nest an item.</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">- a<br>  - b</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">&lt;ul&gt;&lt;li&gt;a&lt;ul&gt;&lt;li&gt;b&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;/ul&gt;</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">Two spaces nest it under a dash.</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">1. a<br>  - b</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">&lt;ol&gt;&lt;li&gt;a&lt;/li&gt;&lt;/ol&gt;&lt;ul&gt;&lt;li&gt;b&lt;/li&gt;&lt;/ul&gt;</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">Under a number, two spaces start a new list. Use three.</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">3. c<br>1. d</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">&lt;ol start=&quot;3&quot;&gt;&lt;li&gt;c&lt;/li&gt;&lt;li&gt;d&lt;/li&gt;&lt;/ol&gt;</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">Only the first number counts. The rest is counted for you.</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">my_file_name</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">&lt;p&gt;my_file_name&lt;/p&gt;</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">Underscores inside a word stay as they are.</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">[Report](https://example.com/my file.pdf)</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">&lt;p&gt;[Report](&lt;a href=&quot;https://example.com/my&quot;&gt;https://example.com/my&lt;/a&gt; file.pdf)&lt;/p&gt;</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">A space breaks the link. Write %20 instead.</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">- [x] done</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top"><code style="white-space:pre-wrap;overflow-wrap:anywhere">&lt;li&gt;&lt;input checked disabled type=&quot;checkbox&quot;&gt; done&lt;/li&gt;</code></td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top">Task lists become real checkboxes that readers cannot change.</td></tr></tbody></table></div>
 <h2>Flavours</h2>
 <p>The original Markdown of 2004 left many cases open. <strong>CommonMark</strong> is the precise specification that most tools follow today. <strong>GitHub Flavored Markdown</strong> adds tables, task lists, strikethrough with two tildes and automatic links. Footnotes, formulas and diagrams are extras of particular systems. The converter on this site uses the marked library, which covers CommonMark and the GitHub additions.</p>
 <h2>Using the HTML</h2>
@@ -328,7 +331,7 @@ main{flex:1}
 <p>Markdown has no classes, columns, forms or video. If a page depends on layout, write HTML or use a page builder. For articles, documentation and notes, Markdown is faster to write, readable without conversion and ideal for version control, where changes can be compared line by line, for example with the <a href="/text-diff">Text Diff Checker</a>.</p>
 <h2>Frequently asked questions</h2>
 <details class="art-faq"><summary>Can I convert a .md file directly?</summary><p>Open it in any text editor and paste the content. Markdown files are plain text.</p></details>
-<details class="art-faq"><summary>Why does my table not render?</summary><p>The line of dashes under the header is missing, or there is no empty line before the table.</p></details>
+<details class="art-faq"><summary>Why does my table not render?</summary><p>Usually the line of dashes under the header is missing. Some older converters also need an empty line before the table.</p></details>
 <details class="art-faq"><summary>Does it support syntax highlighting?</summary><p>It adds the language class to code blocks. A library such as Prism on your page adds the colours.</p></details>
 <details class="art-faq"><summary>How do I get a PDF from Markdown?</summary><p>Convert it to HTML, then print it to PDF from your browser or use HTML to PDF.</p></details>
 <div class="art-tools"><a href="/markdown-to-html">Markdown to HTML Converter</a><a href="/word-to-pdf">Word to PDF Converter</a><a href="/json-formatter">JSON Formatter</a><a href="/meta-tag-gen">Meta Tag Generator</a></div>
@@ -352,7 +355,7 @@ main{flex:1}
 </div></footer>
 <script src="/config.js?v=3bbccbdfd3" defer></script>
 <script src="/utils.js?v=3fc21377b2" defer></script>
-<script src="/data.js?v=c8a7fd247a" defer></script>
+<script src="/data.js?v=11681b2ef6" defer></script>
 <script src="/features.js?v=d3e8876c8a" defer></script>
 <script src="/analytics.js?v=86d10e099b" defer></script>
 <script src="/mega-menu.js?v=d7c748265f" defer></script>

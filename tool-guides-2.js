@@ -4,6 +4,7 @@ module.exports = {
   /* ── Images ── */
   'image-compressor': {
     lead: 'Make images much smaller without making them look worse. Smart mode tests each image and keeps the smallest file that still looks the same, PNGs shrink like with TinyPNG, and you can compare before and after. Everything runs on your device.',
+    data: {"title": "Real results: five images, before and after", "intro": "We ran five typical files through this tool with the Balanced goal, once in their own format and once as WebP.", "head": ["Image", "Before", "Same format", "As WebP"], "rows": [["Small photo of a cat, JPG, 514 × 510 px", "125 KB", "104 KB (17% smaller)", "69 KB (45% smaller)"], ["4K landscape, JPG, 3840 × 2400 px", "1.32 MB", "346 KB (74% smaller)", "187 KB (86% smaller)"], ["Social media post with a photo, PNG, 1080 × 1350 px", "1.11 MB", "Original kept", "112 KB (90% smaller)"], ["Website screenshot with colour gradients, PNG, 1270 × 760 px", "275 KB", "Original kept", "35 KB (87% smaller)"], ["Logo, PNG, 381 × 381 px", "10.8 KB", "9.9 KB (9% smaller)", "3.7 KB (66% smaller)"]], "note": "What this shows: if your image is a PNG with a photo or gradients in it, changing the format to WebP saves far more than any PNG compression. With the Smallest file goal, the same screenshot stayed a PNG and shrank to 109 KB, using 32 colours. Your own results depend on the picture and on how it was saved before."},
     howTo: [
       ['Add your images', 'Drop in up to 200 JPG, PNG, WebP, AVIF or BMP files, or paste one with Ctrl + V. Compression starts at once.'],
       ['Choose a goal', 'Smart compression with Balanced suits most uses. Choose Best quality for photos you zoom into, or Smallest file for strict upload limits. Manual quality is there if you prefer a fixed number.'],
@@ -12,8 +13,9 @@ module.exports = {
       ['Download', 'Download images one by one or all together as a ZIP file.']
     ],
     sections: [
+      ["Start with the format, then the quality", "Ask what is in the picture. A photo, or a design with a photo in it, belongs in JPG or WebP. Flat graphics with few colours suit PNG. In our tests the choice of format made a much bigger difference than the quality setting."],
       ['A quality chosen for each image', 'A single quality setting is too much for some images and too little for others. Smart mode tries several qualities per image, compares each result with the original using SSIM, a standard similarity measure, and keeps the smallest one that still passes. A minimum quality per goal protects fine texture that a similarity score can miss.'],
-      ['PNG compression that really works', 'Saving a PNG again rarely makes it smaller. Here the image is reduced to a palette of up to 256 well-chosen colours, with gentle dithering, and written as a compact indexed PNG, the method TinyPNG made popular. Logos, icons, screenshots and graphics usually shrink by 50 to 80%, and transparency is kept.'],
+      ['PNG compression that really works', 'Saving a PNG again rarely makes it smaller. Here the image is reduced to a palette of up to 256 well-chosen colours, with gentle dithering, and written as a compact indexed PNG, the method TinyPNG made popular. Flat graphics with few colours can shrink by 50 to 80%, and transparency is kept. Files that were already optimised, and screenshots with photos or gradients, gain much less.'],
       ['Never larger than before', 'If a file cannot get smaller in its own format, because it was already compressed hard, you get the original back, marked as already optimised. A photo saved as PNG is reported with a tip to save it as WebP or JPG instead.'],
       ['Resize and compress together', 'A 4000-pixel photo shown 1200 pixels wide wastes most of its data. Setting a longest side reduces the size in sharp, high-quality steps before compressing, which often saves more than compression alone.'],
       ['Private by design', 'Photos, screenshots and documents stay on your device. They are opened, compressed and zipped in your browser, and the downloaded files contain no EXIF data or GPS location.']
@@ -21,7 +23,7 @@ module.exports = {
     faq: [
       ['How does Smart compression choose the quality?', 'For every image it tries several qualities, decodes each result and compares it with the original using SSIM, a standard measure of how similar two images look. It keeps the smallest file that stays above the similarity level of your goal, and never goes below a minimum quality that protects fine detail such as skin and hair.'],
       ['Which goal should I choose?', 'Balanced suits websites, e-mail and social media: at normal size the result looks the same as the original. Best quality is for photos you will zoom into or print. Smallest file is for uploads with tight limits, where slight softening of fine detail is acceptable.'],
-      ['Can it make PNG files smaller?', 'Yes. Like TinyPNG, it reduces a PNG to a palette of up to 256 colours and writes a new, compact PNG, which usually saves 50 to 80% on logos, icons, screenshots and graphics. Transparency is kept. If an image has 256 colours or fewer, this is lossless.'],
+      ['Can it make PNG files smaller?', 'Yes. Like TinyPNG, it reduces a PNG to a palette of up to 256 colours and writes a new, compact PNG, which can save 50 to 80% on flat graphics that were never optimised. Transparency is kept. If an image has 256 colours or fewer, this is lossless.'],
       ['Why was my file kept as it is?', 'If compressing would make a file larger, or a PNG photo cannot be reduced to a palette without visible banding, you get the original back, marked as already optimised. For a photo saved as PNG, choose WebP or JPG as the output format to make it much smaller.'],
       ['Will compressed images look worse?', 'With Balanced or Best quality, differences are not visible at normal viewing size. Use Compare to check: drag the divider over the image and zoom to 100% or 200%.'],
       ['Can I compress many images at once?', 'Yes, up to 200 at a time. Each one gets its own quality, and you can download them one by one or all together as a ZIP file.'],
@@ -35,6 +37,7 @@ module.exports = {
 
   'image-cropper': {
     lead: 'Crop any picture to exactly what you need: drag the box, pick a ratio or a social media size, or type the pixels. Rotate, straighten or crop to a circle, then save as JPG, PNG or WebP. Your image never leaves your device.',
+    data: {"title": "How much of your photo does each shape keep?", "intro": "Worked out for a typical 12-megapixel phone photo of 4000 × 3000 pixels, held sideways. The last column is the largest sharp print at 300 DPI.", "head": ["Shape", "Largest crop", "Photo kept", "Sharp print up to"], "rows": [["1:1 square", "3000 × 3000 px", "75%", "10 × 10 in"], ["4:5 portrait", "2400 × 3000 px", "60%", "8 × 10 in"], ["9:16 Story", "1687 × 3000 px", "42%", "5.6 × 10 in"], ["16:9 wide", "4000 × 2250 px", "75%", "13.3 × 7.5 in"], ["3:2 photo print", "4000 × 2667 px", "89%", "13.3 × 8.9 in"], ["21:9 banner", "4000 × 1714 px", "57%", "13.3 × 5.7 in"]], "note": "A Story made from a sideways photo loses more than half of the picture. If you know the photo is for a Story, turn the phone upright: then the same crop keeps 75%."},
     howTo: [
       ['Open an image', 'Drop in a JPG, PNG, WebP, AVIF, GIF or BMP, click to browse, or paste one with Ctrl + V.'],
       ['Choose a shape or size', 'Pick Free, a ratio such as 1:1 or 16:9, a custom ratio, or a preset such as Instagram portrait or YouTube thumbnail. Circle makes a round crop.'],
@@ -43,6 +46,7 @@ module.exports = {
       ['Choose the output and download', 'Keep the crop size or resize to a set size, pick JPG, PNG or WebP and the quality, check the preview, then download or copy it.']
     ],
     sections: [
+      ["Decide where it will be seen before you crop", "Cropping throws pixels away for good, so crop from the original each time instead of cropping a crop. If one photo has to work as a square and as a Story, keep the subject in the middle and leave free space around it."],
       ['An exact copy of your pixels', 'When you only crop, the result is cut straight from the original pixels, without resampling, so nothing gets softer. Large photos are shown smaller on screen, but the crop always uses the full-resolution image.'],
       ['Ready-made sizes for social media and print', 'Presets set the shape and the final size at once: 1080 × 1080 and 1080 × 1350 for Instagram, 1080 × 1920 for Stories and Reels, 1280 × 720 for YouTube thumbnails, banners for X and LinkedIn, and 6 × 4, 5 × 7, 8 × 10 and A4 prints at 300 DPI, with the DPI written into the file.'],
       ['Straighten without empty corners', 'Turning a photo by a few degrees leaves blank corners in most editors. Here the crop box is kept inside the rotated photo, and when you straighten it the box becomes the largest one that fits.'],
@@ -185,6 +189,7 @@ module.exports = {
   },
   'watermark-image': {
     lead: 'Mark a picture with your name or logo before you share it. Place the mark in a corner, in the centre or repeated across the image, and control its size, strength and angle.',
+    data: {"title": "What size should the mark be?", "intro": "The size slider is a percentage of the picture’s width, so the mark looks the same on a small copy and on the original. This is how tall the text appears when the picture fills a phone screen 390 pixels wide.", "head": ["Slider", "Text height on a phone", "A logo takes up", "Good for"], "rows": [["2%", "8 px, too small to read", "8% of the width", "Large prints only"], ["3%", "12 px, just readable", "12% of the width", "A quiet signature in a corner"], ["5% (start value)", "20 px, easy to read", "20% of the width", "Social media posts"], ["8%", "31 px", "32% of the width", "Previews for clients"], ["14%", "55 px, dominates the picture", "56% of the width", "Samples that must not be used"]], "note": "A logo is always four times as wide as the text is tall."},
     howTo: [
       ['Open your image', 'JPG, PNG or WebP. The preview updates with every change.'],
       ['Type a text or choose a logo', 'A logo replaces the text. Transparent PNG or SVG logos look best.'],
@@ -192,6 +197,8 @@ module.exports = {
       ['Download', 'The file keeps its original format and dimensions.']
     ],
     sections: [
+      ["What happens to the file size", "In our tests a JPG photo did not grow: 125 KB became 104 KB with a mark in the corner and 108 KB with a tiled one, because it is saved again at 92%. PNG files grew by 40% or more, from 1.11 MB to 1.57 MB for a social media post and from 275 KB to 551 KB for a screenshot. Run a PNG through the Image Compressor as WebP afterwards."],
+      ["Where to put it", "Place the mark over something with detail, such as fabric, leaves or a wall with texture. On an empty sky or a plain background it can be painted out in seconds."],
       ['Corner or tiled?', 'A small mark in a corner looks professional but can be cropped away. Tiled marks across the whole picture are hard to remove and suit previews for clients.'],
       ['How strong should it be?', '30 to 50% opacity is readable without ruining the picture. White text works on most photos; choose a dark colour for bright product shots.'],
       ['What it cannot do', 'No visible watermark is impossible to remove, and AI tools are getting better at it. Share smaller versions, keep the originals and treat the mark as a signature rather than a lock.']
@@ -690,12 +697,15 @@ module.exports = {
   },
   'webp-to-gif': {
     lead: 'Turn a WebP picture into a GIF for software that accepts nothing newer, such as old forum systems, e-mail programs and some embroidery or signage tools.',
+    data: {"title": "How big does the GIF get?", "intro": "Four WebP pictures converted with this tool.", "head": ["Picture", "WebP", "GIF"], "rows": [["Photo of a cat, 514 × 510 px", "65 KB", "202 KB (3 times as big)"], ["Social media post with a photo, 1080 × 1350 px", "162 KB", "559 KB (3.5 times)"], ["Website screenshot, 1270 × 760 px, lossless WebP", "198 KB", "166 KB (slightly smaller)"], ["Logo with soft edges, 381 × 381 px, lossless WebP", "5.7 KB", "28 KB (5 times)"]], "note": "Expect a photo to become about three times as big and to look worse. If the program you are sending it to accepts JPG or PNG, WebP to JPG or WebP to PNG is the better choice."},
     howTo: [
       ['Drop a WebP image', 'Other picture formats work too.'],
       ['Wait a moment', 'The colours are reduced and the GIF is written.'],
       ['Download the GIF', 'It keeps the name of your file.']
     ],
     sections: [
+      ["Who still asks for a GIF?", "Mostly older systems: forum avatars, some e-mail signature editors, and software for embroidery, engraving or shop signs. Nearly everything else accepts PNG, which keeps every colour and soft edges."],
+      ["For a cleaner result", "Resize the picture to the size you need first, because fewer pixels make a much smaller GIF. Logos with a soft shadow look better on a solid background than on a transparent one."],
       ['256 colours at most', 'Photos lose smoothness: skies show bands and skin looks blotchy. Logos and drawings come out well. If the target also accepts JPG or PNG, use those.'],
       ['One frame', 'The result is a still GIF. An animated WebP contributes its first frame only.'],
       ['Transparency', 'GIF knows only fully visible or fully transparent pixels, and soft edges cannot be represented. For clean cut-outs choose WebP to PNG.'],

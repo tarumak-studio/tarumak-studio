@@ -2606,3 +2606,5 @@ footer{margin-top:40px;border-top:1px solid var(--border);background:color-mix(i
   .feat-card .fc-cta svg { width: 16px; height: 16px; }
   .feat-card .fc-badge-new { position: static; grid-column: 2; grid-row: 1; justify-self: end; padding: 1px 8px; }
 }
+/* No room for the badge beside the name on the narrowest phones. */
+@media (max-width: 350px) { .feat-card .fc-badge-new { display: none; } }

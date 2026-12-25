@@ -1167,6 +1167,17 @@ idx = idx.replace(/Search \d+ tools/g, 'Search ' + TOOLS.length + ' tools');
 idx = idx.replace(/(id="heroTrustCount">)\d+(<\/span>)/, '$1' + TOOLS.length + '$2');
 fs.writeFileSync('index.html', idx);
 console.log(`index.html: ${beforeCount} hash tool URLs -> real URLs; numberOfItems -> ${TOOLS.length}; ${beforePlus} "NN free" strings -> ${TOOLS.length} free; heroTrustCount fallback -> ${TOOLS.length}`);
+
+/* The About page states the count too. It was typed by hand and went stale
+   ("69+" and "77+" with 83 tools live), so it is written here as well. */
+let about = fs.readFileSync('about.html', 'utf8'), aboutHits = 0;
+const aboutCount = (m, before, after) => { aboutHits++; return before + TOOLS.length + after; };
+about = about
+  .replace(/()\b\d+\+?( free tools| tools with no uploads| today, more every month)/g, aboutCount)
+  .replace(/(>)\d+\+?(<\/div>\s*<div[^>]*>Free tools<\/div>)/, aboutCount);
+if (aboutHits !== 6) throw new Error('about.html: expected 6 tool counts, found ' + aboutHits);
+fs.writeFileSync('about.html', about);
+console.log(`about.html: ${aboutHits} tool counts -> ${TOOLS.length}`);
 } /* end require.main guard */
 
 /* ── 12. Exports for other build scripts (e.g. build-comparison-pages.js) ─

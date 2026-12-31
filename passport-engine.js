@@ -38,14 +38,18 @@
      of photo height from the bottom. Sources were checked in November 2026;
      'note' says where a figure is not stated officially. ---- */
   var PRESETS = [
-    { id: 'india-passport', group: 'India', name: 'India passport (Passport Seva)', w: 35, h: 45, head: [32, 36], bg: 'white',
-      bgText: 'Plain white', digital: { w: 630, h: 810, kb: 250 },
-      src: ['Passport Seva photo guidelines', 'https://www.passportindia.gov.in/'],
-      note: 'Passport Seva asks for a colour photo on a white background, and 630 × 810 px JPEG (up to 250 KB) for online upload. It gives no head size in mm, so the guide uses the ICAO range of 32–36 mm.' },
-    { id: 'india-visa-oci', group: 'India', name: 'India visa / OCI (2 × 2 in)', w: 50.8, h: 50.8, head: [25, 35], bg: 'white',
-      bgText: 'Plain white or off-white',
-      src: ['Indian mission photo specification (CGI San Francisco)', 'https://www.cgisf.gov.in/docs/1553603117PHOTO_GUIDELINES.pdf'],
-      note: 'Indian missions specify 2 × 2 in (51 × 51 mm) with the full face from hair to chin. They give no exact head range; the guide uses the common 25–35 mm.' },
+    { id: 'india-passport', group: 'India', name: 'India passport (Passport Seva, 35 × 45 mm)', w: 35, h: 45, head: [32, 36], crownAt: 6, bg: 'white',
+      bgText: 'Plain white', digital: { w: 630, h: 810, kb: 250 }, chk: 'December 2026',
+      src: ['Indian missions – ICAO photo guidelines for passport applications (PDF)', 'https://www.eoibogota.gov.in/content/Guidelines-for-uploading-of-ICAO-photograph-signature-and-Documents-which-are-mandatory-at-applicants-level_1.pdf'],
+      note: 'The guidelines ask for 630 × 810 px in colour on white, with the face taking up 80–85% of the photo and all of the hair visible. Hair usually adds 2–4 mm above the crown, so the guide uses 32–36 mm from the chin to the crown. They give no KB limit; the upload file is kept under 250 KB, the limit most guides report.' },
+    { id: 'india-oci', group: 'India', name: 'OCI card (online upload)', w: 50.8, h: 50.8, head: [35, 40], crownAt: 6.8, bg: 'lightblue', notWhite: true,
+      bgText: 'Plain and light, but not white', digital: { w: 600, h: 600, kb: 200 }, chk: 'December 2026',
+      src: ['Online OCI Services – FAQ, photo specifications', 'https://ociservices.gov.in/onlineOCI/faq'],
+      note: 'The portal asks for a square JPG from 200 to 900 px, up to 200 KB, with about 80% face coverage and a light background that is not white. The 35–40 mm head range comes from the photo sheet of the Consulate General of India, Vancouver.' },
+    { id: 'india-visa', group: 'India', name: 'India visa or mission print (2 × 2 in)', w: 50.8, h: 50.8, head: [35, 40], crownAt: 6.8, bg: 'white',
+      bgText: 'Plain white or off-white', chk: 'December 2026',
+      src: ['Consulate General of India, Vancouver – photo guidelines (PDF)', 'https://www.cgivancouver.gov.in/public_files/assets/pdf/OCI-Photo-Specification.pdf'],
+      note: 'This sheet asks for 2 × 2 in (51 × 51 mm) with the head 35–40 mm high. Missions differ, so check the page of the mission you apply to.' },
     { id: 'us-passport', group: 'United States', name: 'US passport (2 × 2 in)', w: 50.8, h: 50.8, head: [25.4, 34.9], bg: 'white',
       bgText: 'Plain white or off-white', digital: { w: 600, h: 600 },
       src: ['U.S. Department of State – passport photos', 'https://travel.state.gov/content/travel/en/passports/how-apply/photos.html'],
@@ -192,9 +196,11 @@
 
   window.TarumakPassportPhoto = function (panel, env) {
     var root = panel;
+    /* a page for one document opens the tool on that document */
+    var startAt = Math.max(0, PRESETS.findIndex(function (p) { return p.id === env.preset; }));
     var S = {
       work: null, name: '', fileSize: 0, ow: 0, oh: 0, face: null, faces: 0, faceErr: '',
-      preset: PRESETS[0], custom: { w: 35, h: 45, hmin: '', hmax: '' }, dpi: 300,
+      preset: PRESETS[startAt], custom: { w: 35, h: 45, hmin: '', hmax: '' }, dpi: 300,
       cx: 0, cy: 0, s: 1, rot: 0, guides: true, autoMsg: '',
       bg: 'original', color: '#ffffff', edge: 0, alpha: null, cut: null, cutKey: '', hist: [], segBusy: false, segNote: '', maskWarn: '',
       adj: { b: 0, c: 0, e: 0, sat: 0, sh: 0 },
@@ -206,7 +212,7 @@
     var presetOpts = '', lastG = '';
     PRESETS.forEach(function (p, i) {
       if (p.group !== lastG) { presetOpts += (lastG ? '</optgroup>' : '') + '<optgroup label="' + esc(p.group) + '">'; lastG = p.group; }
-      presetOpts += '<option value="' + i + '">' + esc(p.name) + '</option>';
+      presetOpts += '<option value="' + i + '"' + (i === startAt ? ' selected' : '') + '>' + esc(p.name) + '</option>';
     });
     presetOpts += '</optgroup>';
     var slider = function (id, label, min, max, step) {
@@ -477,7 +483,7 @@
       if (p0.eye) {
         var eyeY = p0.h * (1 - (p0.eye[0] + p0.eye[1]) / 200), eyeToCrown = dist(g.eye, g.crown) * S.s;
         yCrown = Math.max(1.5, eyeY - eyeToCrown);
-      } else yCrown = Math.max(1.5, (p0.h - headMm) * 0.42);
+      } else yCrown = p0.crownAt || Math.max(1.5, (p0.h - headMm) * 0.42); /* crownAt: room for the hair where the head is large */
       /* when the top of the hair is known (background removed), keep it in
          the frame: shift down while the chin keeps 3 mm below it, then use
          the smaller end of the allowed head range */
@@ -530,6 +536,7 @@
         if (g.hairTop) { var ht = toFrame(g.hairTop); if (ht.y < 0.3) out.push(['warn', 'Your hair touches or crosses the top edge. Many authorities want the whole head with the hair visible; zoom out a little if yours do.']); }
         if (S.faceErr) out.push(['warn', S.faceErr]);
       } else out.push(['warn', S.faceErr || 'Looking for the face…']);
+      if (p0.notWhite && looksWhite()) out.push(['bad', 'The background looks white. This application asks for a light colour that is not white: choose Light blue or Light grey in step 3, or retake the photo against a light coloured wall.']);
       /* empty corners */
       var cov = coverage();
       if (cov < 0.999) out.push([S.bg === 'original' ? 'bad' : 'warn', 'Part of the frame is outside your photo (it will be ' + (S.bg === 'original' ? 'white' : 'filled with the background colour') + '). Zoom in or move the photo.']);
@@ -537,6 +544,22 @@
       if (srcPerOut < 0.6) out.push(['warn', 'Your photo has less detail than ' + dpi + ' DPI needs, so the print will look soft. A larger original or 300 DPI helps.']);
       if (S.maskWarn) out.push(['warn', S.maskWarn]);
       return out;
+    }
+    /* Is the background white? Six points beside the head, so that a mark on
+       the wall does not decide it. */
+    function looksWhite() {
+      if (bgColor()) return S.bg === 'white' || (S.bg === 'custom' && /^#f[a-f0-9]f[a-f0-9]f[a-f0-9]$/i.test(S.color));
+      if (S.smallOf !== S.work) {
+        var k = 160 / Math.max(S.work.width, S.work.height), c = canvas(Math.max(1, Math.round(S.work.width * k)), Math.max(1, Math.round(S.work.height * k)));
+        c.getContext('2d').drawImage(S.work, 0, 0, c.width, c.height);
+        S.small = c.getContext('2d').getImageData(0, 0, c.width, c.height); S.smallOf = S.work;
+      }
+      var p0 = P(), im = S.small, kx = im.width / S.work.width, ky = im.height / S.work.height;
+      return [[0.05, 0.05], [0.95, 0.05], [0.05, 0.2], [0.95, 0.2], [0.05, 0.35], [0.95, 0.35]].filter(function (f) {
+        var q = fromFrame({ x: p0.w * f[0], y: p0.h * f[1] }), x = Math.floor(q.x * kx), y = Math.floor(q.y * ky);
+        if (x < 0 || y < 0 || x >= im.width || y >= im.height) return true; /* outside the photo is filled white */
+        var i = (y * im.width + x) * 4; return Math.min(im.data[i], im.data[i + 1], im.data[i + 2]) >= 240;
+      }).length >= 4;
     }
     function coverage() {
       var p0 = P(), W = S.work.width, H = S.work.height, n = 0, inside = 0;
@@ -813,7 +836,7 @@
       if (p0.digital) h += '<dt>Online upload</dt><dd>' + p0.digital.w + ' × ' + p0.digital.h + ' px JPEG' + (p0.digital.kb ? ', up to ' + p0.digital.kb + ' KB' : '') + '</dd>';
       h += '</dl>';
       if (p0.note) h += '<p class="ppm-note">' + esc(p0.note) + '</p>';
-      if (p0.src) h += '<p class="ppm-src">Source: <a href="' + esc(p0.src[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(p0.src[0]) + '</a>. Checked November 2026.</p>';
+      if (p0.src) h += '<p class="ppm-src">Source: <a href="' + esc(p0.src[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(p0.src[0]) + '</a>. Checked ' + (p0.chk || 'November 2026') + '.</p>';
       h += '<details class="ppm-comp"><summary>Composition rules (most countries)</summary><ul>' +
         '<li>Face the camera, neutral expression, mouth closed, eyes open and visible.</li><li>Even light, no shadows on the face or background, no red eye.</li>' +
         '<li>No hats or head coverings unless for religious or medical reasons.</li><li>Glasses: not allowed for US passports and discouraged in many countries; remove them if you can.</li>' +

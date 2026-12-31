@@ -10,7 +10,8 @@
  *   3. build-tools-page.js      /tools
  *   4. build-category-pages.js  the 5 category pages
  *   5. build-comparison-pages.js /compare and comparison pages
- *   6. build-404.js
+ *   6. build-photo-pages.js   passport and visa photo pages
+ *      build-404.js
  *   7. resync-chrome.js         header/footer onto hand-written pages
  *   8. build-page-dates.js     true change dates in sitemaps and pages
  *   9. build-asset-versions.js  ?v= hashes on every page
@@ -20,7 +21,7 @@
 const { execFileSync } = require('child_process');
 const steps = [
   'build-templates-page.js', 'build-tool-pages.js', 'build-tools-page.js',
-  'build-category-pages.js', 'build-comparison-pages.js', 'build-404.js',
+  'build-category-pages.js', 'build-comparison-pages.js', 'build-photo-pages.js', 'build-404.js',
   'resync-chrome.js', 'build-page-dates.js', 'build-asset-versions.js'
 ];
 for (const s of steps) {

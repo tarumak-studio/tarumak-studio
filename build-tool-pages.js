@@ -208,6 +208,7 @@ COMPARISONS.forEach(c => { COMPARISONS_BY_SLUG[c.slug] = c; });
 const { renderHero } = require('./hero-render.js');
 const { LIBS: CDN_LIBS, TOOL_DEPS } = require('./tool-deps.js'); /* run build-tool-deps.js first */
 const { trustLine } = require('./trust-blocks.js');
+const { PHOTO_PAGES } = require('./photo-pages-content.js'); /* pages for one document, built by build-photo-pages.js */
 const { CHROME_TOP: CHROME_TOP_BASE, FOOTER, HEAD_LINKS, MEGA_MENU_SCRIPT, TOAST_RACK, NAV_RESPONSIVE_SCRIPT } = getChrome();
 const CHROME_TOP = withActiveNav(CHROME_TOP_BASE, 'all');
 console.log(`Chrome: header+menu ${CHROME_TOP.length}c, footer ${FOOTER.length}c, links ${HEAD_LINKS ? 'ok' : 'MISSING'}`);
@@ -878,6 +879,25 @@ function toolBundleTags(slug) {
 `).join('');
 }
 
+const COOKIE_BAR = `<div id="cookie-bar" role="region" aria-label="Cookie consent">
+  <p>We’d like to use Google Analytics cookies to count visits and see which tools are used. Choose Accept to allow them or Decline to keep them off. Your files are never uploaded. <a href="/cookie-policy">Cookie Policy</a> · <a href="/privacy-policy">Privacy Policy</a></p>
+  <div class="cb-btns">
+    <button class="cb-decline" id="cb-decline">Decline</button>
+    <button class="cb-accept" id="cb-accept">Accept</button>
+  </div>
+</div>`;
+
+/* Links from the passport tool to its pages for one document. */
+function renderPhotoPages(slug, title) {
+  if (slug !== 'passport-photo-maker') return '';
+  return `\n\n    <section class="tp-sec" aria-labelledby="tp-docs">
+      <h2 id="tp-docs">${esc(title)}</h2>
+      <div class="tp-related">
+        ${PHOTO_PAGES.map(p => `<a class="tp-rel-card" href="/${p.slug}"><h3>${esc(p.card)}</h3><p>${esc(p.cardText)}</p><span class="tp-rel-cta">See the rules \u2192</span></a>`).join('\n        ')}
+      </div>
+    </section>`;
+}
+
 function buildPage(t) {
   const [slug, name, cat, desc, chips] = t;
   const url = `${SITE}/${slug}`;
@@ -1014,7 +1034,7 @@ ${CHROME_TOP}
     <div class="tp-layout">
       <div class="tp-col-main">
 
-    ${middleHTML}
+    ${middleHTML}${renderPhotoPages(slug, 'Rules and photo size for one document')}
 
     ${renderHowAIWorks(meta)}
 
@@ -1049,13 +1069,7 @@ ${CHROME_TOP}
 </main>
 ${FOOTER}
 
-<div id="cookie-bar" role="region" aria-label="Cookie consent">
-  <p>We’d like to use Google Analytics cookies to count visits and see which tools are used. Choose Accept to allow them or Decline to keep them off. Your files are never uploaded. <a href="/cookie-policy">Cookie Policy</a> · <a href="/privacy-policy">Privacy Policy</a></p>
-  <div class="cb-btns">
-    <button class="cb-decline" id="cb-decline">Decline</button>
-    <button class="cb-accept" id="cb-accept">Accept</button>
-  </div>
-</div>
+${COOKIE_BAR}
 <script>
 (function(){
   var FK='tmk_favs', btn=document.getElementById('tpFav'), lbl=document.getElementById('tpFavLabel');
@@ -1125,6 +1139,7 @@ const pages = [
   { loc: SITE + '/', freq: 'weekly', pri: '1.0' },
   { loc: SITE + '/tools', freq: 'weekly', pri: '0.9' },
   ...Object.values(CAT_PAGE).map(p => ({ loc: SITE + p, freq: 'monthly', pri: '0.8' })),
+  ...PHOTO_PAGES.map(p => ({ loc: `${SITE}/${p.slug}`, freq: 'monthly', pri: '0.8' })),
   ...['/blog', '/about', '/contact', '/changelog'] /* french-academy is noindex, so not listed */.map(p => ({ loc: SITE + p, freq: 'monthly', pri: '0.5' })),
   ...['/privacy-policy', '/terms', '/cookie-policy'].map(p => ({ loc: SITE + p, freq: 'yearly', pri: '0.3' }))
 ];
@@ -1197,6 +1212,6 @@ module.exports = {
   esc, trimDesc, pageTitle, fillTemplate, relCard, mergeFaq, generalFaq,
   TOOL_CSS, SITE, TODAY, CAT, CAT_PAGE, ICON, BENEFIT_ICON,
   TOOLS, TOOLS_BY_SLUG, ARTICLES, TOOL_ARTICLES, FAQ, WORKFLOW_NEXT,
-  getChrome, withActiveNav,
+  getChrome, withActiveNav, COOKIE_BAR, trustLine, linkTools, toolLibTags, toolBundleTags,
   renderSuggestedWorkflow, renderFooterRecs, renderPeopleAlsoUse, renderRecentlyAdded
 };

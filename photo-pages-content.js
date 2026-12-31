@@ -103,7 +103,7 @@ const PHOTO_PAGES = [
       ]],
       ['Making the signature file', [
         'Sign on plain white paper with a dark pen, take a photo from straight above in daylight, and then:',
-        ['Open the <a href="/exam-photo-signature-resizer">Exam Photo and Signature Resizer</a> and choose <b>Custom</b>.', 'Set 600 × 200 px and a maximum of 200 KB.', 'Crop close to the signature and download the JPG.'],
+        ['Open the <a href="/exam-photo-signature-resizer">Exam Photo and Signature Resizer</a>, choose <b>Other form</b> and then <b>Signature</b>.', 'Set 600 × 200 px and a maximum of 200 KB.', 'Crop close to the signature and download the JPG.'],
         'VFS Global accepts signature files from 200 × 67 to 1500 × 500 px and up to 500 KB. The portal’s own limit is 200 KB, so a file of 600 × 200 px under 200 KB meets both.'
       ]],
       ['Two sets of limits, one file that fits both', [
